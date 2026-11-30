@@ -1,0 +1,19 @@
+{
+  "name": "youricons-svg",
+  "version": "0.1.0",
+  "description": "Los iconos de youricons como archivos SVG sueltos: 11 estilos (outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon, gradient).",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "iconos",
+    "svg",
+    "youricons"
+  ],
+  "exports": {
+    "./*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ]
+}

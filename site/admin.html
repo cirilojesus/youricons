@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>youricons · admin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/youricons.css" />
+  <style>
+    @font-face { font-family: Outfit; src: url(assets/outfit-semibold.woff2) format('woff2'); font-weight: 600; }
+    @font-face { font-family: Outfit; src: url(assets/outfit-bold.woff2) format('woff2'); font-weight: 700; }
+    :root { --bg: #F7F7FC; --lav: #EFEEFC; --panel: #fff; --panel-2: #F3F3FA; --text: #25264F; --muted: #6B6C8F; --line: #E4E4EF;
+      --accent: #E8078F; --accent-soft: #FDE7F3; --ok: #0B6B45; --ok-soft: #DDF7EA; --bad: #A3123A; --bad-soft: #FDE7EC; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    button, input, select { font: inherit; }
+    header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    header .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+    header img { height: 30px; display: block; }
+    .tagline { font: 700 13px Outfit, sans-serif; background: var(--text); color: #fff; padding: 2px 9px; border-radius: 7px; }
+    .who { margin-left: auto; color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: center; }
+    .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 7px 13px; cursor: pointer; font-size: 14px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+    .btn:hover { border-color: var(--accent); }
+    a.btn { text-decoration: none; }
+    .btn.primary { background: var(--text); border-color: var(--text); color: #fff; }
+    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn.bad { color: var(--bad); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    main { padding: 24px 0 60px; }
+    h1 { font: 700 30px Outfit, sans-serif; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .tabs button[aria-selected=true] { background: var(--text); border-color: var(--text); color: #fff; }
+    .tabs .n { font-size: 12px; opacity: .8; margin-left: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; }
+    .prev { display: grid; grid-template-columns: 1fr 1fr; }
+    .prev > div { display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 18px 10px; }
+    .prev .lt { background: var(--lav); color: #25264F; } .prev .dk { background: #12132A; color: #EDEDFB; }
+    .body { padding: 14px 16px; display: grid; gap: 10px; }
+    .meta { font-size: 12.5px; color: var(--muted); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row label, .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 3px; }
+    input, select { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; background: var(--panel); color: var(--text); outline: 0; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--panel-2); }
+    .acts .sp { margin-left: auto; }
+    .note { font-size: 12.5px; background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 5px 9px; }
+    .warn { font-size: 12.5px; background: #FFF1D6; color: #8A5300; border-radius: 8px; padding: 5px 9px; }
+    .empty, .gate { text-align: center; color: var(--muted); padding: 60px 16px; background: var(--panel); border: 1px dashed var(--line); border-radius: 18px; }
+    .gate { margin-top: 32px; }
+    .gate h2 { color: var(--text); font: 700 24px Outfit, sans-serif; margin: 0 0 6px; }
+    .login { max-width: 340px; margin: 18px auto 0; text-align: left; display: grid; gap: 12px; }
+    .login .btn { justify-content: center; height: 40px; }
+    .login .err { color: var(--bad); font-size: 13px; min-height: 1em; }
+    .gate code { background: var(--panel-2); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; transition: .2s; pointer-events: none; }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+    .styles { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); min-height: 44px; color: var(--text); }
+    .styles svg { flex: none; }
+    .styles .wait { font-size: 12px; color: var(--muted); }
+    .views { display: flex; gap: 8px; margin: 0 0 14px; }
+    .views button { border: 0; background: none; font: 700 22px Outfit, sans-serif; color: var(--muted); cursor: pointer; padding: 0 4px; }
+    .views button[aria-selected=true] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+    .views .n { font: 700 12px system-ui; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: middle; margin-left: 4px; }
+    .msg .body p { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; line-height: 1.5; }
+    .cbx { position: relative; }
+    .cbx input { padding-right: 30px; }
+    .cbx > .yi { position: absolute; right: 10px; top: 10px; color: var(--muted); pointer-events: none; }
+    .listbox { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; width: max-content; max-height: 260px; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(20, 20, 60, .16); padding: 6px; margin: 0; list-style: none; z-index: 10; }
+    .listbox li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .listbox li .yi { color: var(--muted); font-size: 17px; }
+    .listbox li[aria-selected=true], .listbox li:hover { background: var(--accent-soft); }
+    .listbox li[aria-selected=true] .yi { color: var(--accent); }
+    .listbox li.current { font-weight: 600; }
+    .listbox .none { color: var(--muted); padding: 10px; cursor: default; }
+    .card { overflow: visible; } .prev { border-radius: 18px 18px 0 0; overflow: hidden; } .acts { border-radius: 0 0 18px 18px; }
+    .pub { display: grid; gap: 14px; max-width: 760px; }
+    .pub .box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; }
+    .pub h2 { font: 700 18px Outfit, sans-serif; margin: 0; }
+    .pub p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pub .big { font: 700 26px Outfit, sans-serif; color: var(--text); }
+    .pub .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pub .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 6px; font-size: 13px; background: var(--panel-2); }
+    .pub .chip svg { flex: none; }
+    .pub .line { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pub .check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+    .pub .check input { width: auto; height: auto; }
+    .pub .runs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .pub .runs li { display: flex; gap: 10px; align-items: center; font-size: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
+    .pub .runs a { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; }
+    .pub .st { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--panel-2); color: var(--muted); }
+    .pub .st.ok { background: var(--ok-soft); color: var(--ok); } .pub .st.bad { background: var(--bad-soft); color: var(--bad); } .pub .st.run { background: #FFF1D6; color: #8A5300; }
+    .pub .err { color: var(--bad); font-size: 13.5px; }
+    .type { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 2px 8px; background: var(--accent-soft); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <a href="./"><img src="assets/logo.svg" alt="youricons" /></a><span class="tagline">admin</span>
+    <div class="who" id="who"></div>
+  </div></header>
+  <main class="wrap">
+    <div id="gate" class="gate" hidden></div>
+    <div id="app" hidden>
+      <div class="views" id="views" role="tablist">
+        <button role="tab" data-v="icons" aria-selected="true">Iconos<span class="n" id="vn-icons" hidden></span></button>
+        <button role="tab" data-v="messages" aria-selected="false">Mensajes<span class="n" id="vn-messages" hidden></span></button>
+        <button role="tab" data-v="publish" aria-selected="false">Publicar<span class="n" id="vn-publish" hidden></span></button>
+      </div>
+      <p class="sub" id="sub"></p>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="list"></div>
+      <div class="empty" id="empty" hidden>No hay nada aquí.</div>
+      <div class="pub" id="pub" hidden></div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script type="module">
+    import * as c from './assets/community.js';
+    import { icons as LIB } from './assets/all.mjs';
+    import { toSvg, VARIANTS } from './assets/render.mjs';
+    import { combo, CAT_LABELS } from './assets/combo.js';
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
+    const CATS = ['interface', 'editing', 'arrows', 'layout', 'text', 'math', 'shapes', 'people', 'emoji', 'accessibility', 'communication', 'media', 'music', 'devices', 'connectivity',
+      'files', 'development', 'charts', 'commerce', 'finance', 'business', 'travel', 'transport', 'buildings', 'weather', 'nature', 'animals', 'science', 'space',
+      'food', 'household', 'tools', 'clothing', 'objects', 'health', 'sports', 'games', 'education', 'security', 'celebration', 'time', 'logos', 'social', 'community'];
+    const VIEWS = {
+      icons: { coll: 'submissions', tabs: [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados']],
+        sub: 'Aprueba los que encajan (salen al momento en la galería, en Comunidad, con todos los estilos) y rechaza los inapropiados. Para meterlos en el paquete de npm: pestaña Publicar.' },
+      messages: { coll: 'messages', tabs: [['new', 'Nuevos'], ['read', 'Leídos']], sub: 'Sugerencias, iconos pedidos, errores y demás mensajes de la web.' },
+      publish: { sub: 'Saca una versión nueva de la librería en npm (youricons, youricons-svg y youricons-native) con los iconos aprobados. Solo se publica cuando tú le das al botón.' },
+    };
+    const TYPES = { idea: 'Idea', icono: 'Pide un icono', mejora: 'Mejora', error: 'Error', otro: 'Otro' };
+    let view = 'icons', tab = 'pending', items = [];
+
+    const gate = (html) => { $('gate').innerHTML = html; $('gate').hidden = false; $('app').hidden = true; };
+    if (!c.enabled) gate('<h2>Firebase no está configurado</h2><p>Rellena <code>site/firebase.config.json</code> y vuelve a generar la web con <code>npm run site</code>.</p>');
+    else c.onUser(async (user) => {
+      $('who').innerHTML = user && !user.isAnonymous ? `${esc(user.email)} <button class="btn" id="out">Salir</button>` : '';
+      $('out')?.addEventListener('click', () => c.signOut());
+      if (!user || user.isAnonymous) { loginForm(); return; }
+      if (!c.isAdmin(user)) {
+        gate(`<h2>Sin permiso</h2><p>Esta cuenta no es la de administración.</p><p><button class="btn" id="out2">Salir</button></p>`);
+        $('out2').addEventListener('click', () => c.signOut());
+        return;
+      }
+      $('gate').hidden = true; $('app').hidden = false;
+      load();
+      counts();
+    });
+
+    function loginForm() {
+      gate(`<h2>Panel de administración</h2><p>Entra con la cuenta de admin para revisar los iconos y mensajes.</p>
+        <form class="login" id="login">
+          <div class="field"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required /></div>
+          <div class="field"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required /></div>
+          <div class="err" id="lerr"></div>
+          <button class="btn primary" id="lbtn">Entrar</button>
+        </form>`);
+      $('em').focus();
+      $('login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('lbtn').disabled = true; $('lerr').textContent = '';
+        try { await c.signIn($('em').value.trim(), $('pw').value); }
+        catch (err) {
+          $('lerr').textContent = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(err.code)
+            ? 'Correo o contraseña incorrectos.' : err.code === 'auth/too-many-requests' ? 'Demasiados intentos. Espera un poco.' : err.message;
+          $('lbtn').disabled = false;
+        }
+      });
+    }
+
+    // contadores de lo que falta por revisar
+    async function counts() {
+      for (const [v, st] of [['icons', 'pending'], ['messages', 'new']]) {
+        const n = (await c.listByStatus(st, VIEWS[v].coll).catch(() => [])).length;
+        $('vn-' + v).textContent = n; $('vn-' + v).hidden = !n;
+      }
+      const n = (await toPublish().catch(() => null))?.pending.length || 0;
+      $('vn-publish').textContent = n; $('vn-publish').hidden = !n;
+    }
+    $('views').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === view) return;
+      view = b.dataset.v; tab = VIEWS[view].tabs?.[0][0];
+      $('views').querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+      load();
+    });
+
+    // nombres de los iconos propios de la librería. Los de la comunidad que ya van en el paquete no cuentan:
+    // son estos mismos envíos aprobados (si no, un aprobado chocaría consigo mismo al cambiarlo).
+    let own = new Set(), ownLoad = null;
+    const ownNames = () => ownLoad ||= fetch('./assets/icons.json').then((r) => r.json())
+      .then((list) => new Set(list.filter((i) => !(i.categories || []).includes('community')).map((i) => i.name)))
+      .catch(() => new Set(Object.keys(LIB)));
+
+    async function load() {
+      const V = VIEWS[view];
+      own = await ownNames();
+      $('sub').innerHTML = V.sub;
+      const pub = view === 'publish';
+      $('pub').hidden = !pub; $('tabs').hidden = pub; $('list').hidden = pub;
+      if (pub) { $('empty').hidden = true; return paintPublish(); }
+      $('tabs').innerHTML = V.tabs.map(([k, l]) => `<button data-k="${k}" aria-selected="${k === tab}">${l}<span class="n" id="n-${k}"></span></button>`).join('');
+      $('list').innerHTML = ''; $('empty').hidden = true;
+      try { items = await c.listByStatus(tab, V.coll); } catch (e) { toast('Error: ' + e.message); items = []; }
+      $(`n-${tab}`).textContent = items.length;
+      view === 'icons' ? paintIcons() : paintMessages();
+    }
+    $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; load(); } });
+
+    const date = (ts) => ts?.toDate ? ts.toDate().toLocaleString('es') : '';
+    const CAT_ITEMS = CATS.map((key) => ({ key, label: CAT_LABELS[key]?.[0] || key, icon: LIB[CAT_LABELS[key]?.[1]] ? CAT_LABELS[key][1] : 'layers' }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+    // buscador de categoría de cada tarjeta (la clave elegida se guarda en data-key)
+    function catCombos() {
+      document.querySelectorAll('.cbx input').forEach((input) => {
+        const list = input.nextElementSibling;
+        const cb = combo({ input, list, items: () => CAT_ITEMS, current: () => input.dataset.key, onPick: (c) => { input.dataset.key = c.key; } });
+        cb.sync();
+      });
+    }
+
+    // ---------- iconos
+    function paintIcons() {
+      $('empty').hidden = items.length > 0;
+      $('list').innerHTML = items.map((it) => {
+        const sizes = [48, 24, 16].map((s) => c.iconSvg(it, s)).join('');
+        const clash = own.has(it.name) ? `<div class="warn">Ya existe "${esc(it.name)}" en la librería: cambia el nombre antes de aprobar.</div>` : '';
+        return `<div class="card" data-id="${esc(it.id)}">
+          <div class="prev"><div class="lt">${sizes}</div><div class="dk">${sizes}</div></div>
+          <div class="styles" data-styles><span class="wait">Calculando estilos…</span></div>
+          <div class="body">
+            <div class="meta">Por <b>${esc(it.author)}</b> · ${esc(date(it.createdAt))}${it.reviewer ? ` · revisado por ${esc(it.reviewer)}` : ''}</div>
+            ${clash}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+            <div class="row">
+              <div><label>Nombre</label><input data-f="name" value="${esc(it.name)}" maxlength="40" /></div>
+              <div><label>Categoría</label><div class="cbx"><input data-f="category" data-key="${esc(CATS.includes(it.category) ? it.category : 'community')}" placeholder="Busca una categoría" /><ul class="listbox" id="cl-${esc(it.id)}" role="listbox" hidden></ul><i class="yi yi-chevron-down"></i></div></div>
+            </div>
+            <div class="field"><label>Etiquetas</label><input data-f="tags" value="${esc((it.tags || []).join(', '))}" /></div>
+          </div>
+          <div class="acts">
+            ${tab !== 'approved' ? '<button class="btn ok" data-a="approve">Aprobar</button>' : '<button class="btn" data-a="restyle" title="Vuelve a calcular los estilos con el nombre y la categoría actuales">Guardar cambios</button>'}
+            ${tab !== 'rejected' ? '<button class="btn bad" data-a="reject">Rechazar</button>' : ''}
+            ${tab !== 'pending' ? '<button class="btn" data-a="pending">Volver a pendiente</button>' : ''}
+            <button class="btn sp" data-a="svg">Copiar SVG</button>
+            ${tab === 'rejected' ? '<button class="btn bad" data-a="delete">Borrar</button>' : ''}
+          </div></div>`;
+      }).join('');
+      catCombos();
+      paintStyles();
+    }
+    // los 11 estilos de cada envío, uno detrás de otro para no bloquear la página
+    let styleRun = 0;
+    async function paintStyles() {
+      const run = ++styleRun;
+      for (const it of items) {
+        if (run !== styleRun) return;
+        const box = document.querySelector(`.card[data-id="${CSS.escape(it.id)}"] [data-styles]`);
+        if (!box) continue;
+        try {
+          const data = await c.styles('adm-' + it.id.toLowerCase().replace(/[^a-z0-9]/g, ''), it);
+          box.innerHTML = VARIANTS.map((v) => toSvg(data, { variant: v, size: 26, color: ['outline', 'solid', 'pixel', 'sketch', 'ink'].includes(v) ? 'currentColor' : '#E8078F' })).join('');
+        } catch (e) { box.innerHTML = `<span class="wait">No se pudieron calcular: ${esc(e.message)}</span>`; }
+      }
+    }
+
+    $('list').addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const card = b.closest('.card'), id = card.dataset.id, it = items.find((x) => x.id === id);
+      if (view === 'messages') return messageAction(b, id, it);
+      const get = (f) => { const el = card.querySelector(`[data-f="${f}"]`); return f === 'category' ? el.dataset.key : el.value; };
+      const name = get('name').trim(), category = get('category').trim();
+      const tags = get('tags').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 8);
+      if (b.dataset.a === 'svg') { await navigator.clipboard.writeText(c.iconSvg(it, 24)).catch(() => {}); toast('SVG copiado'); return; }
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) { toast('Nombre inválido: minúsculas, números y guiones'); return; }
+      if (!CATS.includes(category)) { toast('Elige una categoría de la lista'); return; }
+      b.disabled = true;
+      // datos de todos los estilos, con el nombre y la categoría finales (la galería los usa tal cual)
+      const styled = async () => JSON.stringify(await c.styles(name, it));
+      try {
+        let keep = false;
+        if (b.dataset.a === 'approve' || b.dataset.a === 'restyle') {
+          if (own.has(name)) { toast('Ese nombre ya existe en la librería'); b.disabled = false; return; }
+          const others = (await c.listByStatus('approved')).filter((x) => x.id !== id);
+          if (others.some((x) => x.name === name)) { toast('Ya hay otro icono aprobado con ese nombre'); b.disabled = false; return; }
+          // código de la fuente (U+F000…): fijo para siempre una vez asignado
+          let cp = it.cp;
+          if (!c.validCp(cp)) cp = c.nextCp(others.map((x) => x.cp));
+          await c.review(id, { status: 'approved', name, category, tags, note: '', data: await styled(), cp });
+          it.cp = cp;
+          toast(b.dataset.a === 'approve' ? 'Aprobado' : 'Guardado');
+          keep = b.dataset.a === 'restyle';
+          Object.assign(it, { name, category, tags });
+        } else if (b.dataset.a === 'reject') {
+          const note = prompt('Motivo del rechazo (lo verá quien lo envió):', it.note || 'No encaja con la librería') ?? null;
+          if (note === null) { b.disabled = false; return; }
+          await c.review(id, { status: 'rejected', name, category, tags, note: note.slice(0, 200) });
+          toast('Rechazado');
+        } else if (b.dataset.a === 'pending') {
+          await c.review(id, { status: 'pending', name, category, tags });
+          toast('Vuelve a pendientes');
+        } else if (b.dataset.a === 'delete') {
+          if (!confirm('¿Borrar este envío para siempre?')) { b.disabled = false; return; }
+          await c.remove(id);
+          toast('Borrado');
+        }
+        if (keep) { b.disabled = false; return; }
+        items = items.filter((x) => x.id !== id);
+        $(`n-${tab}`).textContent = items.length;
+        card.remove();
+        $('empty').hidden = items.length > 0;
+        counts();
+      } catch (err) { toast('Error: ' + err.message); b.disabled = false; }
+    });
+
+    // ---------- publicar: lanza el workflow de GitHub «Nueva versión» (.github/workflows/release.yml)
+    // El repo y el token de GitHub se guardan solo en este navegador (localStorage). El token debe ser
+    // fine-grained, limitado al repo y con el permiso «Actions: Read and write» y nada más.
+    const GH_KEY = 'yi-admin-github', WORKFLOW = 'release.yml', NPM_PKG = 'youricons';
+    const ghCfg = () => { try { return JSON.parse(localStorage.getItem(GH_KEY)) || {}; } catch { return {}; } };
+    const ghSet = (v) => { try { v ? localStorage.setItem(GH_KEY, JSON.stringify(v)) : localStorage.removeItem(GH_KEY); } catch {} };
+    const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+    async function gh(path, opts = {}) {
+      const { repo, token } = ghCfg();
+      if (!REPO_RE.test(repo || '') || !token) throw new Error('Configura antes el repositorio y el token de GitHub.');
+      const r = await fetch(`https://api.github.com/repos/${repo}${path}`, { ...opts, headers: {
+        Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28',
+        ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+      if (r.ok) return r.status === 204 ? null : r.json();
+      const msg = (await r.json().catch(() => ({}))).message || '';
+      throw new Error(r.status === 401 ? 'El token de GitHub no es válido o ha caducado.'
+        : r.status === 403 ? 'El token no tiene el permiso «Actions: Read and write» en este repositorio.'
+        : r.status === 404 ? 'No encuentro el repositorio o el workflow: revisa el nombre (usuario/repo), que el token tenga acceso a él y que .github/workflows/release.yml esté subido.'
+        : r.status === 422 ? 'GitHub no acepta lanzar el workflow: ' + msg : `GitHub ${r.status}: ${msg}`);
+    }
+    // lo que hay en npm y los aprobados que aún no están (se guarda 1 minuto)
+    let pubCache = null;
+    async function toPublish(fresh) {
+      if (!fresh && pubCache && Date.now() - pubCache.at < 60e3) return pubCache;
+      const [approved, npm] = await Promise.all([c.listByStatus('approved'), (async () => {
+        const r = await fetch(`https://registry.npmjs.org/${NPM_PKG}/latest`);
+        if (r.status === 404) return { version: null, names: new Set() };
+        if (!r.ok) throw new Error('npm respondió ' + r.status);
+        const { version } = await r.json();
+        const list = await (await fetch(`https://cdn.jsdelivr.net/npm/${NPM_PKG}@${version}/dist/icons.json`)).json();
+        return { version, names: new Set(list.map((i) => i.name)) };
+      })()]);
+      pubCache = { at: Date.now(), approved, version: npm.version, pending: approved.filter((it) => !npm.names.has(it.name)) };
+      return pubCache;
+    }
+    const RUN_ST = { queued: ['En cola', 'run'], in_progress: ['Publicando…', 'run'], waiting: ['Esperando', 'run'], pending: ['En cola', 'run'], requested: ['En cola', 'run'],
+      success: ['Publicada', 'ok'], failure: ['Falló', 'bad'], cancelled: ['Cancelada', ''], skipped: ['Omitida', ''], timed_out: ['Tiempo agotado', 'bad'] };
+    let pollTimer = 0, wasBusy = false, launchedAt = 0;
+    async function paintRuns() {
+      clearTimeout(pollTimer);
+      const box = $('pub-runs'); if (!box) return;
+      try {
+        const { workflow_runs: runs } = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=5`);
+        box.innerHTML = runs.length ? '<ul class="runs">' + runs.map((r) => {
+          const [l, k] = RUN_ST[r.status === 'completed' ? r.conclusion : r.status] || [r.conclusion || r.status, ''];
+          return `<li><span class="st ${k}">${esc(l)}</span><span>#${r.run_number} · ${esc(new Date(r.created_at).toLocaleString('es'))}</span><a href="${esc(r.html_url)}" target="_blank" rel="noopener">Ver en GitHub</a></li>`;
+        }).join('') + '</ul>' : '<p>Todavía no se ha lanzado ninguna.</p>';
+        // recién lanzada, GitHub tarda unos segundos en mostrarla: se cuenta como en marcha
+        const waiting = launchedAt && Date.now() - launchedAt < 60e3 && !runs.some((r) => Date.parse(r.created_at) >= launchedAt - 10e3);
+        const busy = waiting || runs.some((r) => r.status !== 'completed');
+        if ($('pub-go')) $('pub-go').disabled = busy;
+        if (waiting) box.insertAdjacentHTML('afterbegin', '<p>Lanzada; esperando a que GitHub la muestre…</p>');
+        if (busy) { wasBusy = true; if (view === 'publish') pollTimer = setTimeout(paintRuns, 8000); }
+        // al terminar, vuelve a mirar npm (el registro puede tardar un poco en mostrar la versión nueva)
+        else if (wasBusy) { wasBusy = false; launchedAt = 0; pubCache = null; if (view === 'publish') paintPublish(); }
+      } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    }
+    async function paintPublish() {
+      clearTimeout(pollTimer);
+      const cfg = ghCfg(), ready = REPO_RE.test(cfg.repo || '') && cfg.token;
+      $('pub').innerHTML = `
+        <div class="box"><h2>Estado</h2><div id="pub-state"><p>Mirando npm…</p></div></div>
+        <div class="box" ${ready ? '' : 'hidden'}><h2>Publicar</h2>
+          <p>Compila la librería con los aprobados, pasa los tests y publica en npm una versión nueva (sube el último número: 0.1.0 → 0.1.1). Tarda unos minutos.</p>
+          <label class="check"><input type="checkbox" id="pub-force" /> Publicar aunque no haya iconos nuevos (por ejemplo, si cambiaste el trazo o la categoría de uno ya publicado)</label>
+          <div class="line"><button class="btn primary" id="pub-go"><i class="yi yi-upload"></i>Publicar versión nueva</button></div>
+          <h2 style="margin-top:6px">Últimas publicaciones</h2><div id="pub-runs"><p>Cargando…</p></div>
+        </div>
+        <div class="box"><h2>GitHub</h2>
+          <p>El botón lanza el workflow «Nueva versión» de tu repositorio. Necesita un token <i>fine-grained</i> de GitHub limitado a ese repositorio con el permiso <b>Actions: Read and write</b> (nada más). Se guarda solo en este navegador. En el repo tiene que estar el secreto <code>NPM_TOKEN</code>.</p>
+          <div class="row">
+            <div class="field"><label for="gh-repo">Repositorio</label><input id="gh-repo" placeholder="usuario/youricons" value="${esc(cfg.repo || '')}" /></div>
+            <div class="field"><label for="gh-token">Token</label><input id="gh-token" type="password" autocomplete="off" placeholder="${cfg.token ? 'guardado (escribe otro para cambiarlo)' : 'github_pat_…'}" /></div>
+          </div>
+          <div class="line"><button class="btn" id="gh-save">Guardar</button>${cfg.token ? '<button class="btn bad" id="gh-forget">Olvidar token</button>' : ''}<span class="err" id="gh-err"></span></div>
+        </div>`;
+      $('gh-save').addEventListener('click', async () => {
+        const repo = $('gh-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$|\/$/g, ''), token = $('gh-token').value.trim() || cfg.token;
+        if (!REPO_RE.test(repo)) { $('gh-err').textContent = 'Escribe el repositorio como usuario/repo.'; return; }
+        if (!token) { $('gh-err').textContent = 'Pega el token.'; return; }
+        const prev = ghCfg(); ghSet({ repo, token });
+        try { await gh(`/actions/workflows/${WORKFLOW}`); toast('GitHub conectado'); paintPublish(); }
+        catch (e) { ghSet(prev.token ? prev : null); $('gh-err').textContent = e.message; }
+      });
+      $('gh-forget')?.addEventListener('click', () => { ghSet({ repo: cfg.repo }); toast('Token borrado de este navegador'); paintPublish(); });
+      $('pub-go')?.addEventListener('click', publish);
+
+      try {
+        const p = await toPublish();
+        const chips = p.pending.map((it) => `<span class="chip">${c.iconSvg(it, 18)}${esc(it.name)}</span>`).join('');
+        $('pub-state').innerHTML = `
+          <p>Versión en npm</p><div class="big">${p.version ? esc(p.version) : 'aún no publicada'}</div>
+          <p>${p.pending.length ? `<b>${p.pending.length}</b> icono${p.pending.length > 1 ? 's' : ''} aprobado${p.pending.length > 1 ? 's' : ''} que aún no está${p.pending.length > 1 ? 'n' : ''} en npm:` : 'Todos los aprobados ya están en npm.'}</p>
+          ${chips ? `<div class="chips">${chips}</div>` : ''}`;
+        $('vn-publish').textContent = p.pending.length; $('vn-publish').hidden = !p.pending.length;
+      } catch (e) { $('pub-state').innerHTML = `<p class="err">No se pudo mirar npm: ${esc(e.message)}</p>`; }
+      if (ready) paintRuns();
+    }
+    async function publish() {
+      const force = $('pub-force').checked, n = pubCache?.pending.length || 0;
+      if (!n && !force) { toast('No hay iconos nuevos: marca «publicar aunque no haya iconos nuevos»'); return; }
+      if (!confirm(n ? `¿Publicar en npm una versión nueva con ${n} icono${n > 1 ? 's' : ''} nuevo${n > 1 ? 's' : ''}?` : '¿Publicar en npm una versión nueva?')) return;
+      const b = $('pub-go'); b.disabled = true;
+      try {
+        const { default_branch } = await gh('');
+        await gh(`/actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: default_branch, inputs: { force: String(force) } }) });
+        toast('Publicación lanzada');
+        launchedAt = Date.now();
+        paintRuns();
+      } catch (e) { toast(e.message); b.disabled = false; }
+    }
+
+    // ---------- mensajes
+    const isEmail = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t || '');
+    function paintMessages() {
+      $('empty').hidden = items.length > 0;
+      $('list').innerHTML = items.map((m) => `<div class="card msg" data-id="${esc(m.id)}">
+        <div class="body">
+          <div class="meta"><span class="type">${esc(TYPES[m.type] || m.type)}</span> · ${esc(date(m.createdAt))}${m.contact ? ` · ${esc(m.contact)}` : ' · sin contacto'}</div>
+          <p>${esc(m.text)}</p>
+        </div>
+        <div class="acts">
+          ${tab === 'new' ? '<button class="btn ok" data-a="read">Marcar leído</button>' : '<button class="btn" data-a="new">Marcar nuevo</button>'}
+          ${isEmail(m.contact) ? `<a class="btn" href="mailto:${encodeURIComponent(m.contact)}?subject=${encodeURIComponent('Tu mensaje a youricons')}">Responder</a>` : ''}
+          <button class="btn sp" data-a="copy">Copiar</button>
+          <button class="btn bad" data-a="delete">Borrar</button>
+        </div></div>`).join('');
+    }
+    async function messageAction(b, id, m) {
+      if (b.dataset.a === 'copy') { await navigator.clipboard.writeText(m.text).catch(() => {}); toast('Copiado'); return; }
+      b.disabled = true;
+      try {
+        if (b.dataset.a === 'delete') {
+          if (!confirm('¿Borrar este mensaje?')) { b.disabled = false; return; }
+          await c.remove(id, 'messages'); toast('Borrado');
+        } else { await c.setMessageStatus(id, b.dataset.a); toast(b.dataset.a === 'read' ? 'Leído' : 'Marcado como nuevo'); }
+        items = items.filter((x) => x.id !== id);
+        $(`n-${tab}`).textContent = items.length;
+        b.closest('.card').remove();
+        $('empty').hidden = items.length > 0;
+        counts();
+      } catch (err) { toast('Error: ' + err.message); b.disabled = false; }
+    }
+  </script>
+</body>
+</html>

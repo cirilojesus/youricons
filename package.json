@@ -1,0 +1,29 @@
+{
+  "name": "youricons-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build:icons && npm run build:angular && node scripts/copy-angular.mjs",
+    "build:icons": "node scripts/build.mjs",
+    "build:angular": "npm run build --workspace=packages/angular",
+    "test": "node --test tests/",
+    "preview": "node scripts/site.mjs && node scripts/preview.mjs",
+    "sheet": "node scripts/sheet.mjs sheet.svg",
+    "brand": "node scripts/brand.mjs",
+    "site": "node scripts/site.mjs",
+    "community": "node scripts/community.mjs",
+    "release": "node scripts/release.mjs",
+    "deploy": "npm run site && firebase deploy --only hosting,firestore"
+  },
+  "devDependencies": {
+    "paper": "^0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svg2ttf": "^6.1.0",
+    "vue": "^3.5.45"
+  }
+}

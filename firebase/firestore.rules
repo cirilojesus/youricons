@@ -1,0 +1,105 @@
+rules_version = '2';
+
+// youricons: iconos enviados por la comunidad (submissions), mensajes/sugerencias (messages) y límites antispam (limits).
+//
+// - Los visitantes envían con una sesión ANÓNIMA (la web la crea sola; no se les pide cuenta).
+// - Antispam: cada envío va en un lote junto con limits/{uid}, que guarda la hora del último envío y cuántos
+//   lleva hoy. Las reglas exigen que ese contador se actualice en el mismo lote, con una pausa mínima entre
+//   envíos y un máximo diario. (Firebase además limita las cuentas anónimas nuevas por IP.)
+// - El único admin es la cuenta admin@youricons.com (uid abajo): aprueba, rechaza, corrige o borra.
+// - El dibujo se guarda solo como datos de path SVG (fills y strokes), nunca como un SVG con etiquetas o scripts.
+//   `data` (texto JSON con los datos de todos los estilos) y `cp` (su código en las fuentes) solo los escribe el admin al aprobar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() { return request.auth != null && request.auth.uid == 'hBC5tMJJaQWSNeZJRM5gV46x1Gf2'; }
+    function signedIn() { return request.auth != null; }
+    function validName(n) { return n is string && n.size() >= 2 && n.size() <= 40 && n.matches('^[a-z0-9]+(-[a-z0-9]+)*$'); }
+    function validTags(t) { return t is list && t.size() <= 8; }
+    function validCategory(c) { return c is string && c.size() <= 30 && c.matches('^[a-z0-9-]+$'); }
+    function limitsPath() { return /databases/$(database)/documents/limits/$(request.auth.uid); }
+    // este envío actualizó el contador del visitante en el mismo lote
+    function counted(kind) { return getAfter(limitsPath()).data[kind + 'At'] == request.time; }
+
+    match /submissions/{id} {
+      // por id (quien lo envió consulta su estado); listar: solo aprobados, o el admin
+      allow get: if true;
+      allow list: if resource.data.status == 'approved' || isAdmin();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'tags', 'category', 'fills', 'strokes', 'author', 'status', 'createdAt', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && counted('icon')
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && validName(request.resource.data.name)
+        && validTags(request.resource.data.tags)
+        && validCategory(request.resource.data.category)
+        && request.resource.data.fills is list && request.resource.data.fills.size() <= 60
+        && request.resource.data.strokes is list && request.resource.data.strokes.size() <= 60
+        && (request.resource.data.fills.size() + request.resource.data.strokes.size()) > 0
+        && request.resource.data.author is string && request.resource.data.author.size() <= 60;
+
+      // el admin puede corregir nombre, tags y categoría al revisar, y guarda los datos de los estilos
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt', 'reviewer', 'note', 'name', 'tags', 'category', 'data', 'cp'])
+        && request.resource.data.status in ['pending', 'approved', 'rejected']
+        && validName(request.resource.data.name)
+        && validTags(request.resource.data.tags)
+        && validCategory(request.resource.data.category)
+        && (!('data' in request.resource.data) || (request.resource.data.data is string && request.resource.data.data.size() < 900000))
+        // código del icono en las fuentes (zona de uso privado U+F000-F8FF)
+        && (!('cp' in request.resource.data) || (request.resource.data.cp is int && request.resource.data.cp >= 61440 && request.resource.data.cp <= 63743));
+
+      allow delete: if isAdmin();
+    }
+
+    // sugerencias, mejoras, errores... solo los lee el admin
+    match /messages/{id} {
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'read'];
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['type', 'text', 'contact', 'page', 'status', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && counted('msg')
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['idea', 'mejora', 'error', 'icono', 'otro']
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 2000
+        && request.resource.data.contact is string && request.resource.data.contact.size() <= 120
+        && request.resource.data.page is string && request.resource.data.page.size() <= 100;
+    }
+
+    // contador antispam de cada visitante: { iconAt, iconN, msgAt, msgN }
+    match /limits/{uid} {
+      // pausa mínima (segundos) y máximo diario de cada tipo de envío
+      function gap(kind) { return kind == 'icon' ? 30 : 30; }
+      function perDay(kind) { return kind == 'icon' ? 20 : 10; }
+      function had(kind) { return resource != null && (kind + 'At') in resource.data; }
+      // este tipo no cambia en esta escritura
+      function same(kind) {
+        return had(kind)
+          ? request.resource.data[kind + 'At'] == resource.data[kind + 'At'] && request.resource.data[kind + 'N'] == resource.data[kind + 'N']
+          : !((kind + 'At') in request.resource.data) && !((kind + 'N') in request.resource.data);
+      }
+      // este tipo suma un envío ahora: respeta la pausa y el máximo del día (en UTC)
+      function bumped(kind) {
+        let n = request.resource.data[kind + 'N'];
+        let sameDay = had(kind) && resource.data[kind + 'At'].date() == request.time.date();
+        return request.resource.data[kind + 'At'] == request.time
+          && (!had(kind) || resource.data[kind + 'At'] + duration.value(gap(kind), 's') < request.time)
+          && n is int && n == (sameDay ? resource.data[kind + 'N'] + 1 : 1)
+          && n <= perDay(kind);
+      }
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['iconAt', 'iconN', 'msgAt', 'msgN'])
+        && ((bumped('icon') && same('msg')) || (bumped('msg') && same('icon')));
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

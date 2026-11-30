@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>youricons · iconos para web y apps</title>
+  <meta name="description" content="%COUNT% iconos en 11 estilos, como SVG o como fuente. Para React, Vue, Angular, React Native, Android, iOS y Flutter. Gratis y de código abierto." />
+  <meta name="theme-color" content="#EFEEFC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="youricons · iconos para web y apps" />
+  <meta property="og:description" content="%COUNT% iconos en 11 estilos, como SVG o como fuente. React, Vue, Angular, React Native, Android, iOS y Flutter." />
+  <meta property="og:image" content="%SITE_URL%assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="assets/outfit-semibold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/youricons.css" />
+  <style>
+    @font-face { font-family: Outfit; src: url(assets/outfit-semibold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: Outfit; src: url(assets/outfit-bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+    :root {
+      --bg: #F7F7FC; --lav: #EFEEFC; --panel: #fff; --panel-2: #F3F3FA; --text: #25264F; --muted: #6B6C8F; --line: #E4E4EF;
+      --accent: #E8078F; --accent-soft: #FDE7F3; --primary: #25264F; --on-primary: #fff; --code: #F3F3FA;
+      --shadow: 0 1px 2px rgb(37 38 79 / .06), 0 10px 30px rgb(37 38 79 / .07);
+      --glow: rgb(232 7 143 / .12);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #12132A; --lav: #171836; --panel: #1A1B36; --panel-2: #21224A; --text: #EDEDFB; --muted: #9A9BC0; --line: #2C2D55;
+      --accent: #FF3DAA; --accent-soft: #3A1834; --primary: #EDEDFB; --on-primary: #25264F; --code: #21224A;
+      --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px rgb(0 0 0 / .35); --glow: rgb(255 61 170 / .14);
+      color-scheme: dark;
+    }
+    :root[data-theme="dark"] .only-light { display: none !important; }
+    :root[data-theme="dark"] .only-dark { display: block !important; }
+    .only-dark { display: none !important; }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: hidden; }
+    button { font: inherit; }
+    a { color: inherit; }
+    h1, h2, h3, .display { font-family: Outfit, system-ui, sans-serif; letter-spacing: -0.01em; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* ---------- cabecera del sitio ---------- */
+    .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .site-head .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+    .logo-link { display: flex; align-items: center; margin-right: auto; }
+    .logo-link img { height: 32px; display: block; }
+    .site-nav { display: flex; gap: 4px; }
+    .site-nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 10px; }
+    .site-nav a:hover { color: var(--text); background: var(--panel-2); }
+    .ver { font: 600 12px ui-monospace, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; background: var(--panel); }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; background: radial-gradient(760px 380px at 88% -10%, var(--glow), transparent 70%), var(--lav); border-bottom: 1px solid var(--line); }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px 4px 8px; border-radius: 999px; }
+    .eyebrow i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; margin: 18px 0 16px; font-weight: 700; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 520px; }
+    .install { display: inline-flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 16px; box-shadow: var(--shadow); }
+    .install code { font-size: 15px; } .install code b { color: var(--accent); font-weight: 600; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 12px; padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; text-decoration: none; transition: transform .12s, border-color .12s; }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .btn.primary:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgb(37 38 79 / .25); }
+    .btn.sm { padding: 6px 12px; font-size: 13px; border-radius: 9px; }
+    .showcase { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .tile { aspect-ratio: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; display: grid; place-items: center; box-shadow: var(--shadow); position: relative; transition: transform .25s; }
+    .tile:hover { transform: translateY(-3px) rotate(-1deg); }
+    .tile .ic { display: grid; place-items: center; transition: opacity .35s, transform .35s; }
+    .tile .ic.swap { opacity: 0; transform: scale(.85); }
+    .tile small { position: absolute; bottom: 8px; font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+    .tile:nth-child(3n+2) { --tile-c: var(--accent); }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 34px; }
+    .stats div { display: grid; } .stats b { font: 700 26px Outfit, sans-serif; } .stats span { color: var(--muted); font-size: 13px; }
+
+    /* ---------- secciones ---------- */
+    section.block { padding: 84px 0 0; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 0; font-weight: 700; line-height: 1.1; }
+    .sec-head p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+    .kicker { font: 700 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .feature .fi { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+    .feature h3 { margin: 0 0 4px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .style-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 14px 14px; cursor: pointer; text-align: left; color: var(--text); display: grid; gap: 12px; transition: border-color .12s, transform .12s, box-shadow .12s; }
+    .style-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .style-card .row { display: flex; gap: 8px; justify-content: center; }
+    .style-card b { font: 600 15px Outfit, sans-serif; display: block; }
+    .style-card span.h { color: var(--muted); font-size: 12px; }
+
+    /* ---------- galería ---------- */
+    .gallery-bar { position: sticky; top: 64px; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); padding: 12px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px; border-bottom: 1px solid transparent; }
+    .gallery-bar.stuck { border-bottom-color: var(--line); }
+    .top { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .field { position: relative; display: flex; align-items: center; height: 42px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+    .field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .field > .yi { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+    .field input { border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; height: 100%; width: 100%; padding: 0 34px 0 36px; }
+    .field .clear { position: absolute; right: 6px; border: 0; background: none; color: var(--muted); cursor: pointer; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; }
+    .field .clear:hover { background: var(--panel-2); color: var(--text); }
+    #search-field { flex: 1 1 260px; }
+    #cat-field { flex: 0 1 230px; }
+    kbd { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; position: absolute; right: 10px; background: var(--panel-2); }
+
+    .listbox { position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 240px; max-height: 320px; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; margin: 0; list-style: none; z-index: 10; }
+    .listbox li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+    .listbox li .yi { color: var(--muted); font-size: 18px; }
+    .listbox li span:not(.c) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .listbox li .c, .menu li .c { margin-left: auto; font-size: 12px; color: var(--muted); background: var(--panel-2); border-radius: 999px; padding: 0 8px; }
+    .listbox li[aria-selected=true], .listbox li:hover { background: var(--accent-soft); }
+    .listbox li[aria-selected=true] .yi { color: var(--accent); }
+    .listbox li.current { font-weight: 600; }
+    .listbox .none { color: var(--muted); padding: 10px; cursor: default; }
+
+    .menu-wrap { position: relative; }
+    .menu-btn { height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; min-width: 150px; }
+    .menu-btn:hover, .menu-btn[aria-expanded=true] { border-color: var(--accent); }
+    .menu-btn .chev { margin-left: auto; color: var(--muted); }
+    .menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 260px; max-height: 70vh; overflow: auto; white-space: nowrap; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; margin: 0; list-style: none; z-index: 10; }
+    .menu li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+    .menu li:hover, .menu li.active { background: var(--accent-soft); }
+    .menu li .ck { width: 16px; color: var(--accent); }
+    .menu li small { display: block; color: var(--muted); font: 11px system-ui, sans-serif; line-height: 1.2; -webkit-text-stroke: 0; letter-spacing: 0; }
+    .menu li .prev { width: 28px; height: 28px; display: grid; place-items: center; color: var(--text); }
+    .menu li[data-k] .name { font-size: 16px; }
+    .st-outline { color: transparent; -webkit-text-stroke: 1px var(--text); font-weight: 800; letter-spacing: .04em; }
+    .st-solid { font-weight: 900; letter-spacing: .02em; }
+    .st-duotone { font-weight: 800; background: linear-gradient(90deg, var(--accent) 50%, color-mix(in srgb, var(--accent) 40%, transparent) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .st-ink { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 300; letter-spacing: .03em; }
+    .st-sketch { font-family: 'Comic Sans MS', 'Marker Felt', 'Chalkboard SE', cursive; font-weight: 400; transform: rotate(-2deg); display: inline-block; }
+    .st-bubble { font-weight: 900; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, #fff) 0 40%, var(--accent) 40%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .st-3d { font-weight: 900; color: var(--accent); text-shadow: 1px 1px 0 color-mix(in oklab, var(--accent) 52%, #000), 2px 2px 0 color-mix(in oklab, var(--accent) 52%, #000), 3px 3px 0 color-mix(in oklab, var(--accent) 52%, #000); }
+    .st-shadow { font-weight: 900; text-shadow: 1px 1px 0 color-mix(in srgb, var(--text) 45%, transparent), 2px 2px 0 color-mix(in srgb, var(--text) 25%, transparent); }
+    .st-neon { color: #ff2d75; font-weight: 700; text-shadow: 0 0 4px #ff2d75, 0 0 10px #ff2d75; }
+    .st-gradient { font-weight: 900; background: linear-gradient(90deg, #6D5BD0, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .st-pixel { font-family: ui-monospace, 'Courier New', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 14px !important; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+    .group { display: flex; align-items: center; gap: 8px; height: 42px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+    .group.disabled { opacity: .45; } .group.disabled input { pointer-events: none; }
+    .group .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 42px; }
+    .seg button { border: 0; background: none; color: var(--muted); padding: 0 12px; border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+    .seg button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 140px; height: 6px; border-radius: 999px; outline: none; cursor: pointer;
+      background: linear-gradient(var(--accent), var(--accent)) 0 / var(--p, 30%) 100% no-repeat, var(--line); }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); box-shadow: 0 1px 4px rgb(0 0 0 / .25); transition: transform .1s; }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+    input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--accent-soft); }
+    .val { font: 600 12px ui-monospace, Menlo, monospace; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; min-width: 44px; text-align: center; white-space: nowrap; }
+    .size-ico { color: var(--muted); }
+    .swatches { display: flex; align-items: center; gap: 6px; }
+    .sw { width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer; padding: 0; position: relative; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+    .sw[aria-pressed=true]::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--accent); }
+    .sw.auto { background: conic-gradient(var(--text) 0 50%, var(--panel) 0); }
+    .sw.custom { background: conic-gradient(#f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e); }
+    .sw.custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 18px; flex: none; }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .count { color: var(--muted); font-size: 13px; margin: 14px 0 12px; display: flex; gap: 8px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 4px 2px 10px; font-weight: 600; font-size: 12px; }
+    .chip button { border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+    .cell { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; color: var(--icon, var(--text)); padding: 8px; transition: transform .12s, border-color .12s, box-shadow .12s; }
+    .cell:hover, .cell:focus-visible { border-color: var(--accent); outline: none; transform: translateY(-2px); box-shadow: var(--shadow); }
+    .cell span.n { font-size: 11px; color: var(--muted); text-align: center; word-break: break-all; line-height: 1.2; }
+    .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+    .more { display: flex; justify-content: center; margin-top: 18px; }
+
+    dialog { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); color: var(--text); width: min(760px, calc(100% - 32px)); padding: 0; box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgb(18 19 42 / .55); backdrop-filter: blur(2px); }
+    .dlg-head { display: flex; align-items: center; gap: 16px; padding: 20px; border-bottom: 1px solid var(--line); }
+    .dlg-head .preview { width: 88px; height: 88px; border-radius: 16px; background: var(--lav); color: var(--icon, var(--text)); display: grid; place-items: center; flex: none; }
+    .dlg-head h2 { margin: 0; font-size: 22px; }
+    .dlg-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .dlg-head .close { margin-left: auto; align-self: flex-start; }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; padding: 12px 20px 0; }
+    .tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+    .tabs button[aria-selected=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .snip { padding: 12px 20px 20px; }
+    pre { background: var(--code); border-radius: 12px; padding: 14px 16px; overflow: auto; font-size: 13px; line-height: 1.55; margin: 0; white-space: pre; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    /* ---------- uso ---------- */
+    .usage { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; align-items: start; }
+    .steps { display: grid; gap: 12px; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+    .step .n { grid-row: span 2; width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: var(--on-primary); font: 700 15px Outfit, sans-serif; display: grid; place-items: center; }
+    .step b { font: 600 16px Outfit, sans-serif; } .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .code-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .code-card .tabs { padding: 12px 14px 0; }
+    .code-card .snip { padding: 12px 14px 14px; }
+    .code-card pre { min-height: 210px; }
+
+    /* ---------- pie ---------- */
+    .cta-band { margin-top: 96px; border-radius: 28px; padding: 46px 36px; background: radial-gradient(500px 260px at 100% 0%, rgb(232 7 143 / .35), transparent 70%), #25264F; color: #EDEDFB; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .cta-band h2 { margin: 0; font-size: clamp(26px, 3.4vw, 36px); }
+    .cta-band p { margin: 6px 0 0; color: #B9BADB; }
+    .cta-band .install { background: #ffffff12; border-color: #ffffff24; box-shadow: none; color: #fff; }
+    .cta-band .install .btn { background: #fff; color: #25264F; border-color: #fff; }
+    footer { margin-top: 56px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 28px 16px 40px; color: var(--muted); font-size: 13px; }
+    footer img { height: 26px; display: block; }
+    footer nav { margin-left: auto; display: flex; gap: 16px; } footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+
+    /* ---------- subir icono ---------- */
+    #up { width: min(640px, calc(100% - 32px)); }
+    .up-body { padding: 20px; display: grid; gap: 16px; }
+    .drop { border: 2px dashed var(--line); border-radius: 16px; padding: 28px 18px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color .15s, background .15s; display: grid; gap: 6px; justify-items: center; }
+    .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+    .drop b { color: var(--text); font-family: Outfit, sans-serif; font-size: 17px; }
+    .drop .yi { font-size: 30px; color: var(--accent); }
+    .up-prev { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .up-prev > div { border-radius: 14px; padding: 18px; display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+    .up-prev .lt { background: #EFEEFC; color: #25264F; } .up-prev .dk { background: #12132A; color: #EDEDFB; }
+    .form-row { display: grid; gap: 6px; } .form-row label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .form-row input, .form-row select { height: 42px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--text); padding: 0 12px; font: inherit; outline: 0; }
+    .form-row input:focus, .form-row select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+    .check input { margin-top: 3px; accent-color: var(--accent); }
+    .warn { background: #FFF6E5; color: #8A5300; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .err { background: #FDE7EC; color: #A3123A; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .up-foot { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .up-foot .who { font-size: 13px; color: var(--muted); margin-right: auto; display: flex; gap: 8px; align-items: center; }
+    .up-foot .who button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 13px; }
+    .mine { display: grid; gap: 6px; } .mine h4 { margin: 0; font: 600 14px Outfit, sans-serif; }
+    .mine div { display: flex; align-items: center; gap: 10px; font-size: 13px; background: var(--panel-2); border-radius: 10px; padding: 6px 10px; }
+    .st { margin-left: auto; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; text-transform: uppercase; letter-spacing: .04em; }
+    .st.pending { background: #FFF1D6; color: #8A5300; } .st.approved { background: #DDF7EA; color: #0B6B45; } .st.rejected { background: #FDE7EC; color: #A3123A; }
+    .done { text-align: center; padding: 26px 10px; display: grid; gap: 8px; justify-items: center; }
+    .done .yi { font-size: 40px; color: var(--accent); } .done h3 { margin: 0; font-size: 22px; } .done p { margin: 0; color: var(--muted); }
+    .cell .by { position: relative; } .cell.community::after { content: ''; position: absolute; }
+    .cell.community { position: relative; } .cell.community .tagc { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+
+    /* subida: ajustes y vista previa de estilos */
+    .up-tune { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .up-tune .check { align-items: center; }
+    .up-tune .check input { margin-top: 0; }
+    /* ancho fijo: si cambiara con el valor, la fila saltaría de línea mientras se arrastra el slider */
+    .up-tune .group { flex: 1 1 260px; } .up-tune .group input[type=range] { flex: 1; min-width: 0; } #up-w-val { width: 64px; min-width: 64px; flex: none; }
+    .up-sub { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .up-styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; min-height: 66px; }
+    .up-styles div { background: var(--panel-2); border-radius: 10px; padding: 9px 4px 6px; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; color: var(--muted); }
+    .up-styles .loading { grid-column: 1 / -1; place-items: center; }
+    .form-row .field { height: 42px; }
+    .form-row .field input { padding-left: 36px; }
+    dialog .listbox { max-height: 230px; }
+    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .note { font-size: 12.5px; color: var(--muted); background: var(--panel-2); border-radius: 10px; padding: 8px 12px; }
+    /* botón flotante de sugerencias */
+    .fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; height: 48px; padding: 0 18px 0 15px; border-radius: 999px; border: 0; background: var(--primary); color: var(--on-primary); font: 600 14px system-ui, sans-serif; display: flex; gap: 8px; align-items: center; box-shadow: 0 8px 24px rgb(37 38 79 / .28); cursor: pointer; transition: transform .15s; }
+    .fab:hover { transform: translateY(-2px); }
+    .fab .yi { font-size: 20px; }
+    .types { display: flex; flex-wrap: wrap; gap: 6px; }
+    .types button { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+    .types button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+    .form-row textarea { border: 1px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--text); padding: 10px 12px; font: inherit; outline: 0; resize: vertical; min-height: 110px; }
+    .form-row textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .form-row small { color: var(--muted); font-size: 12px; justify-self: end; }
+    @media (max-width: 600px) { .fab { width: 52px; height: 52px; padding: 0; justify-content: center; right: 14px; bottom: 14px; } .fab span { display: none; } }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--primary); color: var(--on-primary); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; transition: .2s; pointer-events: none; z-index: 50; }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 960px) {
+      .hero .wrap, .usage { grid-template-columns: 1fr; }
+      .hero .wrap { padding-top: 48px; padding-bottom: 56px; gap: 36px; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .site-nav, .ver { display: none; }
+      .site-head .up-open { padding: 6px 10px; }
+      .form-2 { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      #search-field, #cat-field { flex: 1 1 100%; }
+      .menu-wrap { flex: 1; } .menu-btn { width: 100%; }
+      .gallery-bar { position: static; }
+      input[type=range] { width: 100px; }
+      .showcase { gap: 8px; } .tile { border-radius: 16px; } .tile small { display: none; }
+      .install code { font-size: 13px; }
+      .cta-band { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo-link" href="#" aria-label="youricons, inicio">
+        <img class="only-light" src="assets/logo.svg" alt="youricons" width="120" height="32" />
+        <img class="only-dark" src="assets/logo-dk.svg" alt="youricons" width="120" height="32" />
+      </a>
+      <nav class="site-nav" aria-label="Secciones">
+        <a href="#iconos">Iconos</a>
+        <a href="#estilos">Estilos</a>
+        <a href="#uso">Cómo se usa</a>
+      </nav>
+      <span class="ver">v%VERSION%</span>
+      <button class="btn sm primary up-open" id="upload-open"><i class="yi yi-upload"></i> Sube tu icono</button>
+      <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema"><i class="yi yi-moon"></i></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i></i>Gratis y de código abierto · MIT</span>
+        <h1>Iconos para todo lo que <em>construyes</em>.</h1>
+        <p class="lead">%COUNT% iconos en 11 estilos, como SVG o como fuente. Un solo paquete para React, Vue, Angular, React Native, Android, iOS y Flutter.</p>
+        <div class="install"><code><b>$</b> npm i youricons</code><button class="btn sm primary" data-copy="npm i youricons"><i class="yi yi-copy"></i> Copiar</button></div>
+        <div class="ctas">
+          <a class="btn primary" href="#iconos"><i class="yi yi-search"></i> Ver los iconos</a>
+          <a class="btn" href="#uso"><i class="yi yi-code"></i> Cómo se usa</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="showcase" id="showcase" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="block" id="por-que">
+      <div class="sec-head"><div><div class="kicker">Por qué youricons</div><h2>Un icono, en todas partes.</h2><p>Lo dibujas una vez y lo usas igual en la web y en las apps, con el mismo nombre.</p></div></div>
+      <div class="features" id="features"></div>
+    </section>
+
+    <section class="block" id="estilos">
+      <div class="sec-head"><div><div class="kicker">11 estilos</div><h2>Cambia el estilo, no los iconos.</h2><p>Todos los estilos funcionan con todos los iconos, con 5 grosores y 4 tipos de esquina. Toca uno para verlo en la galería.</p></div></div>
+      <div class="styles" id="styles"></div>
+    </section>
+
+    <section class="block" id="iconos">
+      <div class="sec-head"><div><div class="kicker">Galería</div><h2>Busca, ajusta y copia.</h2><p>Toca un icono para copiar el código en tu framework, o descargar el SVG.</p></div><button class="btn up-open"><i class="yi yi-upload"></i> ¿Falta uno? Súbelo</button></div>
+      <div class="gallery-bar" id="gallery-bar">
+        <div class="top">
+          <div class="field" id="search-field">
+            <i class="yi yi-search"></i>
+            <input type="search" id="q" placeholder="Buscar iconos…" autocomplete="off" aria-label="Buscar iconos" />
+            <kbd id="q-kbd">/</kbd>
+            <button class="clear" id="q-clear" aria-label="Borrar búsqueda" hidden><i class="yi yi-x"></i></button>
+          </div>
+          <div class="field" id="cat-field">
+            <i class="yi yi-layers"></i>
+            <input id="cat" role="combobox" aria-expanded="false" aria-controls="cat-list" aria-autocomplete="list" aria-label="Categoría"
+                   placeholder="Todas las categorías" autocomplete="off" />
+            <button class="clear" id="cat-clear" aria-label="Quitar categoría" hidden><i class="yi yi-x"></i></button>
+            <button class="clear" id="cat-toggle" aria-label="Ver categorías" tabindex="-1"><i class="yi yi-chevron-down"></i></button>
+            <ul class="listbox" id="cat-list" role="listbox" hidden></ul>
+          </div>
+          <div class="menu-wrap">
+            <button class="menu-btn" id="style-btn" aria-haspopup="listbox" aria-expanded="false"></button>
+            <ul class="menu" id="style-menu" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Modo de renderizado">
+            <button id="m-svg" aria-pressed="true"><i class="yi yi-code"></i> SVG</button>
+            <button id="m-font" aria-pressed="false"><i class="yi yi-type"></i> Fuente</button>
+          </div>
+          <div class="group">
+            <span class="lbl">Tamaño</span>
+            <input type="range" id="size" min="16" max="64" step="2" value="32" aria-label="Tamaño del icono" style="width:90px" />
+            <span class="val" id="size-val">32px</span>
+          </div>
+          <div class="group">
+            <span class="lbl">Grosor</span>
+            <i class="yi yi-minus size-ico yi-thin"></i>
+            <input type="range" id="weight" min="0" max="4" step="1" value="2" aria-label="Grosor de línea" style="width:80px" />
+            <i class="yi yi-minus size-ico yi-heavy"></i>
+            <span class="val" id="weight-val">Normal</span>
+          </div>
+          <div class="group" id="corners-group">
+            <span class="lbl">Esquinas</span>
+            <span class="size-ico" id="corner-a"></span>
+            <input type="range" id="corners" min="0" max="3" step="1" value="1" aria-label="Redondez de esquinas" style="width:64px" />
+            <span class="size-ico" id="corner-b"></span>
+            <span class="val" id="corners-val">Normal</span>
+          </div>
+          <div class="group">
+            <span class="lbl">Color</span>
+            <div class="swatches" id="swatches">
+              <button class="sw auto" data-c="" aria-pressed="true" title="Automático" aria-label="Color automático"></button>
+              <button class="sw" data-c="#E8078F" style="background:#E8078F" title="Magenta" aria-label="Magenta"></button>
+              <button class="sw" data-c="#6D5BD0" style="background:#6D5BD0" title="Violeta" aria-label="Violeta"></button>
+              <button class="sw" data-c="#0E9F6E" style="background:#0E9F6E" title="Verde" aria-label="Verde"></button>
+              <button class="sw" data-c="#F59E0B" style="background:#F59E0B" title="Ámbar" aria-label="Ámbar"></button>
+              <button class="sw" data-c="#0EA5E9" style="background:#0EA5E9" title="Cielo" aria-label="Cielo"></button>
+              <label class="sw custom" title="Personalizado" aria-pressed="false"><input type="color" id="color" value="#8b5cf6" aria-label="Color personalizado" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="grid" id="grid"></div>
+      <div class="more" id="more" hidden><button class="btn" id="more-btn">Ver más</button></div>
+      <div class="empty" id="empty" hidden><i class="yi yi-search yi-3x"></i><p>Sin resultados</p></div>
+    </section>
+
+    <section class="block" id="uso">
+      <div class="sec-head"><div><div class="kicker">Cómo se usa</div><h2>Instala, importa, listo.</h2><p>Un solo paquete, sin dependencias. Cada framework importa solo lo que usa.</p></div></div>
+      <div class="usage">
+        <div class="steps">
+          <div class="step"><span class="n">1</span><b>Instala el paquete</b><p><code>npm i youricons</code>. En React Native añade <code>react-native-svg</code>.</p></div>
+          <div class="step"><span class="n">2</span><b>Importa el componente</b><p><code>YIcon</code> en React, Vue, Angular y React Native, o las clases CSS si usas la fuente.</p></div>
+          <div class="step"><span class="n">3</span><b>Elige nombre y estilo</b><p><code>name</code>, <code>variant</code>, <code>weight</code>, <code>corners</code>, <code>size</code> y <code>color</code>. Igual en todas partes.</p></div>
+        </div>
+        <div class="code-card">
+          <div class="tabs" id="u-tabs" role="tablist"></div>
+          <div class="snip"><pre id="u-code"></pre><div class="actions"><button class="btn sm primary" id="u-copy"><i class="yi yi-copy"></i> Copiar</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div><h2>Empieza en un minuto.</h2><p>Gratis para proyectos personales y comerciales (MIT).</p></div>
+      <div class="install"><code><b>$</b> npm i youricons</code><button class="btn sm" data-copy="npm i youricons"><i class="yi yi-copy"></i> Copiar</button></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img class="only-light" src="assets/logo.svg" alt="youricons" />
+      <img class="only-dark" src="assets/logo-dk.svg" alt="youricons" />
+      <span>© 2026 youricons · Licencia MIT</span>
+      <nav><a href="#iconos">Iconos</a><a href="#estilos">Estilos</a><a href="#uso">Cómo se usa</a></nav>
+    </div>
+  </footer>
+
+  <dialog id="dlg">
+    <div class="dlg-head">
+      <div class="preview" id="d-prev"></div>
+      <div><h2 id="d-name"></h2><p id="d-meta"></p></div>
+      <button class="icon-btn close" id="d-close" aria-label="Cerrar"><i class="yi yi-x"></i></button>
+    </div>
+    <div class="tabs" id="d-tabs" role="tablist"></div>
+    <div class="snip">
+      <pre id="d-code"></pre>
+      <div class="actions">
+        <button class="btn sm primary" id="d-copy"><i class="yi yi-copy"></i> Copiar</button>
+        <button class="btn sm" id="d-copysvg"><i class="yi yi-code"></i> Copiar SVG</button>
+        <a class="btn sm" id="d-dl" download><i class="yi yi-download"></i> Descargar SVG</a>
+        <button class="btn sm" id="d-get" hidden></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="up" aria-labelledby="up-title">
+    <div class="dlg-head">
+      <div class="preview" id="up-head-prev"><i class="yi yi-upload yi-2x"></i></div>
+      <div><h2 id="up-title">Sube tu icono</h2><p>Lo revisamos y, si encaja, lo verá todo el mundo en la galería y llegará a la librería.</p></div>
+      <button class="icon-btn close" id="up-close" aria-label="Cerrar"><i class="yi yi-x"></i></button>
+    </div>
+    <div class="up-body" id="up-body">
+      <div class="err" id="up-off" hidden>Las subidas todavía no están activas. Vuelve pronto.</div>
+      <label class="drop" id="up-drop">
+        <i class="yi yi-upload"></i>
+        <b>Arrastra tu SVG aquí</b>
+        <span>o haz clic para elegirlo · cuadrado, idealmente 24×24, sin textos</span>
+        <input type="file" id="up-file" accept=".svg,image/svg+xml" hidden />
+      </label>
+      <div id="up-form" hidden>
+        <div class="up-prev"><div class="lt" id="up-lt"></div><div class="dk" id="up-dk"></div></div>
+        <div class="up-tune" style="margin-top:12px">
+          <label class="check"><input type="checkbox" id="up-fit" checked /> <span>Ajustar al cuadro (centrado, con margen)</span></label>
+          <div class="group" id="up-w-group"><span class="lbl">Trazo</span><input type="range" id="up-w" min="0.75" max="3" step="0.25" aria-label="Grosor del trazo" /><span class="val" id="up-w-val"></span></div>
+        </div>
+        <div style="margin-top:14px"><div class="up-sub">Así se verá en cada estilo</div><div class="up-styles" id="up-styles"></div></div>
+        <div id="up-warn"></div>
+        <div class="note" id="up-cat-note" hidden style="margin-top:10px">Logos y redes: sube solo marcas que permitan usar su logo (por ejemplo, para enlazar a su web).</div>
+        <div class="form-2" style="margin-top:14px">
+          <div class="form-row"><label for="up-name">Nombre</label><input id="up-name" maxlength="40" placeholder="ej. hot-air-balloon" autocomplete="off" /></div>
+          <div class="form-row"><label for="up-cat">Categoría</label>
+            <div class="field" id="up-cat-field"><i class="yi yi-layers"></i>
+              <input id="up-cat" role="combobox" aria-expanded="false" aria-controls="up-cat-list" aria-autocomplete="list" placeholder="Busca una categoría" autocomplete="off" />
+              <button class="clear" id="up-cat-toggle" type="button" aria-label="Ver categorías" tabindex="-1"><i class="yi yi-chevron-down"></i></button>
+              <ul class="listbox" id="up-cat-list" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:12px"><label for="up-tags">Etiquetas (separadas por comas)</label><input id="up-tags" maxlength="160" placeholder="globo, viaje, aire" autocomplete="off" /></div>
+        <div class="form-row" style="margin-top:12px"><label for="up-author">Tu nombre o usuario (opcional, sale como autor)</label><input id="up-author" maxlength="60" placeholder="Anónimo" autocomplete="nickname" /></div>
+        <div class="hp" aria-hidden="true"><label>Tu web <input id="up-web" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="up-ok" /> <span>Lo he dibujado yo (o tengo derecho a compartirlo) y acepto que se publique con licencia MIT dentro de youricons.</span></label>
+        <div class="err" id="up-err" hidden style="margin-top:12px"></div>
+      </div>
+      <div class="done" id="up-done" hidden><i class="yi yi-check-circle"></i><h3>¡Gracias!</h3><p>Tu icono está en revisión. Cuando se apruebe aparecerá en la galería, en la categoría Comunidad.</p></div>
+      <div class="mine" id="up-mine" hidden></div>
+    </div>
+    <div class="up-foot">
+      <span class="who" id="up-who"></span>
+      <button class="btn sm" id="up-another" hidden>Subir otro</button>
+      <button class="btn sm primary" id="up-send" disabled><i class="yi yi-send"></i> Enviar a revisión</button>
+    </div>
+  </dialog>
+  <button class="fab" id="fb-open" aria-haspopup="dialog"><i class="yi yi-message"></i><span>Sugerencias</span></button>
+  <dialog id="fb" aria-labelledby="fb-title">
+    <div class="dlg-head">
+      <div class="preview"><i class="yi yi-lightbulb yi-2x"></i></div>
+      <div><h2 id="fb-title">¿Qué mejorarías?</h2><p>Ideas, iconos que faltan, errores, lo que sea de youricons. Lo leemos todo.</p></div>
+      <button class="icon-btn close" id="fb-close" aria-label="Cerrar"><i class="yi yi-x"></i></button>
+    </div>
+    <form class="up-body" id="fb-form" novalidate>
+      <div class="err" id="fb-off" hidden>Los mensajes todavía no están activos. Vuelve pronto.</div>
+      <div class="form-row"><label>Tipo</label><div class="types" id="fb-types"></div></div>
+      <div class="form-row"><label for="fb-text">Mensaje</label><textarea id="fb-text" rows="5" maxlength="2000" placeholder="Cuéntanos qué necesitas o qué cambiarías…"></textarea><small id="fb-count">0 / 2000</small></div>
+      <div class="form-row"><label for="fb-contact">Correo o usuario (opcional, por si te respondemos)</label><input id="fb-contact" maxlength="120" autocomplete="email" /></div>
+      <div class="hp" aria-hidden="true"><label>Tu web <input id="fb-web" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="err" id="fb-err" hidden></div>
+    </form>
+    <div class="done" id="fb-done" hidden><i class="yi yi-check-circle"></i><h3>¡Gracias!</h3><p>Hemos recibido tu mensaje.</p></div>
+    <div class="up-foot">
+      <span class="who">Sin cuenta · máximo 10 mensajes al día</span>
+      <button class="btn sm" id="fb-another" type="button" hidden>Enviar otro</button>
+      <button class="btn sm primary" id="fb-send" type="submit" form="fb-form" disabled><i class="yi yi-send"></i> Enviar</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // tema guardado (antes de pintar, para no parpadear)
+    try { const t = localStorage.getItem('yi-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <script type="module">
+    import { icons as ICONS } from './assets/all.mjs';
+    import { toSvg } from './assets/render.mjs';
+    import * as community from './assets/community.js';
+    import { combo, CAT_LABELS, norm } from './assets/combo.js';
+    const meta = await (await fetch('./assets/icons.json')).json();
+
+    const $ = (id) => document.getElementById(id);
+    const state = { q: '', cat: '', mode: 'svg', size: 32, weight: 'regular', corners: 'round', variant: 'outline' };
+    const WEIGHTS = [['thin', 'Ultrafino'], ['light', 'Fino'], ['regular', 'Normal'], ['bold', 'Grueso'], ['heavy', 'Ultragrueso']];
+    const CORNERS = [['sharp', 'Afilado'], ['round', 'Normal'], ['soft', 'Suave'], ['rounder', 'Muy redondo']];
+    const VARIANTS = [
+      ['outline', 'Outline', 'Solo contorno'],
+      ['solid', 'Solid', 'Formas rellenas'],
+      ['duotone', 'Duotone', 'Dos tonos'],
+      ['pixel', 'Pixel', 'Pixel art'],
+      ['sketch', 'Sketch', 'Dibujado a mano'],
+      ['ink', 'Ink', 'Línea artística'],
+      ['bubble', 'Bubble', 'Burbuja con brillo'],
+      ['shadow', 'Shadow', 'Sombra extruida'],
+      ['3d', '3D', 'Volumen y brillo'],
+      ['neon', 'Neón', 'Brillo luminoso'],
+      ['gradient', 'Gradient', 'Degradado'],
+    ];
+    const COLORFUL = ['duotone', 'neon', 'gradient', 'bubble', '3d'];
+    const pascal = (n) => n.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+    const camel = (n) => { const p = pascal(n); return p[0].toLowerCase() + p.slice(1); };
+    const opts = (o = {}) => ({ variant: state.variant, weight: state.weight, corners: state.corners, ...o });
+    const svgOf = (n, size, o) => toSvg(ICONS[n], { size, ...opts(o) });
+    const plain = (n, size, o) => toSvg(ICONS[n], { size, variant: 'outline', weight: 'regular', corners: 'round', ...o });
+    let toastT;
+    const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1400); };
+    async function copy(text, btn) {
+      try { await navigator.clipboard.writeText(text); toast('Copiado'); } catch { toast('No se pudo copiar'); }
+      if (btn) { const old = btn.innerHTML; btn.innerHTML = '<i class="yi yi-check"></i> Copiado'; setTimeout(() => (btn.innerHTML = old), 1200); }
+    }
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, b)));
+
+    // ---- categorías (un icono puede estar en varias) ----
+    const LABELS = CAT_LABELS;
+    let cats = [];
+    function buildCats() {
+      const counts = {};
+      for (const m of meta) for (const c of m.categories) counts[c] = (counts[c] || 0) + 1;
+      cats = Object.keys(counts).map((key) => ({
+        key, label: LABELS[key]?.[0] || key[0].toUpperCase() + key.slice(1),
+        icon: ICONS[LABELS[key]?.[1]] ? LABELS[key][1] : (meta.find((m) => m.categories.includes(key) && !m.community)?.name || 'users'), count: counts[key],
+      })).sort((a, b) => a.label.localeCompare(b.label, 'es'));
+    }
+    buildCats();
+    const catLabel = (k) => cats.find((c) => c.key === k)?.label || k;
+
+    // ---- hero ----
+    $('stats').innerHTML = [[meta.length, 'iconos'], [VARIANTS.length, 'estilos'], [cats.length, 'categorías'], [7, 'plataformas']]
+      .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+    const SHOW = ['heart', 'star', 'home', 'bell', 'camera', 'rocket', 'music', 'sun', 'cloud', 'gift', 'shopping-cart', 'message'].filter((n) => ICONS[n]);
+    const SHOW_V = ['3d', 'outline', 'bubble', 'duotone', 'gradient', 'solid', 'neon', 'pixel', 'sketch', 'shadow', 'ink', '3d'];
+    const css = getComputedStyle(document.documentElement);
+    const tileColor = (i) => (i % 3 === 1 ? css.getPropertyValue('--accent').trim() : i % 3 === 2 ? '#6D5BD0' : css.getPropertyValue('--text').trim());
+    let rot = 0;
+    function paintShowcase(animate) {
+      const tiles = SHOW.map((n, i) => { const v = SHOW_V[(i + rot) % SHOW_V.length]; return [n, v, i]; });
+      if (!animate) {
+        $('showcase').innerHTML = tiles.map(([n, v, i]) => `<div class="tile"><div class="ic">${plain(n, 44, { variant: v, color: tileColor(i) })}</div><small>${v}</small></div>`).join('');
+        return;
+      }
+      const els = [...$('showcase').children];
+      const i = (rot * 5) % els.length; // cambia unas pocas a la vez
+      for (const k of [i, (i + 5) % els.length, (i + 7) % els.length]) {
+        const [n, v] = tiles[k], ic = els[k].firstElementChild;
+        ic.classList.add('swap');
+        setTimeout(() => { ic.innerHTML = plain(n, 44, { variant: v, color: tileColor(k) }); els[k].lastElementChild.textContent = v; ic.classList.remove('swap'); }, 350);
+      }
+    }
+    paintShowcase(false);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { rot++; paintShowcase(true); }, 2200);
+
+    // ---- por qué ----
+    const FEATURES = [
+      ['code', 'SVG o fuente', 'Componentes SVG con tree-shaking, o una fuente con clases CSS y ligaduras. Tú eliges.'],
+      ['layers', 'Todos los frameworks', 'React, Vue, Angular, Web Components, React Native, Flutter, Compose y SwiftUI.'],
+      ['palette', '11 estilos', 'De outline a 3D, con 5 grosores y 4 tipos de esquina para cada icono.'],
+      ['smartphone', 'Web y apps nativas', 'Las mismas formas en el navegador, en Android y en iOS.'],
+      ['zap', 'Ligero', 'Sin dependencias. Importas un icono y solo viaja ese icono.'],
+      ['heart', 'Gratis', 'Licencia MIT: úsalos en proyectos personales y comerciales.'],
+    ];
+    $('features').innerHTML = FEATURES.map(([ic, t, d]) => `<div class="feature"><div class="fi">${plain(ICONS[ic] ? ic : 'star', 24, { color: 'currentColor' })}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+    // ---- estilos ----
+    const STYLE_ICONS = ['heart', 'star', 'bell'].filter((n) => ICONS[n]);
+    function paintStyles() {
+      $('styles').innerHTML = VARIANTS.map(([k, label, hint], i) => `<button class="style-card" data-k="${k}"><div class="row">` +
+        STYLE_ICONS.map((n, j) => plain(n, 34, { variant: k, color: COLORFUL.includes(k) ? (j === 1 ? '#6D5BD0' : 'var(--accent)') : 'currentColor' })).join('') +
+        `</div><div><b>${label}</b><span class="h">${hint}</span></div></button>`).join('');
+    }
+    paintStyles();
+    $('styles').addEventListener('click', (e) => {
+      const b = e.target.closest('.style-card'); if (!b) return;
+      state.variant = b.dataset.k; paintStyle(); render();
+      $('iconos').scrollIntoView();
+    });
+
+    const catInput = $('cat');
+    const catCombo = combo({
+      input: catInput, list: $('cat-list'), current: () => state.cat, onPick: (c) => setCat(c.key),
+      items: () => [{ key: '', label: 'Todas las categorías', icon: 'grid', count: meta.length }, ...cats],
+    });
+    function setCat(key) {
+      state.cat = key;
+      catCombo.sync();
+      if (!key) catInput.value = '';
+      $('cat-clear').hidden = !key;
+      $('cat-toggle').hidden = !!key;
+      render();
+    }
+    $('cat-clear').addEventListener('click', () => setCat(''));
+    $('cat-toggle').addEventListener('click', () => catInput.focus());
+
+    // ---- grid (se pinta por páginas para que la carga sea rápida) ----
+    const PAGE = 120;
+    let shown = PAGE, results = [];
+    const fontClass = (n) => `yi yi-${n}` + (state.variant !== 'outline' ? ` yi-${state.variant}` : '') + (state.weight !== 'regular' ? ` yi-${state.weight}` : '');
+    // los de la comunidad: SVG con todos los estilos; en modo fuente, con sus fuentes generadas en el navegador
+    const communitySvg = (m, size, o) => (ICONS[m.name] ? svgOf(m.name, size, o) : community.iconSvg(m.icon, size, o?.color));
+    const asFont = (m) => state.mode === 'font' && (!m.community || (ICONS[m.name] && m.cp));
+    const cellHtml = (m) => (m.community
+      ? `<div class="cell community" tabindex="0" data-n="${m.name}" title="${m.name} · comunidad, por ${esc(m.author)}"><span class="tagc"></span>`
+      : `<div class="cell" tabindex="0" data-n="${m.name}" title="${m.name}">`) +
+      (asFont(m) ? `<i class="${fontClass(m.name)}" style="font-size:${state.size}px"></i>` : m.community ? communitySvg(m, state.size) : svgOf(m.name, state.size)) +
+      `<span class="n">${m.name}</span></div>`;
+    // iconos de la comunidad listos para fuente / datos: [{ name, cp, data }]
+    const communityIcons = () => meta.filter((m) => m.community && m.cp && ICONS[m.name]).map((m) => ({ name: m.name, cp: m.cp, data: ICONS[m.name] }));
+    function communityFonts() {
+      const list = communityIcons();
+      if (!list.length) return;
+      let st = $('yi-community-rules');
+      if (!st) { st = document.createElement('style'); st.id = 'yi-community-rules'; document.head.appendChild(st); }
+      const css = community.fontRules(list);
+      if (st.textContent !== css) st.textContent = css;
+      community.useFonts(list, state.variant, state.weight).catch((e) => console.warn('fuentes de la comunidad:', e.message));
+    }
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    function render(keep) {
+      const q = norm(state.q.trim());
+      results = meta.filter((m) => (!state.cat || m.categories.includes(state.cat)) &&
+        (!q || m.name.includes(q) || m.tags.some((t) => norm(t).includes(q))));
+      if (!keep) shown = PAGE;
+      $('grid').innerHTML = results.slice(0, shown).map(cellHtml).join('');
+      $('more').hidden = results.length <= shown;
+      $('more-btn').textContent = `Ver más (${results.length - shown})`;
+      $('count').innerHTML = `${results.length} de ${meta.length} iconos` +
+        (state.cat ? ` <span class="chip">${catLabel(state.cat)}<button id="chip-x" aria-label="Quitar filtro"><i class="yi yi-x"></i></button></span>` : '');
+      $('chip-x')?.addEventListener('click', () => setCat(''));
+      $('empty').hidden = results.length > 0;
+      const fontMode = state.mode === 'font';
+      $('corners-group').classList.toggle('disabled', fontMode);
+      $('corners-group').title = fontMode ? 'La redondez de esquinas solo está disponible en modo SVG' : '';
+      paintUsage();
+      if (fontMode) communityFonts();
+    }
+    $('more-btn').addEventListener('click', () => { shown += PAGE * 2; render(true); });
+    // borde de la barra cuando se queda pegada arriba
+    new IntersectionObserver(([e]) => $('gallery-bar').classList.toggle('stuck', e.intersectionRatio < 1), { rootMargin: '-65px 0px 0px 0px', threshold: [1] }).observe($('gallery-bar'));
+
+    // ---- estilo ----
+    function paintStyle() {
+      const cur = VARIANTS.find((x) => x[0] === state.variant);
+      $('style-btn').innerHTML = `${svgOf('heart', 18, { variant: cur[0], corners: 'round', weight: 'regular', color: COLORFUL.includes(cur[0]) ? 'var(--accent)' : 'currentColor' })}<span>${cur[1]}</span><i class="yi yi-chevron-down chev"></i>`;
+      $('style-menu').innerHTML = VARIANTS.map(([k, label, hint]) =>
+        `<li role="option" data-k="${k}" aria-selected="${k === state.variant}" class="${k === state.variant ? 'active' : ''}">` +
+        `<span class="ck">${k === state.variant ? '<i class="yi yi-check"></i>' : ''}</span>` +
+        `<span class="prev">${svgOf('heart', 24, { variant: k, corners: 'round', weight: 'regular', color: COLORFUL.includes(k) ? 'var(--accent)' : 'currentColor' })}</span>` +
+        `<span><span class="name st-${k}">${label}</span><small>${hint}</small></span></li>`).join('');
+    }
+    const toggleMenu = (open) => { $('style-menu').hidden = !open; $('style-btn').setAttribute('aria-expanded', open); };
+    $('style-btn').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu($('style-menu').hidden); });
+    $('style-menu').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; state.variant = li.dataset.k; paintStyle(); toggleMenu(false); render(); });
+    document.addEventListener('click', () => toggleMenu(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(false);
+      if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && !$('dlg').open) { e.preventDefault(); $('q').focus(); }
+    });
+    paintStyle();
+
+    // ---- herramientas ----
+    const range = (el, steps, onChange) => {
+      const paint = () => el.style.setProperty('--p', (el.value / (steps.length - 1)) * 100 + '%');
+      el.addEventListener('input', () => { onChange(steps[+el.value]); paint(); render(true); });
+      paint();
+    };
+    range($('weight'), WEIGHTS, ([k, label]) => { state.weight = k; $('weight-val').textContent = label; });
+    range($('corners'), CORNERS, ([k, label]) => { state.corners = k; $('corners-val').textContent = label; });
+    $('corner-a').innerHTML = plain('square', 16, { corners: 'sharp' });
+    $('corner-b').innerHTML = plain('square', 16, { corners: 'rounder' });
+    $('q').addEventListener('input', (e) => { state.q = e.target.value; $('q-clear').hidden = !state.q; $('q-kbd').hidden = !!state.q; render(); });
+    $('q-clear').addEventListener('click', () => { $('q').value = ''; state.q = ''; $('q-clear').hidden = true; $('q-kbd').hidden = false; render(); $('q').focus(); });
+    const sizeEl = $('size');
+    const paintRange = () => sizeEl.style.setProperty('--p', ((sizeEl.value - sizeEl.min) / (sizeEl.max - sizeEl.min)) * 100 + '%');
+    sizeEl.addEventListener('input', () => { state.size = +sizeEl.value; $('size-val').textContent = state.size + 'px'; paintRange(); render(true); });
+    paintRange();
+
+    const swatches = [...document.querySelectorAll('#swatches .sw')];
+    const setColor = (c, el) => {
+      swatches.forEach((s) => s.setAttribute('aria-pressed', s === el));
+      c ? document.documentElement.style.setProperty('--icon', c) : document.documentElement.style.removeProperty('--icon');
+    };
+    swatches.forEach((el) => el.dataset.c !== undefined && el.addEventListener('click', () => setColor(el.dataset.c, el)));
+    $('color').addEventListener('input', (e) => { const el = e.target.closest('.sw'); el.style.background = e.target.value; setColor(e.target.value, el); });
+
+    for (const [id, mode] of [['m-font', 'font'], ['m-svg', 'svg']]) {
+      $(id).addEventListener('click', () => { state.mode = mode; $('m-font').setAttribute('aria-pressed', mode === 'font'); $('m-svg').setAttribute('aria-pressed', mode === 'svg'); render(true); });
+    }
+
+    // ---- tema ----
+    // el tema inicial es siempre el claro; el oscuro solo si la persona lo elige (se recuerda)
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+    const paintTheme = () => ($('theme').innerHTML = `<i class="yi yi-${isDark() ? 'sun' : 'moon'}"></i>`);
+    $('theme').addEventListener('click', () => {
+      const t = isDark() ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('yi-theme', t); } catch {}
+      paintTheme(); paintShowcase(false);
+    });
+    paintTheme();
+
+    // ---- código ----
+    const snippets = (n) => {
+      const props = [
+        state.variant !== 'outline' && `variant="${state.variant}"`,
+        state.weight !== 'regular' && `weight="${state.weight}"`,
+        state.corners !== 'round' && `corners="${state.corners}"`,
+      ].filter(Boolean);
+      const P = props.length ? ' ' + props.join(' ') : '';
+      const fontP = [state.variant !== 'outline' && `variant="${state.variant}"`, state.weight !== 'regular' && `weight="${state.weight}"`].filter(Boolean);
+      const FP = fontP.length ? ' ' + fontP.join(' ') : '';
+      const w = state.weight !== 'regular' ? pascal(state.weight) : '';
+      const v = state.variant;
+      const flutterCls = v === 'duotone' ? 'YourIcons' + w : 'YourIcons' + (v === 'outline' ? '' : pascal(v)) + (v === 'pixel' ? '' : w);
+      return {
+        'React': `import { YIcon } from 'youricons/react';\n\n<YIcon name="${n}" size={24}${P} />\n\n// Para el bundle más pequeño posible, importa solo este icono:\n// import { Yi${pascal(n)} } from 'youricons/react';\n// <Yi${pascal(n)} size={24}${P} />`,
+        'Vue': `<script setup>\nimport { YIcon } from 'youricons/vue';\n<\/script>\n\n<template>\n  <YIcon name="${n}" :size="24"${P} />\n</template>\n\n<!-- o global: app.use(YourIcons) desde 'youricons/vue' -->`,
+        'Angular': `import { YIconComponent } from 'youricons/angular';\n\n@Component({\n  imports: [YIconComponent],\n  template: \`<y-icon name="${n}" size="24"${P} />\`,\n})\nexport class Demo {}`,
+        'React Native': `import { YIcon } from 'youricons/react-native';\n\n<YIcon name="${n}" size={24}${P} />              {/* SVG */}\n<YIcon name="${n}" size={24}${FP} mode="font" />  {/* fuente */}`,
+        'CSS': (() => {
+          const fv = { bubble: 'solid', gradient: 'solid', sketch: 'outline', ink: 'outline', neon: 'outline', shadow: 'outline', '3d': 'solid' }[v] || v;
+          const fam = fv === 'solid' ? 'YourIcons Solid' : fv === 'pixel' ? 'YourIcons Pixel' : 'YourIcons';
+          const fw = { thin: 100, light: 300, regular: 400, bold: 600, heavy: 800 }[state.weight];
+          const cp = meta.find((x) => x.name === n).unicode;
+          return `/* 1. Con la fuente, en tus propias clases (importa antes youricons/css) */\n` +
+            `.mi-boton::before {\n  font-family: '${fam}';\n  content: '\\${cp}';\n  font-weight: ${fv === 'pixel' ? 400 : fw};\n  font-size: 24px;\n  color: currentColor;\n}\n` +
+            (fv === 'duotone' ? `.mi-boton { position: relative; }\n.mi-boton::after { /* capa secundaria, encima */\n  font-family: 'YourIcons Duotone';\n  content: '\\${cp}';\n  font-size: 24px;\n  position: absolute;\n  left: 0;\n  top: 0;\n  opacity: .4;\n}\n` : '') +
+            `\n/* 2. Como máscara SVG: el color lo pone background (sin fuentes). Los SVG sueltos están en npm i youricons-svg */\n` +
+            `.mi-icono {\n  width: 24px;\n  height: 24px;\n  background: currentColor;\n  -webkit-mask: url('youricons-svg/dist/${v}/${n}.svg') center / contain no-repeat;\n  mask: url('youricons-svg/dist/${v}/${n}.svg') center / contain no-repeat;\n}\n` +
+            `\n/* 3. SCSS */\n@use 'youricons/scss/variables' as yi;\n.mi-boton::before { font-family: yi.$yi-font-family; content: map-get(yi.$yi-icons, '${n}'); }`;
+        })(),
+        'HTML (fuente)': `<link rel="stylesheet" href="youricons/dist/css/youricons.css">\n\n<i class="${fontClass(n)}"></i>` + (v === 'outline' ? `\n\n<!-- o como texto (ligadura) -->\n<span class="yi">${n}</span>` : ''),
+        'Web Component': `<script type="module" src="youricons/dist/element.mjs"><\/script>\n\n<yi-icon name="${n}" size="24"${P}></yi-icon>`,
+        'SVG': svgOf(n, 24),
+        'Flutter': `import 'package:youricons/youricons.dart';\n\n` + (v === 'duotone' ? `YiDuotoneIcon(${flutterCls}.${camel(n)}, size: 24)` : `Icon(${flutterCls}.${camel(n)}, size: 24)`),
+        'Android': `// Compose (fuente)\nYiFontIcon(YourIcons.${n.replace(/-/g, '_').toUpperCase()}, variant = YiVariant.${v === '3d' ? 'ThreeD' : pascal(v)}, weight = YiWeight.${pascal(state.weight)})\n\n// Vector drawable (outline normal)\nIcon(painterResource(R.drawable.yi_${n.replace(/-/g, '_')}), contentDescription = null)`,
+        'iOS': `// SwiftUI (fuente)\nYourIcon.${camel(n)}.text.font(.yourIcons(size: 24${v === 'solid' || v === 'pixel' ? `, variant: .${v}` : ''}${state.weight !== 'regular' ? `, weight: .${state.weight}` : ''}))\n\n// SwiftUI (asset vectorial, outline normal)\nYourIcon.${camel(n)}.image`,
+      };
+    };
+
+    // sección "Cómo se usa"
+    const USAGE = ['React', 'Vue', 'Angular', 'React Native', 'HTML (fuente)', 'Web Component', 'Flutter', 'Android', 'iOS'];
+    let utab = 'React';
+    function paintUsage() {
+      const s = snippets(ICONS.home ? 'home' : meta[0].name);
+      $('u-tabs').innerHTML = USAGE.map((k) => `<button role="tab" aria-selected="${k === utab}" data-t="${k}">${k}</button>`).join('');
+      $('u-code').textContent = s[utab];
+    }
+    $('u-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { utab = b.dataset.t; paintUsage(); } });
+    $('u-copy').addEventListener('click', (e) => copy($('u-code').textContent, e.currentTarget));
+
+    // detalle de un icono
+    let current = null, tab = 'React', dlUrl;
+    function openIcon(n) {
+      current = n;
+      const m = meta.find((x) => x.name === n);
+      $('d-prev').innerHTML = m.community ? communitySvg(m, 56) : svgOf(n, 56);
+      $('d-name').textContent = n;
+      $('d-meta').textContent = m.community
+        ? `Comunidad · por ${m.author}${m.tags.length ? ' · ' + m.tags.join(', ') : ''}`
+        : `${m.categories.map(catLabel).join(', ')} · U+${m.unicode.toUpperCase()}${m.tags.length ? ' · ' + m.tags.join(', ') : ''}`;
+      if (dlUrl) URL.revokeObjectURL(dlUrl);
+      dlUrl = URL.createObjectURL(new Blob([m.community ? communitySvg(m, 24, { color: '#000' }) : svgOf(n, 24, { color: '#000' })], { type: 'image/svg+xml' }));
+      $('d-dl').href = dlUrl;
+      $('d-dl').download = n + '.svg';
+      renderTabs();
+      $('dlg').showModal();
+    }
+    const isCommunity = (n) => !!meta.find((x) => x.name === n)?.community;
+    // Iconos de la comunidad: los componentes del paquete aceptan los datos del icono (icon=...), y la fuente
+    // se descarga generada aquí mismo. Así se pueden usar ya, sin esperar a la próxima versión.
+    const communitySnippets = (m) => {
+      const n = m.name, id = camel(n), v = state.variant;
+      const props = [
+        v !== 'outline' && `variant="${v}"`, state.weight !== 'regular' && `weight="${state.weight}"`, state.corners !== 'round' && `corners="${state.corners}"`,
+      ].filter(Boolean);
+      const P = props.length ? ' ' + props.join(' ') : '';
+      const cp = m.cp ? m.cp.toString(16).toUpperCase() : null;
+      const fam = 'YourIcons' + ({ outline: '', duotone: '', shadow: '', neon: '', solid: '-Solid', gradient: '-Solid', '3d': '-Bubble' }[v] ?? '-' + pascal(v)) + '-Community';
+      const file = `${n}-${v}-${state.weight}.ttf`;
+      const data = `// ${n}.json: descárgalo con el botón de abajo y ponlo en tu proyecto\nimport ${id} from './${n}.json';`;
+      return {
+        'React': `import { YiIcon } from 'youricons/react';\n${data}\n\n<YiIcon icon={${id}} size={24}${P} />`,
+        'Vue': `<script setup>\nimport { YiIcon } from 'youricons/vue';\n${data}\n<\/script>\n\n<template>\n  <YiIcon :icon="${id}" :size="24"${P} />\n</template>`,
+        'Angular': `import { YiIconComponent } from 'youricons/angular';\n${data} // "resolveJsonModule": true en tsconfig\n\n@Component({\n  imports: [YiIconComponent],\n  template: \`<yi-icon [icon]="${id}" size="24"${P} />\`,\n})\nexport class Demo {\n  ${id} = ${id};\n}`,
+        'React Native': `import { YiIcon } from 'youricons/react-native';\n${data}\n\n<YiIcon icon={${id}} size={24}${P} />`,
+        'HTML (fuente)': cp ? `<link rel="stylesheet" href="youricons/dist/css/youricons.css">\n<!-- ${n}.css: descárgalo abajo (lleva dentro la fuente, con todos los estilos y grosores).\n     Enlázalo DESPUÉS de youricons.css -->\n<link rel="stylesheet" href="${n}.css">\n\n<i class="${fontClass(n)}"></i>` : '// Este icono aún no tiene fuente (el admin debe guardarlo de nuevo).',
+        'JavaScript': `import { toSvg } from 'youricons/render';\n${data}\n\ndocument.querySelector('#icono').innerHTML = toSvg(${id}, { size: 24${v !== 'outline' ? `, variant: '${v}'` : ''}${state.weight !== 'regular' ? `, weight: '${state.weight}'` : ''}${state.corners !== 'round' ? `, corners: '${state.corners}'` : ''} });`,
+        'Flutter': cp ? `// 1. Descarga ${file} (abajo) y añádelo en pubspec.yaml:\n// flutter:\n//   fonts:\n//     - family: ${fam}\n//       fonts:\n//         - asset: fonts/${file}\n\nIcon(IconData(0x${cp}, fontFamily: '${fam}'), size: 24)\n\n// o como imagen, con flutter_svg y el SVG descargado:\n// SvgPicture.asset('assets/${n}.svg', width: 24)` : '',
+        'Android': cp ? `// 1. Descarga ${file} (abajo) y cópialo en res/font/${n.replace(/-/g, '_')}.ttf\nText(\n  text = "\\u${cp}",\n  fontFamily = FontFamily(Font(R.font.${n.replace(/-/g, '_')})),\n  fontSize = 24.sp,\n)\n\n// o como vector drawable: Android Studio > New > Vector Asset > el SVG descargado\n// Icon(painterResource(R.drawable.${n.replace(/-/g, '_')}), contentDescription = null)` : '',
+        'iOS': cp ? `// 1. Descarga ${file} (abajo), añádelo al target y a Info.plist (UIAppFonts)\nText("\\u{${cp}}").font(.custom("${fam}", size: 24))\n\n// o como imagen: arrastra el SVG descargado a Assets.xcassets\n// (Preserve Vector Data) y usa Image("${n}")` : '',
+        'SVG': communitySvg(m, 24),
+      };
+    };
+    // botón de descarga según la pestaña: datos (.json), fuente web (.css) o fuente para apps (.ttf)
+    const GET = { 'React': 'json', 'Vue': 'json', 'Angular': 'json', 'React Native': 'json', 'JavaScript': 'json', 'HTML (fuente)': 'css', 'Flutter': 'ttf', 'Android': 'ttf', 'iOS': 'ttf' };
+    function renderTabs() {
+      const m = meta.find((x) => x.name === current);
+      const s = m.community ? communitySnippets(m) : snippets(current);
+      if (!(tab in s)) tab = Object.keys(s)[0];
+      $('d-tabs').innerHTML = Object.keys(s).filter((k) => s[k]).map((k) => `<button role="tab" aria-selected="${k === tab}" data-t="${k}">${k}</button>`).join('');
+      $('d-code').textContent = s[tab];
+      const kind = m.community && ICONS[m.name] && (GET[tab] !== 'json' ? m.cp && GET[tab] : GET[tab]);
+      $('d-get').hidden = !kind;
+      if (kind) $('d-get').innerHTML = `<i class="yi yi-download"></i> Descargar ${kind === 'json' ? `${m.name}.json` : kind === 'css' ? `${m.name}.css` : 'fuente .ttf'}`;
+      $('d-get').dataset.kind = kind || '';
+    }
+    function save(name, content, type) {
+      const url = URL.createObjectURL(new Blob([content], { type }));
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+    $('d-get').addEventListener('click', async () => {
+      const m = meta.find((x) => x.name === current), kind = $('d-get').dataset.kind, btn = $('d-get');
+      const ic = { name: m.name, cp: m.cp, data: ICONS[m.name] };
+      if (kind === 'json') return save(m.name + '.json', JSON.stringify(ic.data), 'application/json');
+      const label = btn.innerHTML; btn.disabled = true;
+      try {
+        if (kind === 'css') save(m.name + '.css', await community.fontKit([ic], (i, t) => { btn.textContent = `Generando fuente… ${Math.round((i / t) * 100)}%`; }), 'text/css');
+        else save(`${m.name}-${state.variant}-${state.weight}.ttf`, await community.fontFile([ic], state.variant, state.weight), 'font/ttf');
+      } catch (e) { toast('No se pudo generar: ' + e.message); }
+      btn.innerHTML = label; btn.disabled = false;
+    });
+    $('grid').addEventListener('click', (e) => { const c = e.target.closest('.cell'); if (c) openIcon(c.dataset.n); });
+    $('grid').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const c = e.target.closest('.cell'); if (c) openIcon(c.dataset.n); } });
+    $('d-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; renderTabs(); } });
+    $('d-close').addEventListener('click', () => $('dlg').close());
+    $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+    $('d-copy').addEventListener('click', (e) => copy($('d-code').textContent, e.currentTarget));
+    $('d-copysvg').addEventListener('click', (e) => { const m = meta.find((x) => x.name === current); copy(m.community ? communitySvg(m, 24) : svgOf(current, 24), e.currentTarget); });
+    setCat('');
+
+    // ---- iconos de la comunidad (aprobados) ----
+    // El admin guarda al aprobar los datos de todos los estilos (`data`); si falta, se calculan aquí.
+    if (community.enabled) {
+      community.listApproved().then(async (list) => {
+        // Firestore manda: los de la comunidad que ya van en el paquete pero se renombraron o dejaron de estar
+        // aprobados no se enseñan (en la próxima versión salen del paquete)
+        const live = new Set(list.map((it) => it.name));
+        for (let i = meta.length - 1; i >= 0; i--) if (!meta[i].community && meta[i].categories.includes('community') && !live.has(meta[i].name)) meta.splice(i, 1);
+        const taken = new Set(meta.map((m) => m.name));
+        const missing = [];
+        for (const it of list) {
+          if (taken.has(it.name)) continue; // ya está en la librería
+          taken.add(it.name);
+          const data = it.data ? community.parseData(it.name, it.data) : null;
+          if (data) ICONS[it.name] = data; else missing.push(it);
+          meta.push({ name: it.name, community: true, author: it.author, icon: { fills: it.fills, strokes: it.strokes }, cp: community.validCp(it.cp) ? it.cp : 0,
+            categories: ['community', ...(it.category && it.category !== 'community' ? [it.category] : [])], tags: it.tags || [] });
+        }
+        // código de la fuente: lo asigna el admin al aprobar; a los antiguos sin código se les da uno libre (solo en esta página)
+        const used = new Set(meta.filter((m) => m.cp).map((m) => m.cp));
+        let free = community.CP_END;
+        for (const m of meta.filter((x) => x.community && !x.cp).sort((a, b) => a.name.localeCompare(b.name))) { while (used.has(free)) free--; m.cp = free--; }
+        buildCats(); render(true);
+        for (const it of missing) {
+          try { ICONS[it.name] = await community.styles(it.name, it); } catch (e) { console.warn('comunidad:', it.name, e.message); }
+        }
+        if (missing.length) render(true);
+      }).catch((e) => console.warn('comunidad:', e.message));
+    }
+
+    // ---- subir un icono ----
+    // El SVG se lee en el navegador (community.readSvg): se queda solo la geometría, ajustada a 24×24.
+    const RESERVED = new Set(['thin', 'light', 'regular', 'bold', 'heavy', 'outline', 'solid', 'duotone', 'pixel', 'sketch', 'ink', 'bubble', 'depth', 'neon', 'gradient', 'svg', 'xs', 'sm', 'lg', '2x', '3x', '4x', '5x', 'fw', 'spin', 'pulse', 'icon']);
+    const store = { get: (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+    const up = { svg: null, icon: null, cat: 'interface', opened: 0 };
+    const upCats = () => cats.filter((c) => c.key !== 'community').map(({ key, label, icon }) => ({ key, label, icon }));
+    const upCombo = combo({ input: $('up-cat'), list: $('up-cat-list'), items: upCats, current: () => up.cat, onPick: (c) => { up.cat = c.key; upCatChanged(); } });
+    $('up-cat-toggle').addEventListener('click', () => $('up-cat').focus());
+    function upCatChanged() { $('up-cat-note').hidden = !community.isBrandCategory(up.cat); }
+
+    function upReset() {
+      up.svg = null; up.icon = null; up.opened = Date.now();
+      $('up-file').value = ''; $('up-name').value = ''; $('up-tags').value = ''; $('up-ok').checked = false; $('up-web').value = '';
+      $('up-drop').hidden = false; $('up-form').hidden = true; $('up-done').hidden = true; $('up-another').hidden = true;
+      $('up-err').hidden = true; $('up-send').hidden = !community.enabled;
+      $('up-head-prev').innerHTML = '<i class="yi yi-upload yi-2x"></i>';
+      upValidate();
+    }
+    function upValidate() {
+      const n = $('up-name').value;
+      $('up-send').disabled = !(up.icon && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(n) && n.length >= 2 && $('up-ok').checked);
+    }
+    async function upMine() {
+      const mine = community.enabled ? await community.listMine().catch(() => []) : [];
+      const ST = { pending: 'En revisión', approved: 'Aprobado', rejected: 'Rechazado' };
+      $('up-mine').hidden = !mine.length;
+      $('up-mine').innerHTML = mine.length ? '<h4>Tus envíos</h4>' + mine.map((m) => `<div>${community.iconSvg(m, 20)}<span>${esc(m.name)}</span>` +
+        `${m.status === 'rejected' && m.note ? `<small style="color:var(--muted)">· ${esc(m.note)}</small>` : ''}<span class="st ${esc(m.status)}">${ST[m.status] || esc(m.status)}</span></div>`).join('') : '';
+    }
+    function openUpload() {
+      up.cat = 'interface'; upCombo.sync(); $('up-cat-note').hidden = true;
+      $('up-off').hidden = community.enabled;
+      upReset();
+      $('up-drop').hidden = !community.enabled;
+      $('up-author').value = store.get('yi-author');
+      $('up-who').textContent = community.enabled ? 'No necesitas cuenta: lo revisamos antes de publicarlo.' : '';
+      $('up').showModal();
+      upMine();
+    }
+    document.querySelectorAll('.up-open').forEach((b) => b.addEventListener('click', openUpload));
+    $('up-close').addEventListener('click', () => $('up').close());
+    $('up').addEventListener('click', (e) => { if (e.target === $('up')) $('up').close(); });
+    const upError = (msg) => { $('up-err').textContent = msg; $('up-err').hidden = false; };
+    const fillRange = (r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
+
+    async function upLoad(file) {
+      $('up-err').hidden = true;
+      if (!community.enabled) return;
+      if (!file || (!/\.svg$/i.test(file.name) && file.type !== 'image/svg+xml')) { upError('Elige un archivo .svg'); $('up-form').hidden = false; return; }
+      $('up-drop').querySelector('b').textContent = 'Leyendo el SVG…';
+      try {
+        up.svg = await community.readSvg(await file.text());
+        // grosor inicial: el del dibujo, entre fino y normal (un trazo muy fino desaparece a 16-24 px)
+        const w0 = up.svg.weight(true);
+        $('up-w').value = Math.min(2, Math.max(1.25, Math.round(w0 * 4) / 4));
+        $('up-w-group').hidden = !up.svg.hasStrokes;
+        $('up-fit').checked = true;
+        if (!$('up-name').value) $('up-name').value = community.toName(file.name);
+        upBuild();
+        $('up-drop').hidden = true; $('up-form').hidden = false;
+      } catch (e) { up.svg = null; up.icon = null; upError(e.message); $('up-form').hidden = false; }
+      $('up-drop').querySelector('b').textContent = 'Arrastra tu SVG aquí';
+      upValidate();
+    }
+    function upBuild() {
+      if (!up.svg) return;
+      $('up-err').hidden = true;
+      const w = +$('up-w').value;
+      $('up-w-val').textContent = w.toFixed(2) + ' px';
+      fillRange($('up-w'));
+      try {
+        const icon = up.svg.build({ fit: $('up-fit').checked, weight: up.svg.hasStrokes ? w : 0 });
+        up.icon = icon;
+        const big = [48, 32, 24, 16].map((sz) => community.iconSvg(icon, sz)).join('');
+        $('up-lt').innerHTML = big; $('up-dk').innerHTML = big;
+        $('up-head-prev').innerHTML = community.iconSvg(icon, 56);
+        $('up-warn').innerHTML = icon.warnings.map((m) => `<div class="warn" style="margin-top:8px">${esc(m)}</div>`).join('');
+        upStyles();
+      } catch (e) { up.icon = null; upError(e.message); }
+      upValidate();
+    }
+    // vista previa en los 11 estilos (los mismos datos que tendrá en la galería al aprobarse)
+    let stylesTimer, stylesSeq = 0;
+    function upStyles() {
+      if (!up.icon) return;
+      clearTimeout(stylesTimer);
+      if (!$('up-styles').children.length) $('up-styles').innerHTML = '<div class="loading">Calculando estilos…</div>';
+      stylesTimer = setTimeout(async () => {
+        const seq = ++stylesSeq;
+        try {
+          const data = await community.styles('subida-' + seq, up.icon);
+          if (seq !== stylesSeq) return;
+          $('up-styles').innerHTML = VARIANTS.map(([k, label]) =>
+            `<div title="${label}">${toSvg(data, { variant: k, size: 30, color: COLORFUL.includes(k) ? 'var(--accent)' : 'currentColor' })}<span>${label}</span></div>`).join('');
+        } catch (e) { $('up-styles').innerHTML = ''; console.warn(e); }
+      }, 180);
+    }
+    $('up-file').addEventListener('change', (e) => upLoad(e.target.files[0]));
+    const drop = $('up-drop');
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); upLoad(e.dataTransfer.files[0]); });
+    $('up-fit').addEventListener('change', upBuild);
+    $('up-w').addEventListener('input', upBuild);
+    $('up-name').addEventListener('input', () => { $('up-name').value = $('up-name').value.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/--+/g, '-'); upValidate(); });
+    $('up-ok').addEventListener('change', upValidate);
+    $('up-another').addEventListener('click', upReset);
+    const upDone = () => { $('up-form').hidden = true; $('up-done').hidden = false; $('up-send').hidden = true; $('up-another').hidden = false; };
+    $('up-send').addEventListener('click', async () => {
+      $('up-err').hidden = true;
+      const name = $('up-name').value.replace(/-+$/, '');
+      if (ICONS[name] || isCommunity(name)) { upError(`Ya existe un icono llamado "${name}". Elige otro nombre.`); return; }
+      if (RESERVED.has(name)) { upError(`"${name}" es una palabra reservada de youricons. Elige otro nombre.`); return; }
+      // antispam: el campo trampa solo lo rellenan los bots; y nadie sube un icono en menos de 3 segundos
+      if ($('up-web').value) { upDone(); return; }
+      if (Date.now() - up.opened < 3000) { upError('Un momento… revisa los datos y vuelve a pulsar Enviar.'); return; }
+      $('up-send').disabled = true;
+      try {
+        const tags = $('up-tags').value.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 8).map((t) => t.slice(0, 30));
+        const author = $('up-author').value.trim();
+        store.set('yi-author', author);
+        await community.submit({ name, tags, category: up.cat, author, icon: up.icon });
+        upDone();
+        upMine();
+      } catch (e) { upError(e.message); }
+      upValidate();
+    });
+
+    // ---- sugerencias (botón flotante) ----
+    const FB_TYPES = [['idea', 'Idea', 'lightbulb'], ['icono', 'Pedir un icono', 'sparkles'], ['mejora', 'Mejora', 'feather'], ['error', 'Error', 'bug'], ['otro', 'Otro', 'message']];
+    const fb = { type: 'idea', opened: 0 };
+    $('fb-types').innerHTML = FB_TYPES.map(([k, l, ic]) => `<button type="button" data-k="${k}" aria-pressed="${k === fb.type}"><i class="yi yi-${ic}"></i>${l}</button>`).join('');
+    $('fb-types').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      fb.type = b.dataset.k;
+      $('fb-types').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    });
+    const fbValidate = () => {
+      const n = $('fb-text').value.trim().length;
+      $('fb-count').textContent = `${$('fb-text').value.length} / 2000`;
+      $('fb-send').disabled = !community.enabled || n < 5;
+    };
+    function fbReset() {
+      $('fb-text').value = ''; $('fb-web').value = ''; $('fb-err').hidden = true;
+      $('fb-form').hidden = false; $('fb-done').hidden = true; $('fb-send').hidden = false; $('fb-another').hidden = true;
+      fb.opened = Date.now();
+      fbValidate();
+    }
+    $('fb-open').addEventListener('click', () => {
+      $('fb-off').hidden = community.enabled;
+      if ($('fb-done').hidden === false) fbReset();
+      if (!fb.opened) fbReset();
+      $('fb-contact').value = $('fb-contact').value || store.get('yi-contact');
+      $('fb').showModal();
+      $('fb-text').focus();
+    });
+    $('fb-close').addEventListener('click', () => $('fb').close());
+    $('fb').addEventListener('click', (e) => { if (e.target === $('fb')) $('fb').close(); });
+    $('fb-text').addEventListener('input', fbValidate);
+    $('fb-another').addEventListener('click', fbReset);
+    $('fb-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('fb-err').hidden = true;
+      const done = () => { $('fb-form').hidden = true; $('fb-done').hidden = false; $('fb-send').hidden = true; $('fb-another').hidden = false; };
+      if ($('fb-web').value) { done(); return; }
+      if (Date.now() - fb.opened < 3000) { $('fb-err').textContent = 'Un momento… vuelve a pulsar Enviar.'; $('fb-err').hidden = false; return; }
+      $('fb-send').disabled = true;
+      try {
+        const contact = $('fb-contact').value.trim();
+        store.set('yi-contact', contact);
+        await community.sendMessage({ type: fb.type, text: $('fb-text').value, contact });
+        done();
+      } catch (err) { $('fb-err').textContent = err.message; $('fb-err').hidden = false; }
+      fbValidate();
+    });
+  </script>
+</body>
+</html>

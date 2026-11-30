@@ -1,0 +1,30 @@
+node_modules/
+.DS_Store
+
+# herramientas y cachés locales
+.claude/
+.firebase/
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+
+# artefactos generados por `npm run build` (se regeneran a partir de icons/)
+packages/*/dist/
+packages/angular/src/lib/icons.generated.ts
+packages/flutter/fonts/
+packages/flutter/lib/youricons.dart
+sheet.png
+font-check.png
+site/dist/
+
+# paquetes de prueba de `npm run release`
+release/
+
+# ejemplo de React Native: compilados y copias de las fuentes (npx react-native-asset)
+examples/react-native/vendor/
+examples/react-native/android/app/.cxx/
+examples/react-native/android/app/src/main/assets/fonts/
+examples/react-native/android/link-assets-manifest.json
+examples/react-native/ios/link-assets-manifest.json

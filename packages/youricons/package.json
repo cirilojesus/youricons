@@ -1,0 +1,131 @@
+{
+  "name": "youricons",
+  "version": "0.1.0",
+  "description": "Librería de iconos: fuente (font-family), SVG, React, Vue, Angular, React Native y web component. Los SVG sueltos están en youricons-svg y los recursos nativos (Android, iOS, fuentes TTF) en youricons-native.",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "iconos",
+    "icon-font",
+    "svg",
+    "webfont",
+    "react",
+    "vue",
+    "angular",
+    "react-native",
+    "youricons"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/element.mjs",
+    "./dist/youricons.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/youricons.js",
+  "jsdelivr": "./dist/youricons.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./all": {
+      "types": "./dist/all.d.ts",
+      "import": "./dist/all.mjs",
+      "require": "./dist/all.cjs"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.mjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.cjs"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.mjs",
+      "require": "./dist/vue/index.cjs"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "default": "./dist/angular/index.mjs"
+    },
+    "./react-native": {
+      "types": "./dist/react-native/index.d.ts",
+      "react-native": "./dist/react-native/index.mjs",
+      "import": "./dist/react-native/index.mjs",
+      "require": "./dist/react-native/index.cjs"
+    },
+    "./css": "./dist/css/youricons.css",
+    "./css/*": "./dist/css/*",
+    "./scss/*": "./dist/scss/*",
+    "./fonts/*": "./dist/fonts/*",
+    "./sprite": "./dist/sprite/youricons.svg",
+    "./icons.json": "./dist/icons.json",
+    "./glyphmap.json": "./dist/glyphmap.json",
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*",
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "import": "./dist/render.mjs",
+      "require": "./dist/render.cjs"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "all": [
+        "./dist/all.d.ts"
+      ],
+      "element": [
+        "./dist/element.d.ts"
+      ],
+      "react": [
+        "./dist/react/index.d.ts"
+      ],
+      "vue": [
+        "./dist/vue/index.d.ts"
+      ],
+      "angular": [
+        "./dist/angular/index.d.ts"
+      ],
+      "react-native": [
+        "./dist/react-native/index.d.ts"
+      ],
+      "render": [
+        "./dist/render.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "@angular/core": ">=17",
+    "react": ">=16.8",
+    "react-native": ">=0.70",
+    "react-native-svg": ">=13",
+    "vue": ">=3.2"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}

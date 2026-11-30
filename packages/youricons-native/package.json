@@ -1,0 +1,23 @@
+{
+  "name": "youricons-native",
+  "version": "0.1.0",
+  "description": "Recursos nativos de youricons: fuentes TTF (iOS y React Native en modo fuente), Android (vector drawables, fuentes, Kotlin/Compose) e iOS (xcassets, Swift).",
+  "license": "MIT",
+  "keywords": [
+    "icons",
+    "iconos",
+    "android",
+    "ios",
+    "react-native",
+    "font",
+    "youricons"
+  ],
+  "exports": {
+    "./*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "react-native.config.js"
+  ]
+}

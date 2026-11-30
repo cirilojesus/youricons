@@ -1,0 +1,111 @@
+name: youricons
+description: youricons para Flutter (Android, iOS, web y escritorio) como IconData.
+version: 0.1.0
+homepage: https://github.com/youricons/youricons
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: YourIcons-Thin
+      fonts:
+        - asset: fonts/YourIcons-Thin.ttf
+    - family: YourIcons-Light
+      fonts:
+        - asset: fonts/YourIcons-Light.ttf
+    - family: YourIcons
+      fonts:
+        - asset: fonts/YourIcons.ttf
+    - family: YourIcons-Bold
+      fonts:
+        - asset: fonts/YourIcons-Bold.ttf
+    - family: YourIcons-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Heavy.ttf
+    - family: YourIcons-Solid-Thin
+      fonts:
+        - asset: fonts/YourIcons-Solid-Thin.ttf
+    - family: YourIcons-Solid-Light
+      fonts:
+        - asset: fonts/YourIcons-Solid-Light.ttf
+    - family: YourIcons-Solid
+      fonts:
+        - asset: fonts/YourIcons-Solid.ttf
+    - family: YourIcons-Solid-Bold
+      fonts:
+        - asset: fonts/YourIcons-Solid-Bold.ttf
+    - family: YourIcons-Solid-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Solid-Heavy.ttf
+    - family: YourIcons-Pixel-Thin
+      fonts:
+        - asset: fonts/YourIcons-Pixel-Thin.ttf
+    - family: YourIcons-Pixel-Light
+      fonts:
+        - asset: fonts/YourIcons-Pixel-Light.ttf
+    - family: YourIcons-Pixel
+      fonts:
+        - asset: fonts/YourIcons-Pixel.ttf
+    - family: YourIcons-Pixel-Bold
+      fonts:
+        - asset: fonts/YourIcons-Pixel-Bold.ttf
+    - family: YourIcons-Pixel-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Pixel-Heavy.ttf
+    - family: YourIcons-Sketch-Thin
+      fonts:
+        - asset: fonts/YourIcons-Sketch-Thin.ttf
+    - family: YourIcons-Sketch-Light
+      fonts:
+        - asset: fonts/YourIcons-Sketch-Light.ttf
+    - family: YourIcons-Sketch
+      fonts:
+        - asset: fonts/YourIcons-Sketch.ttf
+    - family: YourIcons-Sketch-Bold
+      fonts:
+        - asset: fonts/YourIcons-Sketch-Bold.ttf
+    - family: YourIcons-Sketch-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Sketch-Heavy.ttf
+    - family: YourIcons-Ink-Thin
+      fonts:
+        - asset: fonts/YourIcons-Ink-Thin.ttf
+    - family: YourIcons-Ink-Light
+      fonts:
+        - asset: fonts/YourIcons-Ink-Light.ttf
+    - family: YourIcons-Ink
+      fonts:
+        - asset: fonts/YourIcons-Ink.ttf
+    - family: YourIcons-Ink-Bold
+      fonts:
+        - asset: fonts/YourIcons-Ink-Bold.ttf
+    - family: YourIcons-Ink-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Ink-Heavy.ttf
+    - family: YourIcons-Bubble-Thin
+      fonts:
+        - asset: fonts/YourIcons-Bubble-Thin.ttf
+    - family: YourIcons-Bubble-Light
+      fonts:
+        - asset: fonts/YourIcons-Bubble-Light.ttf
+    - family: YourIcons-Bubble
+      fonts:
+        - asset: fonts/YourIcons-Bubble.ttf
+    - family: YourIcons-Bubble-Bold
+      fonts:
+        - asset: fonts/YourIcons-Bubble-Bold.ttf
+    - family: YourIcons-Bubble-Heavy
+      fonts:
+        - asset: fonts/YourIcons-Bubble-Heavy.ttf
+    - family: YourIcons-Duotone
+      fonts:
+        - asset: fonts/YourIcons-Duotone.ttf
+    - family: YourIcons-Shine
+      fonts:
+        - asset: fonts/YourIcons-Shine.ttf
