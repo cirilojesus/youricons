@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Los iconos de youricons como archivos SVG sueltos: 11 estilos (outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon, gradient).",
   "license": "MIT",
+  "homepage": "https://github.com/cirilojesus/youricons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirilojesus/youricons.git",
+    "directory": "packages/youricons-svg"
+  },
+  "bugs": {
+    "url": "https://github.com/cirilojesus/youricons/issues"
+  },
   "keywords": [
     "icons",
     "iconos",

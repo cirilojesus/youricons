@@ -8,7 +8,7 @@
 //                               sube la versión (patch: 0.1.0 -> 0.1.1) y publica en npm
 //                               youricons, youricons-svg y youricons-native. Lo usa GitHub Actions
 //                               (.github/workflows/release.yml), que se lanza con el botón «Publicar versión» del
-//                               panel de admin; necesita NPM_TOKEN.
+//                               panel de admin; publica con Trusted Publishing (sin token).
 //
 // Si no hay iconos nuevos (icons/community.mjs no cambia) no hace nada.
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';

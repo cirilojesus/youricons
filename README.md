@@ -1,5 +1,15 @@
 # youricons
 
+[![npm](https://img.shields.io/npm/v/youricons?color=E8078F&label=npm)](https://www.npmjs.com/package/youricons)
+[![licencia](https://img.shields.io/npm/l/youricons?color=25264F)](LICENSE)
+
+**🌐 Web y buscador de iconos: [youricons-3af51.web.app](https://youricons-3af51.web.app)**: busca, prueba
+los estilos, grosores y esquinas, copia el código para cada plataforma y sube tus propios iconos.
+
+```bash
+npm i youricons
+```
+
 Librería de iconos open source al estilo de Font Awesome, Material Icons o Bootstrap Icons.
 Puedes usar cada icono **como fuente** (`font-family`, clases CSS o ligaduras) o **como SVG**, en **web**
 (HTML, React, Vue, Angular), en **apps móviles** (React Native, Flutter, Android nativo, iOS nativo)
@@ -334,7 +344,7 @@ npm run preview    # web local en http://localhost:4321 (landing + galería + su
 npm run site       # genera la web estática en site/dist (SITE_URL=https://... para la imagen de redes)
 npm run brand      # logos, favicon e iconos de app en brand/guia (desde brand/brand.mjs)
 npm run community  # trae de Firestore los iconos aprobados -> icons/community.mjs (luego npm run build)
-npm run deploy     # genera la web y la sube a Firebase Hosting + reglas de Firestore
+npm run deploy     # genera la web y la sube a Firebase Hosting (https://youricons-3af51.web.app) + reglas de Firestore
 npm run sheet      # sheet.svg: hoja de contacto con todos los iconos para revisarlos (ábrela en el navegador)
 ```
 
@@ -469,7 +479,10 @@ compila, pasa los tests, publica en npm y guarda en el repo `icons/community.mjs
 «publicar aunque no haya iconos nuevos» (por ejemplo, tras cambiar el trazo de uno ya publicado).
 
 Configuración, una sola vez:
-- En GitHub, el secreto `NPM_TOKEN` (token «Automation» de npm). Solo publica en npm.
+- La primera versión se publica a mano desde tu ordenador (`npm login` y `npm publish` de cada paquete).
+- Luego, en npmjs.com, en cada paquete (`youricons`, `youricons-svg`, `youricons-native`) > Settings >
+  **Trusted Publisher** > GitHub Actions: tu usuario, el repositorio y el workflow `release.yml`. Así
+  GitHub publica sin tokens de npm (no caducan ni hay que guardarlos). Solo publica en npm.
 - En el panel, el repositorio (`usuario/repo`) y un token de GitHub *fine-grained* limitado a ese
   repositorio con el permiso **Actions: Read and write** (nada más). Se guarda solo en ese navegador.
 

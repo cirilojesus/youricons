@@ -389,7 +389,7 @@
           <h2 style="margin-top:6px">Últimas publicaciones</h2><div id="pub-runs"><p>Cargando…</p></div>
         </div>
         <div class="box"><h2>GitHub</h2>
-          <p>El botón lanza el workflow «Nueva versión» de tu repositorio. Necesita un token <i>fine-grained</i> de GitHub limitado a ese repositorio con el permiso <b>Actions: Read and write</b> (nada más). Se guarda solo en este navegador. En el repo tiene que estar el secreto <code>NPM_TOKEN</code>.</p>
+          <p>El botón lanza el workflow «Nueva versión» de tu repositorio. Necesita un token <i>fine-grained</i> de GitHub limitado a ese repositorio con el permiso <b>Actions: Read and write</b> (nada más). Se guarda solo en este navegador. En npmjs.com, cada paquete tiene que tener este repositorio como <i>Trusted Publisher</i>.</p>
           <div class="row">
             <div class="field"><label for="gh-repo">Repositorio</label><input id="gh-repo" placeholder="usuario/youricons" value="${esc(cfg.repo || '')}" /></div>
             <div class="field"><label for="gh-token">Token</label><input id="gh-token" type="password" autocomplete="off" placeholder="${cfg.token ? 'guardado (escribe otro para cambiarlo)' : 'github_pat_…'}" /></div>

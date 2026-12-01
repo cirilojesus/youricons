@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Librería de iconos: fuente (font-family), SVG, React, Vue, Angular, React Native y web component. Los SVG sueltos están en youricons-svg y los recursos nativos (Android, iOS, fuentes TTF) en youricons-native.",
   "license": "MIT",
+  "homepage": "https://github.com/cirilojesus/youricons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirilojesus/youricons.git",
+    "directory": "packages/youricons"
+  },
+  "bugs": {
+    "url": "https://github.com/cirilojesus/youricons/issues"
+  },
   "keywords": [
     "icons",
     "iconos",

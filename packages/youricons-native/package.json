@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Recursos nativos de youricons: fuentes TTF (iOS y React Native en modo fuente), Android (vector drawables, fuentes, Kotlin/Compose) e iOS (xcassets, Swift).",
   "license": "MIT",
+  "homepage": "https://github.com/cirilojesus/youricons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirilojesus/youricons.git",
+    "directory": "packages/youricons-native"
+  },
+  "bugs": {
+    "url": "https://github.com/cirilojesus/youricons/issues"
+  },
   "keywords": [
     "icons",
     "iconos",

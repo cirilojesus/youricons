@@ -18,6 +18,9 @@ packages/flutter/lib/youricons.dart
 sheet.png
 font-check.png
 site/dist/
+# copias que hace el build para npm
+packages/youricons/README.md
+packages/*/LICENSE
 
 # paquetes de prueba de `npm run release`
 release/

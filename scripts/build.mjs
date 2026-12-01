@@ -10,7 +10,7 @@
 // Arquitectura: cada icono se guarda como "trazos vivos" (ops) y se dibuja en tiempo real, de modo que
 // el grosor, la redondez y el estilo (outline/solid/duotone/pixel) se eligen al usarlo. Solo las fuentes
 // necesitan versiones precalculadas.
-import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -98,6 +98,9 @@ const CORE = PKG('youricons', 'dist');
 const SVGS = PKG('youricons-svg', 'dist');
 const NATIVE = PKG('youricons-native', 'dist');
 clean(CORE); clean(SVGS); clean(NATIVE);
+// README (página del paquete en npm) y LICENSE: npm solo incluye los que están en la carpeta del paquete
+copyFileSync(join(ROOT, 'README.md'), PKG('youricons', 'README.md'));
+for (const p of ['youricons', 'youricons-svg', 'youricons-native']) copyFileSync(join(ROOT, 'LICENSE'), PKG(p, 'LICENSE'));
 
 // SVG estáticos (grosor normal), en su propio paquete: youricons-svg/dist/<estilo>/<nombre>.svg,
 // generados con el mismo renderer que los componentes

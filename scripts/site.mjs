@@ -1,7 +1,7 @@
 // Genera la web estática de youricons en site/dist/, lista para subir a cualquier hosting
 // (Netlify, Vercel, Cloudflare Pages, GitHub Pages, un servidor con nginx...).
 //   npm run site                         -> site/dist/
-//   SITE_URL=https://midominio.com/ npm run site   (para que la imagen de redes lleve la URL completa)
+//   SITE_URL=https://midominio.com/ npm run site   (URL de la web; por defecto la de Firebase Hosting)
 // Usa los archivos ya generados del paquete (npm run build:icons) y de la marca (npm run brand).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -43,7 +43,8 @@ writeFileSync(join(A, 'outfit-bold.woff2'), ttfToWoff2(readFileSync(join(BRAND, 
 // página
 const pkg = JSON.parse(readFileSync(join(PKG, 'package.json'), 'utf8'));
 const count = JSON.parse(readFileSync(join(DIST, 'icons.json'), 'utf8')).length;
-let siteUrl = process.env.SITE_URL || '';
+// web publicada (Firebase Hosting); cuando haya dominio propio: SITE_URL=https://iconos.midominio.com/ npm run site
+let siteUrl = process.env.SITE_URL || 'https://youricons-3af51.web.app/';
 if (siteUrl && !siteUrl.endsWith('/')) siteUrl += '/';
 const html = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8')
   .replaceAll('%VERSION%', pkg.version)

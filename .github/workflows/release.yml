@@ -1,7 +1,8 @@
 # Publica en npm una versión nueva de youricons (youricons, youricons-svg y youricons-native) con los iconos de la comunidad aprobados.
 # Solo corre cuando tú lo lanzas: con el botón «Publicar versión» del panel de admin (admin.html > Publicar)
 # o desde la pestaña Actions > "Nueva versión" > Run workflow. No hay cron.
-# Necesita el secreto NPM_TOKEN (Settings > Secrets and variables > Actions): un token "Automation" de npm.
+# Publica con Trusted Publishing de npm (sin tokens): en npmjs.com, en cada paquete (youricons, youricons-svg,
+# youricons-native) > Settings > Trusted Publisher > GitHub Actions: este repositorio y el workflow release.yml.
 name: Nueva versión
 
 on:
@@ -14,6 +15,7 @@ on:
 
 permissions:
   contents: write # para guardar en el repo la versión y los códigos de la fuente
+  id-token: write # Trusted Publishing: npm comprueba que publica este workflow (y añade la procedencia)
 
 concurrency:
   group: release
@@ -28,16 +30,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
           cache: npm
+
+      # Trusted Publishing necesita npm 11.5.1 o superior
+      - run: npm install -g npm@latest
 
       - run: npm ci
 
       - id: release
         # desde la API (botón del admin) los inputs llegan como texto: se compara con 'true'
         run: node scripts/release.mjs --publish ${{ github.event.inputs.force == 'true' && '--force' || '' }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # los iconos nuevos, sus códigos en la fuente (estables para siempre) y la versión, guardados en el repo
       - if: steps.release.outputs.changed == 'true'
