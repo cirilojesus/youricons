@@ -45,11 +45,25 @@ if (before === after && !FORCE) {
 }
 if (removed.length) console.warn(`\nrelease: ojo, estos iconos ya no están aprobados y saldrán del paquete: ${removed.join(', ')}`);
 
+// versiones ya publicadas de un paquete ([] si aún no existe)
+const published = (p) => {
+  try { return [].concat(JSON.parse(execFileSync(NPM, ['view', p, 'versions', '--json'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))); }
+  catch { return []; }
+};
+
 // 2. versión: solo al publicar (en la prueba local se queda la actual)
 const pkg = JSON.parse(read(PKG_FILE));
+let pending = PACKAGES;
 if (PUBLISH) {
+  // siguiente patch; si una publicación anterior se quedó a medias (algún paquete ya tiene esa versión y otros no),
+  // se reutiliza la versión y solo se publican los que faltan
+  const have = Object.fromEntries(PACKAGES.map((p) => [p, published(p)]));
   const [ma, mi, pa] = pkg.version.split('.').map(Number);
-  pkg.version = `${ma}.${mi}.${pa + 1}`;
+  let n = pa + 1;
+  while (PACKAGES.every((p) => have[p].includes(`${ma}.${mi}.${n}`))) n++;
+  pkg.version = `${ma}.${mi}.${n}`;
+  pending = PACKAGES.filter((p) => !have[p].includes(pkg.version));
+  if (pending.length < PACKAGES.length) console.log(`\nrelease: ${pkg.version} ya está en npm para ${PACKAGES.filter((p) => !pending.includes(p)).join(', ')}; se publican solo ${pending.join(', ')}`);
   for (const p of PACKAGES) {
     const j = JSON.parse(read(pkgFile(p)));
     j.version = pkg.version;
@@ -64,8 +78,8 @@ run(NPM, ['test']);
 
 // 4. publicar (CI) o empaquetar para probar en local
 if (PUBLISH) {
-  for (const p of PACKAGES) run(NPM, ['publish', `--workspace=packages/${p}`, '--access', 'public']);
-  console.log(`\nrelease: publicados ${PACKAGES.map((p) => `${p}@${pkg.version}`).join(', ')} en npm.`);
+  for (const p of pending) run(NPM, ['publish', `--workspace=packages/${p}`, '--access', 'public']);
+  console.log(`\nrelease: publicados ${pending.map((p) => `${p}@${pkg.version}`).join(', ')} en npm.`);
 } else {
   const dir = join(ROOT, 'release');
   mkdirSync(dir, { recursive: true });
