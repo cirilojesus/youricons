@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { ttfToWoff2 } from './lib/font.mjs';
+import { readmeImages } from './readme-images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = join(ROOT, 'packages', 'youricons');
@@ -81,6 +82,9 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
     { src: 'assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
   ],
 }, null, 2) + '\n');
+// imágenes del README (GitHub y npm las cargan desde aquí)
+await readmeImages(DIST, join(A, 'readme'));
+
 writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /admin\n');
 writeFileSync(join(OUT, '.nojekyll'), ''); // GitHub Pages: sirve los archivos tal cual
 

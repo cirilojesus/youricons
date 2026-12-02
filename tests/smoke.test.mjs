@@ -186,3 +186,12 @@ test('all.mjs: mismo icono que index por nombre', async () => {
   assert.equal(Object.keys(all.icons).length, Object.keys(all.codepoints).length);
   for (const n of all.names) assert.ok(all.icons[n], `sin datos: ${n}`);
 });
+
+test('youricons-svg y youricons-native: las rutas de la documentación se resuelven', () => {
+  const req = createRequire(import.meta.url);
+  for (const s of ['youricons-svg/dist/outline/home.svg', 'youricons-svg/outline/home.svg',
+    'youricons-native/dist/fonts/YourIcons.ttf', 'youricons-native/fonts/YourIcons.ttf', 'youricons-native/dist/android/YourIcons.kt']) {
+    const p = req.resolve(s);
+    assert.ok(existsSync(p) && !p.includes('/dist/dist/'), `${s} -> ${p}`);
+  }
+});

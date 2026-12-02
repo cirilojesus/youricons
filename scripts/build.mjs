@@ -416,6 +416,8 @@ const fontVariantOf = (v) => ({ duotone: 'outline', shadow: 'outline', neon: 'ou
 write(
   join(ANDROID, 'YourIconsCompose.kt'),
   `// Helper opcional para Jetpack Compose. Copia este archivo junto a res/font/youricons*.ttf
+// IMPORTANTE: usa las fuentes de tu app (R.font...). Añade debajo de "package" el import del R de tu app,
+// por ejemplo: import com.miempresa.miapp.R   (o cambia "package com.youricons" por el paquete de tu app).
 package com.youricons
 
 import androidx.compose.foundation.layout.Box

@@ -22,6 +22,7 @@
     "youricons"
   ],
   "exports": {
+    "./dist/*": "./dist/*",
     "./*": "./dist/*",
     "./package.json": "./package.json"
   },
