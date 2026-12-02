@@ -10,7 +10,7 @@
     "build": "npm run build:icons && npm run build:angular && node scripts/copy-angular.mjs",
     "build:icons": "node scripts/build.mjs",
     "build:angular": "npm run build --workspace=packages/angular",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "preview": "node scripts/site.mjs && node scripts/preview.mjs",
     "sheet": "node scripts/sheet.mjs sheet.svg",
     "brand": "node scripts/brand.mjs",
