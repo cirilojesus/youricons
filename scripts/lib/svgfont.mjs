@@ -7,9 +7,10 @@ const hexEntity = (cp) => `&#x${cp.toString(16)};`;
 
 /**
  * Fuente SVG (formato SVG 1.1 fonts) con un glifo por codepoint y otro por ligadura (nombre del icono).
- * Métricas: 1000 unidades por em, ascent 875, descent -125 (igual que Font Awesome).
+ * Métricas: 512 unidades por em, ascent 448, descent -64 (las de Font Awesome). Con 512 la fuente pesa menos que
+ * con 1000 y la precisión (1/21 de unidad de la cuadrícula) sigue siendo invisible.
  */
-export function buildSvgFont(icons, { family, unitsPerEm = 1000, ascent = 875, descent = -125, grid = 24 }) {
+export function buildSvgFont(icons, { family, unitsPerEm = 512, ascent = 448, descent = -64, grid = 24 }) {
   const glyphs = [];
   for (const ic of icons) {
     const d = toFontPath(ic.d, unitsPerEm / grid, ascent);

@@ -33,12 +33,13 @@
 
 ## Por qué youricons
 
-- **Más de 1.400 iconos** en 43 categorías, dibujados en una cuadrícula de 24×24.
+- **Más de 1.400 iconos** en 44 categorías, dibujados en una cuadrícula de 24×24.
 - **11 estilos** para cada icono: outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon y gradient.
 - **Grosor y esquinas a tu gusto**: cinco grosores (o el número que quieras) y cuatro tipos de esquina.
 - **SVG o fuente**: el mismo icono se ve igual como `<svg>` o como `<i class="yi yi-home">`.
 - **Para todo**: HTML, React, Vue, Angular, web components, React Native, Android e iOS.
 - **Sin dependencias** y con *tree-shaking*: si importas un icono, solo viaja ese (unos 5 KB con gzip).
+- **Funciona sin conexión**: todos los iconos y fuentes van dentro del paquete; no se descarga nada al usarlos.
 - **Con tipos de TypeScript**: el editor te sugiere los nombres de los iconos y las opciones.
 - **Hecho también por la comunidad**: cualquiera puede subir su icono desde la web.
 
@@ -255,6 +256,9 @@ import { YIcon, YiHome } from 'youricons/react-native';
 
 Funciona igual en Expo (`npx expo install react-native-svg`).
 
+¿Vienes de `@expo/vector-icons`? La [guía de migración](https://github.com/cirilojesus/youricons/blob/master/docs/migrar-desde-expo-vector-icons.md) tiene la tabla de nombres
+equivalentes (Feather, MaterialCommunityIcons, Ionicons…).
+
 ### Como fuente
 
 No necesita `react-native-svg`, pero hay que añadir las fuentes a la app:
@@ -320,9 +324,16 @@ tar -xzf youricons-native-*.tgz  # se descomprime en package/dist/
 | Archivo | Dónde va | Para |
 |---|---|---|
 | `res/drawable/yi_*.xml` | `res/drawable/` | iconos como vector drawable (SVG). Copia solo los que uses |
-| `res/font/youricons*.ttf` | `res/font/` | iconos como fuente |
+| `dist/fonts/*.ttf` | `res/font/`, con el nombre en minúsculas y `_` (ver abajo) | iconos como fuente |
 | `YourIcons.kt` | junto a tu código Kotlin | constantes con el carácter de cada icono |
 | `YourIconsCompose.kt` | junto a tu código Kotlin | `YiFontIcon` para Compose (opcional) |
+
+Las fuentes se copian con un comando (Android solo acepta minúsculas y `_` en `res/font`):
+
+```bash
+npx youricons-android-fonts app/src/main/res/font          # con npm
+node package/bin/android-fonts.mjs app/src/main/res/font    # con el paquete descomprimido
+```
 
 **2. En `YourIconsCompose.kt`**, añade debajo de `package com.youricons` el import del `R` de tu app (por ejemplo,
 `import com.miempresa.miapp.R`), porque usa tus `R.font`.

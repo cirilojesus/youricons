@@ -7,7 +7,8 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "youricons:local": "npm pack ../../packages/youricons ../../packages/youricons-native --pack-destination vendor && mv vendor/youricons-[0-9]*.tgz vendor/youricons-local.tgz && mv vendor/youricons-native-[0-9]*.tgz vendor/youricons-native-local.tgz && rm -rf node_modules/youricons node_modules/youricons-native && npm install ./vendor/youricons-local.tgz ./vendor/youricons-native-local.tgz && npx react-native-asset"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.88.1",
@@ -15,7 +16,8 @@
     "react-native": "0.88.1",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-svg": "^15.16.1",
-    "youricons": "file:vendor/youricons-0.1.0.tgz"
+    "youricons": "file:vendor/youricons-local.tgz",
+    "youricons-native": "file:vendor/youricons-native-local.tgz"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

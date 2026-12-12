@@ -45,7 +45,6 @@ dist/
 │   └── YourIcons-Shine.ttf    brillo de bubble y 3d
 ├── android/
 │   ├── res/drawable/yi_*.xml  un vector drawable por icono
-│   ├── res/font/youricons*.ttf las mismas fuentes, con nombres válidos en Android
 │   ├── YourIcons.kt           constantes de cada icono (YourIcons.HOME)
 │   └── YourIconsCompose.kt    YiFontIcon para Jetpack Compose (opcional)
 └── ios/
@@ -82,9 +81,16 @@ También puedes bajar archivos sueltos desde el CDN, por ejemplo
 | De `dist/android/` | A | Para |
 |---|---|---|
 | `res/drawable/yi_*.xml` | `res/drawable/` | iconos como imagen vectorial (copia solo los que uses) |
-| `res/font/youricons*.ttf` | `res/font/` | iconos como fuente |
+| `dist/fonts/*.ttf` | `res/font/`, con el nombre en minúsculas y `_` (ver abajo) | iconos como fuente |
 | `YourIcons.kt` | junto a tu código Kotlin | constantes `YourIcons.HOME`… |
 | `YourIconsCompose.kt` | junto a tu código Kotlin | `YiFontIcon` para Compose (opcional) |
+
+Las fuentes se copian con un comando (Android solo acepta minúsculas y `_` en `res/font`):
+
+```bash
+npx youricons-android-fonts app/src/main/res/font          # con npm
+node package/bin/android-fonts.mjs app/src/main/res/font    # con el paquete descomprimido
+```
 
 **2. En `YourIconsCompose.kt`** añade, debajo de `package com.youricons`, el import del `R` de tu app (por ejemplo
 `import com.miempresa.miapp.R`). Lo necesita para encontrar las fuentes en `R.font`.

@@ -19,6 +19,64 @@ const CUT = { x: 1, X: 1, xd: 1, xo: 1, xb: 1, xr: 1 };
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const strokeWidth = (w) => (typeof w === 'number' ? w : WEIGHTS[w] || WEIGHTS.regular);
 
+// ---------------------------------------------------------------- datos compactos
+// El paquete guarda los números de los paths y de los bocetos como enteros en base 32 (un carácter por cada 5 bits;
+// los 32 primeros símbolos cierran el número y los 32 siguientes indican que sigue). Un path empieza por "~" y la
+// cantidad de decimales ("~2M...", "~3M..."); un boceto, por "~". Los datos sin "~" (p. ej. los iconos de la
+// comunidad) se usan tal cual.
+const DIG = '0123456789BDEFGIJKNOPRUWXYbdefgijknopruwxy!#$%()*+,-./:;=?@[]^_|';
+function nums(str, i, out) {
+  let v = 0, sh = 0;
+  for (; i < str.length; i++) {
+    const d = DIG.indexOf(str[i]);
+    if (d < 0) break;
+    if (d < 32) { v += d * 2 ** sh; out.push(v % 2 ? -(v + 1) / 2 : v / 2); v = 0; sh = 0; } else { v += (d - 32) * 2 ** sh; sh += 5; }
+  }
+  return i;
+}
+function unpath(d) {
+  if (typeof d !== 'string' || d[0] !== '~') return d;
+  const k = 10 ** +d[1];
+  let s = '';
+  for (let i = 2; i < d.length;) {
+    const c = d[i++];
+    const v = [];
+    i = nums(d, i, v);
+    s += c + v.map((n) => r3(n / k)).join(' ').replace(/ -/g, '-');
+  }
+  return s;
+}
+const unpoints = (p) => {
+  if (typeof p !== 'string' || p[0] !== '~') return p;
+  const v = [];
+  nums(p, 1, v);
+  return v.join(' ');
+};
+const STROKES = { s: 1, S: 1, X: 1 };
+// ops del solid: ["=T", i] es la op i del outline con el tipo T (si pasa de trazo a relleno, sin el grosor)
+const unops = (ops, base) => ops && ops.map((op) => {
+  if (op[0][0] === '=') {
+    const t = op[0].slice(1), src = base[op[1]];
+    return [t].concat(STROKES[src[0]] && !STROKES[t] ? [src[1]].concat(src.slice(3)) : src.slice(1));
+  }
+  return op.map((v, i) => (i && typeof v === 'string' ? (op[0] === 'P' && i === 1 ? unpoints(v) : unpath(v)) : v));
+});
+const unpacked = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+/** Datos de un icono listos para dibujar (descomprime los del paquete una sola vez). */
+export function unpack(icon) {
+  if (!icon || !unpacked) return icon;
+  let u = unpacked.get(icon);
+  if (!u) {
+    u = Object.assign({}, icon);
+    u.o = unops(icon.o);
+    if (icon.s) u.s = unops(icon.s, u.o);
+    if (icon.k) u.k = unops(icon.k, u.o);
+    if (typeof icon.t === 'string') u.t = unpath(icon.t);
+    unpacked.set(icon, u);
+  }
+  return u;
+}
+
 // ---------------------------------------------------------------- pixel
 // Bitmaps de 16x16 en base64. Grosor -> [bitmap, tamaño del píxel]: los finos encogen el píxel (dejando hueco)
 // y los gruesos usan bitmaps con líneas de 2 píxeles.
@@ -33,8 +91,23 @@ function bits(str) {
   }
   return out;
 }
-function pixelPath(str, corners, scale) {
-  const px = bits(str);
+// engorda el bitmap: 1 = un píxel a la derecha (bold), 2 = a la derecha y abajo (heavy, líneas de 2 píxeles)
+function dilate(px, n) {
+  if (!n) return px;
+  const out = px.slice();
+  const dirs = n === 1 ? [[1, 0]] : [[1, 0], [0, 1], [1, 1]];
+  for (let y = 0; y < PX; y++) {
+    for (let x = 0; x < PX; x++) {
+      if (!px[y * PX + x]) continue;
+      for (let i = 0; i < dirs.length; i++) {
+        const X = x + dirs[i][0], Y = y + dirs[i][1];
+        if (X < PX && Y < PX) out[Y * PX + X] = 1;
+      }
+    }
+  }
+  return out;
+}
+function pixelPath(px, corners, scale) {
   const s = r3(CELL * scale), pad = r3((CELL - s) / 2), r = r3(s / 2), rr = r3(s * 0.28);
   let d = '';
   for (let y = 0; y < PX; y++) {
@@ -145,8 +218,10 @@ function paint(ops, K, corners, color, prefix, seed, mode) {
   const rand = seeded(seed || prefix);
   const sharp = corners === 'sharp';
   const extra = (CORNERS[corners] || 0) * 0.6;
-  const delta = r3(K - 1);
-  const W = (w) => r3((w == null ? 2 : w) * K);
+  const delta = r3(K - 1), deltaK = delta;
+  // K < 0 solo se usa para encoger la forma (máscara del brillo): los rellenos con trazo se encogen lo que falte
+  const shrink = (w) => (K < 0 ? r3(((w == null ? 2 : w) * K) / 2) : 0);
+  const W = (w) => r3(Math.max(0, (w == null ? 2 : w) * K));
   const R = (v, w, h) => (sharp ? 0 : r3(Math.max(0, Math.min(v + extra, w / 2, h / 2))));
   // trazos: a = [d, w, dSoft, dRounder, dSharp];  rellenos: a = [d, dSoft, dRounder, dSharp]
   const pick = (a, i) => (corners === 'soft' && a[i]) || (corners === 'rounder' && (a[i + 1] || a[i])) || (sharp && a[i + 2]) || a[0];
@@ -162,7 +237,8 @@ function paint(ops, K, corners, color, prefix, seed, mode) {
   const defs = [];
   const newId = () => prefix + defs.length;
   // relleno de un path que crece (delta > 0) o se estrecha (delta < 0) con el grosor
-  const fillPath = (d, c) => {
+  const fillPath = (d, c, dl) => {
+    const delta = dl == null ? deltaK : dl;
     if (delta > 0) return ['path', { d: d, fill: c, stroke: c, 'stroke-width': r3(2 * delta), 'stroke-linejoin': join }];
     if (delta < 0) {
       const id = newId();
@@ -194,7 +270,7 @@ function paint(ops, K, corners, color, prefix, seed, mode) {
           ['path', Object.assign({ d: wobble(a[0], a[2], rand, 0.7) }, stroke((sw == null ? 2 : sw) * 0.5, c))],
         ];
       }
-      case 'S': return ['path', Object.assign({ d: D(a) }, both(a[1], c))];
+      case 'S': return shrink(a[1]) ? fillPath(D(a), c, shrink(a[1])) : ['path', Object.assign({ d: D(a) }, both(a[1], c))];
       case 'f': return fillPath(DF(a), c);
       case 'x': {
         // recorte con forma: en la máscara, el hueco se estrecha si el trazo engorda (y al revés)
@@ -204,11 +280,12 @@ function paint(ops, K, corners, color, prefix, seed, mode) {
         return out;
       }
       case 'c': case 'xr': return ['circle', Object.assign({ cx: a[0], cy: a[1], r: a[2] }, stroke(a[3], c))];
-      case 'C': return ['circle', Object.assign({ cx: a[0], cy: a[1], r: a[2] }, both(a[3], c))];
+      case 'C': return shrink(a[3]) ? ['circle', { cx: a[0], cy: a[1], r: r3(Math.max(0.1, a[2] + shrink(a[3]))), fill: c }] : ['circle', Object.assign({ cx: a[0], cy: a[1], r: a[2] }, both(a[3], c))];
       case 'd': return ['circle', { cx: a[0], cy: a[1], r: r3(Math.max(0.1, a[2] + delta)), fill: c }];
       case 'xd': return ['circle', { cx: a[0], cy: a[1], r: r3(Math.max(0.1, a[2] - delta)), fill: c }];
-      case 'o': case 'xo': return ['circle', { cx: a[0], cy: a[1], r: r3(a[2] * K), fill: c }];
-      case 'r': case 'R': return ['rect', Object.assign({ x: a[0], y: a[1], width: a[2], height: a[3], rx: R(a[4], a[2], a[3]) }, t === 'R' ? both(a[5], c) : stroke(a[5], c))];
+      case 'o': case 'xo': return ['circle', { cx: a[0], cy: a[1], r: r3(Math.max(0, a[2] * K)), fill: c }];
+      case 'r': case 'R': if (t === 'R' && shrink(a[5])) return box(a[0], a[1], a[2], a[3], a[4], shrink(a[5]), c);
+        return ['rect', Object.assign({ x: a[0], y: a[1], width: a[2], height: a[3], rx: R(a[4], a[2], a[3]) }, t === 'R' ? both(a[5], c) : stroke(a[5], c))];
       case 'b': return box(a[0], a[1], a[2], a[3], a[4], delta, c);
       case 'xb': return box(a[0], a[1], a[2], a[3], a[4], -delta, c);
     }
@@ -244,6 +321,7 @@ function paint(ops, K, corners, color, prefix, seed, mode) {
  */
 export function renderIcon(icon, o) {
   o = o || {};
+  icon = unpack(icon);
   let variant = o.variant || 'outline';
   if (variant === 'depth') variant = 'shadow'; // nombre antiguo
   const color = o.color || 'currentColor';
@@ -257,8 +335,9 @@ export function renderIcon(icon, o) {
 
   if (variant === 'pixel') {
     const pw = PIXEL_BY_WEIGHT[fixed ? 'regular' : nearestWeight(w)];
-    const p = typeof icon.p === 'string' ? icon.p : icon.p[pw[0]];
-    return [['path', { d: pixelPath(p, corners, pw[1]), fill: color }]];
+    // datos nuevos: un solo bitmap (se engorda aquí); antiguos: un bitmap por grosor
+    const px = typeof icon.p === 'string' ? dilate(bits(icon.p), fixed ? 0 : pw[0]) : bits(icon.p[pw[0]]);
+    return [['path', { d: pixelPath(px, corners, pw[1]), fill: color }]];
   }
   const solidOps = icon.s || icon.o;
   const layer = (ops, k, c, p) => paint(ops, k, corners, c, prefix + (p || ''));
@@ -268,13 +347,29 @@ export function renderIcon(icon, o) {
     defs.push.apply(defs, r.defs);
     if (wrap) out.push(['g', wrap, r.nodes]); else out.push.apply(out, r.nodes);
   };
+  // brillo de bubble y 3d: blanco sobre colores oscuros y negro sobre colores claros (p. ej. en modo oscuro)
+  const shine = (bk, dark, light) => {
+    const h = icon.h;
+    if (!h || !h.length) return;
+    const c = shineColor(color);
+    const a = { fill: c, opacity: c === '#000' ? dark : light };
+    if (typeof h === 'string' || typeof h[0] === 'string') { out.push(['path', Object.assign({ d: typeof h === 'string' ? h : h[0] }, a)]); return; }
+    // datos compactos: elipse [cx, cy, rx, ry, e] recortada con la forma encogida e unidades
+    const id = prefix + 'hl';
+    const r = paint(solidOps, bk - h[4], corners, '#fff', id);
+    defs.push.apply(defs, r.defs);
+    defs.push(['mask', { id: id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24 }, r.nodes]);
+    out.push(['g', { mask: 'url(#' + id + ')' }, [['path', Object.assign({ d: ellipseD(h[0], h[1], h[2], h[3], -30) }, a)]]]);
+  };
 
   switch (variant) {
     case 'solid':
       add(layer(solidOps, K, color));
       break;
     case 'duotone':
+      // capa secundaria: la silueta (forma solid sin recortes, con trazo fino)
       if (icon.t) out.push(['path', { d: icon.t, fill: sec, opacity: secOp }]);
+      else if (!fixed) add(layer(solidOps.filter((op) => !CUT[op[0]]), 0.5, sec, 't'), { opacity: secOp });
       add(layer(icon.o, K, color));
       break;
     case 'sketch':
@@ -285,12 +380,7 @@ export function renderIcon(icon, o) {
       // burbuja: formas rellenas e infladas con un brillo arriba a la izquierda
       corners = corners === 'sharp' ? 'round' : corners === 'round' ? 'soft' : 'rounder';
       add(paint(solidOps, Math.max(K, 1.1), corners, color, prefix));
-      const hl = typeof icon.h === 'string' ? [icon.h] : icon.h || [];
-      // brillo: blanco sobre colores oscuros y negro sobre colores claros (p. ej. iconos claros en modo oscuro)
-      if (hl[0]) {
-        const c = shineColor(color);
-        out.push(['path', { d: hl[0], fill: c, opacity: c === '#000' ? 0.4 : 0.6 }]);
-      }
+      shine(Math.max(K, 1.1), 0.4, 0.6);
       break;
     }
     case 'ink':
@@ -309,11 +399,7 @@ export function renderIcon(icon, o) {
       }
       out.push(['g', { opacity: 0.28 }, sh]);
       add(paint(solidOps, bk, corners, color, prefix + 'f'), { mask: fadeMask(defs, prefix + 'fm', 1, 0.42) });
-      const hl = typeof icon.h === 'string' ? [icon.h] : icon.h || [];
-      if (hl[0]) {
-        const c = shineColor(color);
-        out.push(['path', { d: hl[0], fill: c, opacity: c === '#000' ? 0.3 : 0.5 }]);
-      }
+      shine(bk, 0.3, 0.5);
       break;
     }
     case 'shadow': {
@@ -355,6 +441,13 @@ export function renderIcon(icon, o) {
       add(layer(icon.o, K, color));
   }
   return defs.length ? [['defs', {}, defs]].concat(out) : out;
+}
+
+// Elipse girada `rot` grados como path (react-native-svg no tiene <ellipse> en todas las versiones)
+function ellipseD(cx, cy, rx, ry, rot) {
+  const a = (rot * Math.PI) / 180, dx = rx * Math.cos(a), dy = rx * Math.sin(a);
+  const arc = 'A' + rx + ' ' + ry + ' ' + rot + ' 1 1 ';
+  return 'M' + r3(cx + dx) + ' ' + r3(cy + dy) + arc + r3(cx - dx) + ' ' + r3(cy - dy) + arc + r3(cx + dx) + ' ' + r3(cy + dy) + 'Z';
 }
 
 // Máscara de opacidad en diagonal (de `from` a `to`): no depende del color, así que puede compartir id.

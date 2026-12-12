@@ -16,7 +16,15 @@
     "icons",
     "iconos",
     "svg",
-    "youricons"
+    "youricons",
+    "icon",
+    "icon-library",
+    "icon-pack",
+    "svg-icons",
+    "duotone",
+    "free-icons",
+    "expo",
+    "react-native-svg"
   ],
   "exports": {
     "./dist/*": "./dist/*",

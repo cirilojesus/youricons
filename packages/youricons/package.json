@@ -22,7 +22,15 @@
     "vue",
     "angular",
     "react-native",
-    "youricons"
+    "youricons",
+    "icon",
+    "icon-library",
+    "icon-pack",
+    "svg-icons",
+    "duotone",
+    "free-icons",
+    "expo",
+    "react-native-svg"
   ],
   "type": "module",
   "sideEffects": [

@@ -1,6 +1,6 @@
 name: youricons
 description: youricons para Flutter (Android, iOS, web y escritorio) como IconData.
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/youricons/youricons
 
 environment:

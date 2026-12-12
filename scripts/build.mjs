@@ -15,15 +15,19 @@ import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { loadIcons, ROOT } from './lib/load.mjs';
-import { compile } from './lib/icon.mjs';
+import { compile, CUTS } from './lib/icon.mjs';
 import { runtimeData } from './lib/derive.mjs';
 import { toSvg as runtimeSvg, renderIcon, VARIANTS } from './runtime/render.mjs';
 import { nodesToD } from './lib/nodes.mjs';
-import { buildSvgFont, ttfToWoff2 } from './lib/font.mjs';
-import { WEIGHTS as STROKES } from './lib/geometry.mjs';
+import { buildSvgFont } from './lib/font.mjs';
+import { nativeTtf } from './lib/ttf.mjs';
+import { packData, packPath, tight } from './lib/pack.mjs';
+import { WEIGHTS as STROKES, toItem } from './lib/geometry.mjs';
 
 const require = createRequire(import.meta.url);
 const svg2ttf = require('svg2ttf');
+// WOFF2 con el compresor oficial de Google (WebAssembly): transforma los contornos y pesa un 12% menos
+const wawoff2 = require('wawoff2');
 
 const PKG = (...p) => join(ROOT, 'packages', ...p);
 const VERSION = JSON.parse(readFileSync(PKG('youricons', 'package.json'), 'utf8')).version;
@@ -74,6 +78,7 @@ for (const ic of icons) {
 write(cpFile, JSON.stringify(Object.fromEntries(Object.entries(codepoints).sort((a, b) => a[1] - b[1])), null, 2) + '\n');
 
 // ---------- 2. derivados de cada icono ----------
+let duoKept = 0;
 for (const ic of icons) {
   const o = { fixed: ic.fixed };
   ic.out = {}; // outline compilado por grosor
@@ -84,11 +89,24 @@ for (const ic of icons) {
   }
   // datos del renderer en tiempo real (mismo módulo que usa la web para los iconos de la comunidad)
   const rt = runtimeData({ name: ic.name, ops: ic.ops, solidOps: ic.solidOps, fixed: ic.fixed, regular: ic.out.regular });
-  ic.data = rt.data;
+  ic.data = packData(rt.data, { spot: rt.spot });
+  ic.shine = rt.data.h; // brillo como path, para la fuente Shine
+  // duotone: el renderer dibuja la capa secundaria con la forma solid sin recortes (no hace falta guardarla). Si en
+  // este icono esa forma se aleja de la silueta real (p. ej. contornos hechos con trazos abiertos), se guarda la silueta.
+  if (rt.duo) {
+    const layer = compile(ic.solidOps.filter((op) => !CUTS.has(op[0])), { stroke: 1, fixed: ic.fixed }).item;
+    const sil = toItem(rt.duo);
+    sil.reorient(true, true);
+    const area = (it) => Math.abs(it.area || 0);
+    const off = area(sil.unite(layer, { insert: false })) - area(sil.intersect(layer, { insert: false }));
+    if (off / Math.max(area(sil), 1e-6) > 0.03) { ic.data.t = packPath(rt.duo, 1); duoKept++; }
+  }
+  ic.d = tight(ic.out.regular.d); // outline normal compacto (sprite, Android, iOS)
   ic.pixel = rt.pixelD;
   ic.duo = rt.duo;
 }
 const catCount = new Set(icons.flatMap((i) => i.categories)).size;
+console.log(`  duotone: ${duoKept} iconos guardan su silueta; el resto la dibuja el renderer`);
 console.log(`✔ ${icons.length} iconos en ${catCount} categorías (${VARIANTS.length} estilos x 5 grosores x 4 redondeces en tiempo real)`);
 
 const svgOf = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">${inner}</svg>`;
@@ -110,7 +128,7 @@ for (const ic of icons) {
 write(
   join(CORE, 'sprite', 'youricons.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n` +
-    icons.map((ic) => `  <symbol id="${PREFIX}-${ic.name}" viewBox="0 0 24 24"><path d="${ic.out.regular.d}"/></symbol>`).join('\n') +
+    icons.map((ic) => `  <symbol id="${PREFIX}-${ic.name}" viewBox="0 0 24 24"><path d="${ic.d}"/></symbol>`).join('\n') +
     `\n</svg>\n`,
 );
 
@@ -142,7 +160,7 @@ const FONTS = [
   }))),
   // capas secundarias (se superponen con ::after): duotone y el brillo de bubble
   { cssFamily: FONT_FAMILY + ' Duotone', css: 400, file: 'youricons-duotone', native: FONT_FAMILY + '-Duotone', glyph: (ic) => ic.duo || EMPTY, variant: 'duotone', weight: 'regular' },
-  { cssFamily: FONT_FAMILY + ' Shine', css: 400, file: 'youricons-shine', native: FONT_FAMILY + '-Shine', glyph: (ic) => (typeof ic.data.h === 'string' ? ic.data.h : ic.data.h?.[0]) || EMPTY, variant: 'shine', weight: 'regular' },
+  { cssFamily: FONT_FAMILY + ' Shine', css: 400, file: 'youricons-shine', native: FONT_FAMILY + '-Shine', glyph: (ic) => ic.shine || EMPTY, variant: 'shine', weight: 'regular' },
 ];
 for (const f of FONTS) {
   const svgFont = buildSvgFont(icons.map((ic) => ({ ...ic, d: f.glyph(ic) })), { family: f.native });
@@ -154,7 +172,8 @@ for (const f of FONTS) {
       version: VERSION.replace(/^(\d+\.\d+).*/, '$1'),
     }).buffer,
   );
-  f.woff2 = ttfToWoff2(f.ttf);
+  f.woff2 = Buffer.from(await wawoff2.compress(f.ttf));
+  f.native_ttf = nativeTtf(f.ttf); // Android, iOS, React Native y Flutter: sin ligaduras ni nombres (~70 KB menos)
   f.hash = hash(f.woff2);
   write(join(CORE, 'fonts', `${f.file}.woff2`), f.woff2);
 }
@@ -235,10 +254,12 @@ ${[2, 3, 4, 5].map((n) => `.${PREFIX}-${n}x { font-size: ${n}em; }`).join('\n')}
 .${PREFIX}-flip-h { transform: scaleX(-1); }
 .${PREFIX}-flip-v { transform: scaleY(-1); }
 @media (prefers-reduced-motion: reduce) { .${PREFIX}-spin, .${PREFIX}-pulse { animation: none; } }
+/* iconos: cada clase solo guarda su carácter en --yi; ::before (y la capa ::after de duotone, bubble y 3d) lo pintan.
+   Así cada icono ocupa una regla corta en vez de cuatro selectores. */
+.${PREFIX}::before, .${PREFIX}.${PREFIX}-duotone::after, .${PREFIX}.${PREFIX}-bubble::after, .${PREFIX}.${PREFIX}-3d::after { content: var(--${PREFIX}); }
 /* alias: yi-<nombre>-fill = yi-<nombre> en solid */
-${icons.filter((ic) => ic.hasFill).map((ic) => `.${PREFIX}.${PREFIX}-${ic.name}-fill { font-family: '${FONT_FAMILY} Solid' !important; } .${PREFIX}-${ic.name}-fill::before { content: '\\${hex(ic.cp)}'; }`).join('\n')}
-/* iconos */
-${icons.map((ic) => `.${PREFIX}-${ic.name}::before, .${PREFIX}-duotone.${PREFIX}-${ic.name}::after, .${PREFIX}-bubble.${PREFIX}-${ic.name}::after, .${PREFIX}-3d.${PREFIX}-${ic.name}::after { content: '\\${hex(ic.cp)}'; }`).join('\n')}
+${icons.filter((ic) => ic.hasFill).map((ic) => `.${PREFIX}.${PREFIX}-${ic.name}-fill { font-family: '${FONT_FAMILY} Solid' !important; --${PREFIX}: '\\${hex(ic.cp)}'; }`).join('\n')}
+${icons.map((ic) => `.${PREFIX}-${ic.name} { --${PREFIX}: '\\${hex(ic.cp)}'; }`).join('\n')}
 `;
 }
 const minify = (s) =>
@@ -263,7 +284,7 @@ export type YiWeight = YiWeightName | number;
 export type YiCorners = 'sharp' | 'round' | 'soft' | 'rounder';
 export type YiVariant = 'outline' | 'solid' | 'duotone' | 'pixel' | 'sketch' | 'ink' | 'bubble' | 'shadow' | '3d' | 'neon' | 'gradient' | 'depth';
 /** Datos de un icono (trazos vivos). */
-export interface YiIconData { readonly n: string; readonly o: readonly unknown[]; readonly s?: readonly unknown[]; readonly k?: readonly unknown[]; readonly t?: string; readonly h?: string | readonly string[]; readonly p: string | readonly string[]; readonly f?: 1; }
+export interface YiIconData { readonly n: string; readonly o: readonly unknown[]; readonly s?: readonly unknown[]; readonly k?: readonly unknown[]; readonly t?: string; readonly h?: string | readonly string[] | readonly number[]; readonly p: string | readonly string[]; readonly f?: 1; }
 export interface YiRenderOptions {
   /** Estilo: outline (por defecto), solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon, gradient. */
   variant?: YiVariant;
@@ -286,12 +307,21 @@ export declare function renderIcon(icon: YiIconData, opts?: YiRenderOptions): Yi
 export declare function serialize(nodes: YiNode[]): string;
 export declare function toSvg(icon: YiIconData, opts?: ToSvgOptions): string;
 export declare function camelAttrs(a: Record<string, unknown>): Record<string, unknown>;
+/** Datos de un icono listos para dibujar (descomprime los del paquete). */
+export declare function unpack(icon: YiIconData): YiIconData;
 `,
 );
-write(join(CORE, 'index.mjs'), `${BANNER}\nexport * from './render.mjs';\n${icons.map((ic) => `export const ${dataName(ic.name)} = /*#__PURE__*/ ${J(ic.data)};`).join('\n')}\n`);
+// cada icono como JSON.parse('...'): Hermes (React Native) lo guarda como un solo texto en vez de miles de
+// instrucciones para crear arrays (el bytecode pesa la mitad), y los motores JS lo cargan más rápido
+const JP = (data) => {
+  const j = J(data);
+  if (/['\\]/.test(j)) throw new Error('datos con comillas simples o barras: ' + data.n);
+  return `JSON.parse('${j}')`;
+};
+write(join(CORE, 'index.mjs'), `${BANNER}\nexport * from './render.mjs';\n${icons.map((ic) => `export const ${dataName(ic.name)} = /*#__PURE__*/ ${JP(ic.data)};`).join('\n')}\n`);
 write(
   join(CORE, 'index.cjs'),
-  `${BANNER}\n'use strict';\nObject.assign(exports, require('./render.cjs'));\n${icons.map((ic) => `exports.${dataName(ic.name)} = ${J(ic.data)};`).join('\n')}\n`,
+  `${BANNER}\n'use strict';\nObject.assign(exports, require('./render.cjs'));\n${icons.map((ic) => `exports.${dataName(ic.name)} = ${JP(ic.data)};`).join('\n')}\n`,
 );
 const nameUnion = icons.map((ic) => J(ic.name)).join(' | ');
 write(
@@ -307,9 +337,7 @@ export const icons = {};
 for (const n of ${J(icons.map((ic) => ic.name))}) icons[n] = ${src}[_k(n)];
 `;
 // youricons.js (para <script> desde un CDN) sí lleva los datos dentro: es un único archivo
-const allInline = `export const icons = {
-${icons.map((ic) => `  ${J(ic.name)}: ${J(ic.data)},`).join('\n')}
-};
+const allInline = `export const icons = ${JP(Object.fromEntries(icons.map((ic) => [ic.name, ic.data])))};
 `;
 const allTail = `export const categories = {${icons.map((ic) => `${J(ic.name)}:${J(ic.categories)}`).join(',')}};
 export const codepoints = {${icons.map((ic) => `${J(ic.name)}:${ic.cp}`).join(',')}};
@@ -319,14 +347,14 @@ export function getIcon(name) {
   if (icons[name]) return icons[name];
   if (name && name.slice(-5) === '-fill') {
     const base = icons[name.slice(0, -5)];
-    if (base) return Object.assign({}, base, { o: base.s || base.o });
+    if (base) { const u = unpack(base); return Object.assign({}, u, { o: u.s || u.o, s: undefined }); }
   }
   return null;
 }
 `;
 const allBody = allIcons('I') + allTail;
-write(join(CORE, 'all.mjs'), `${BANNER}\nimport * as I from './index.mjs';\n${allBody}`);
-write(join(CORE, 'all.cjs'), `${BANNER}\n'use strict';\nconst I = require('./index.cjs');\n${toCjs(allBody)}Object.assign(exports, { ${exportedNames(allBody).join(', ')} });\n`);
+write(join(CORE, 'all.mjs'), `${BANNER}\nimport * as I from './index.mjs';\nimport { unpack } from './render.mjs';\n${allBody}`);
+write(join(CORE, 'all.cjs'), `${BANNER}\n'use strict';\nconst I = require('./index.cjs');\nconst { unpack } = require('./render.cjs');\n${toCjs(allBody)}Object.assign(exports, { ${exportedNames(allBody).join(', ')} });\n`);
 write(
   join(CORE, 'all.d.ts'),
   `import type { YiIconName } from './index';
@@ -383,13 +411,14 @@ for (const ic of icons) {
     android:tint="?attr/colorControlNormal">
   <path
       android:fillColor="@android:color/white"
-      android:pathData="${ic.out.regular.d}"/>
+      android:pathData="${ic.d}"/>
 </vector>
 `,
   );
 }
 const resName = (f) => f.native.toLowerCase().replace(/-/g, '_');
-for (const f of FONTS) write(join(ANDROID, 'res', 'font', `${resName(f)}.ttf`), f.ttf);
+// las fuentes no se copian aquí (serían las mismas 32 TTF otra vez): `npx youricons-android-fonts` las copia de
+// dist/fonts con estos nombres (resName)
 write(
   join(ANDROID, 'YourIcons.kt'),
   `// youricons v${VERSION} - generado automáticamente, no editar.
@@ -415,7 +444,7 @@ const FONT_VARIANTS = ['outline', 'solid', 'pixel', 'sketch', 'ink', 'bubble']; 
 const fontVariantOf = (v) => ({ duotone: 'outline', shadow: 'outline', neon: 'outline', gradient: 'solid', '3d': 'bubble' }[v] || v);
 write(
   join(ANDROID, 'YourIconsCompose.kt'),
-  `// Helper opcional para Jetpack Compose. Copia este archivo junto a res/font/youricons*.ttf
+  `// Helper opcional para Jetpack Compose. Necesita las fuentes en res/font (npx youricons-android-fonts)
 // IMPORTANTE: usa las fuentes de tu app (R.font...). Añade debajo de "package" el import del R de tu app,
 // por ejemplo: import com.miempresa.miapp.R   (o cambia "package com.youricons" por el paquete de tu app).
 package com.youricons
@@ -477,7 +506,7 @@ write(join(IOS, 'YourIcons.xcassets', 'Contents.json'), JSON.stringify({ info: {
 for (const ic of icons) {
   const n = `${PREFIX}_${snake(ic.name)}`;
   const dir = join(IOS, 'YourIcons.xcassets', `${n}.imageset`);
-  write(join(dir, `${n}.svg`), svgOf(`<path d="${ic.out.regular.d}"/>`).replace('fill="currentColor"', 'fill="#000000"') + '\n');
+  write(join(dir, `${n}.svg`), svgOf(`<path d="${ic.d}"/>`).replace('fill="currentColor"', 'fill="#000000"') + '\n');
   write(
     join(dir, 'Contents.json'),
     JSON.stringify({
@@ -627,24 +656,39 @@ const YiFontIcon = /*#__PURE__*/ forwardRef(function YiFontIcon({ name, size, co
     ...rest,
   });
 });
+`;
+// YIcon con todos los iconos (síncrono)
+const reactYIcon = `
 /** Un solo componente para todos los iconos: <YIcon name="home" variant="duotone" weight="bold" corners="sharp" /> */
 const YIcon = /*#__PURE__*/ forwardRef(function YIcon({ name, mode, ...rest }, ref) {
   if (mode === 'font') return createElement(YiFontIcon, { ...rest, name, ref });
   return createElement(BASE, { ...rest, icon: getIcon(name), ref });
 });
 `;
+const comps = (I, cjs) => icons.map((ic) => cjs
+  ? `exports.${compName(ic.name)} = make(${I}.${dataName(ic.name)}, '${compName(ic.name)}');`
+  : `export const ${compName(ic.name)} = /*#__PURE__*/ make(${I}.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n');
+// base.*: componentes sin datos (módulo interno que comparten index.* y los componentes)
+write(
+  join(REACT, 'base.mjs'),
+  `${BANNER}\n${reactBase(`import { createElement, forwardRef } from 'react';\nimport { renderIcon, camelAttrs } from '../render.mjs';`)}export { BASE as YiIcon, YiFontIcon, make as createIcon };\n`,
+);
+write(
+  join(REACT, 'base.cjs'),
+  `${BANNER}\n'use strict';\n${reactBase(`const { createElement, forwardRef } = require('react');\nconst { renderIcon, camelAttrs } = require('../render.cjs');`)}Object.assign(exports, { YiIcon: BASE, YiFontIcon, createIcon: make });\n`,
+);
 write(
   join(REACT, 'index.mjs'),
-  `${BANNER}\n${reactBase(`import { createElement, forwardRef } from 'react';\nimport * as I from '../index.mjs';\nimport { renderIcon, camelAttrs } from '../render.mjs';\nimport { getIcon } from '../all.mjs';`)}
+  `${BANNER}\nimport { createElement, forwardRef } from 'react';\nimport * as I from '../index.mjs';\nimport { getIcon } from '../all.mjs';\nimport { YiIcon as BASE, YiFontIcon, createIcon as make } from './base.mjs';\n${reactYIcon}
 export { YIcon, BASE as YiIcon, YiFontIcon };
-${icons.map((ic) => `export const ${compName(ic.name)} = /*#__PURE__*/ make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I')}
 `,
 );
 write(
   join(REACT, 'index.cjs'),
-  `${BANNER}\n'use strict';\n${reactBase(`const { createElement, forwardRef } = require('react');\nconst I = require('../index.cjs');\nconst { renderIcon, camelAttrs } = require('../render.cjs');\nconst { getIcon } = require('../all.cjs');`)}
+  `${BANNER}\n'use strict';\nconst { createElement, forwardRef } = require('react');\nconst I = require('../index.cjs');\nconst { getIcon } = require('../all.cjs');\nconst { YiIcon: BASE, YiFontIcon, createIcon: make } = require('./base.cjs');\n${reactYIcon}
 Object.assign(exports, { YIcon, YiIcon: BASE, YiFontIcon });
-${icons.map((ic) => `exports.${compName(ic.name)} = make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I', true)}
 `,
 );
 write(
@@ -709,6 +753,9 @@ const YiFontIcon = /*#__PURE__*/ defineComponent({
     });
   },
 });
+`;
+const vueFont = "if (mode === 'font') return h(YiFontIcon, { name, size: rest.size, color: rest.color === 'currentColor' ? undefined : rest.color, variant: rest.variant, weight: rest.weight });";
+const vueYIcon = () => `
 /** Un solo componente para todos los iconos: <YIcon name="home" variant="duotone" weight="bold" corners="sharp" /> */
 const YIcon = /*#__PURE__*/ defineComponent({
   name: 'YIcon',
@@ -716,7 +763,7 @@ const YIcon = /*#__PURE__*/ defineComponent({
   setup(props) {
     return () => {
       const { name, mode, ...rest } = props;
-      if (mode === 'font') return h(YiFontIcon, { name, size: rest.size, color: rest.color === 'currentColor' ? undefined : rest.color, variant: rest.variant, weight: rest.weight });
+      ${vueFont}
       return h(YiIcon, { ...rest, icon: getIcon(name) });
     };
   },
@@ -725,17 +772,25 @@ const YIcon = /*#__PURE__*/ defineComponent({
 const YourIcons = { install(app) { app.component('YIcon', YIcon); app.component('YiFontIcon', YiFontIcon); } };
 `;
 write(
+  join(VUE, 'base.mjs'),
+  `${BANNER}\n${vueBase(`import { defineComponent, h } from 'vue';\nimport { renderIcon } from '../render.mjs';`)}export { YiIcon, YiFontIcon, make as createIcon };\n`,
+);
+write(
+  join(VUE, 'base.cjs'),
+  `${BANNER}\n'use strict';\n${vueBase(`const { defineComponent, h } = require('vue');\nconst { renderIcon } = require('../render.cjs');`)}Object.assign(exports, { YiIcon, YiFontIcon, createIcon: make });\n`,
+);
+write(
   join(VUE, 'index.mjs'),
-  `${BANNER}\n${vueBase(`import { defineComponent, h } from 'vue';\nimport * as I from '../index.mjs';\nimport { renderIcon } from '../render.mjs';\nimport { getIcon } from '../all.mjs';`)}
+  `${BANNER}\nimport { defineComponent, h } from 'vue';\nimport * as I from '../index.mjs';\nimport { getIcon } from '../all.mjs';\nimport { YiIcon, YiFontIcon, createIcon as make } from './base.mjs';\n${vueYIcon()}
 export { YIcon, YiIcon, YiFontIcon, YourIcons };
-${icons.map((ic) => `export const ${compName(ic.name)} = /*#__PURE__*/ make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I')}
 `,
 );
 write(
   join(VUE, 'index.cjs'),
-  `${BANNER}\n'use strict';\n${vueBase(`const { defineComponent, h } = require('vue');\nconst I = require('../index.cjs');\nconst { renderIcon } = require('../render.cjs');\nconst { getIcon } = require('../all.cjs');`)}
+  `${BANNER}\n'use strict';\nconst { defineComponent, h } = require('vue');\nconst I = require('../index.cjs');\nconst { getIcon } = require('../all.cjs');\nconst { YiIcon, YiFontIcon, createIcon: make } = require('./base.cjs');\n${vueYIcon()}
 Object.assign(exports, { YIcon, YiIcon, YiFontIcon, YourIcons });
-${icons.map((ic) => `exports.${compName(ic.name)} = make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I', true)}
 `,
 );
 write(
@@ -812,6 +867,8 @@ function YiFontIcon(props) {
     main,
     createElement(Text, { selectable: false, allowFontScaling: false, style: [base, { position: 'absolute', fontFamily: layer[0], color: layer[1], opacity: layer[2] }] }, ch));
 }
+`;
+const rnYIcon = `
 /** Un solo componente para todos los iconos: <YIcon name="home" variant="duotone" weight="bold" corners="sharp" /> */
 function YIcon(props) {
   const { name, mode, ...rest } = props;
@@ -820,18 +877,27 @@ function YIcon(props) {
 }
 `;
 write(join(RN, 'glyphmap.json'), JSON.stringify(glyphmap));
+// base.*: componentes sin datos (módulo interno que comparten index.* y los componentes)
+write(
+  join(RN, 'base.mjs'),
+  `${BANNER}\n${rnBase(`import { createElement } from 'react';\nimport { Text, View } from 'react-native';\nimport Svg, { Path, Circle, Rect, G, Mask, Defs, LinearGradient, Stop } from 'react-native-svg';\nimport { renderIcon, camelAttrs } from '../render.mjs';\nimport glyphmap from './glyphmap.json';`)}export { YiIcon, YiFontIcon, glyphmap, make as createIcon };\n`,
+);
+write(
+  join(RN, 'base.cjs'),
+  `${BANNER}\n'use strict';\n${rnBase(`const { createElement } = require('react');\nconst { Text, View } = require('react-native');\nconst SvgMod = require('react-native-svg');\nconst Svg = SvgMod.default || SvgMod.Svg;\nconst { Path, Circle, Rect, G, Mask, Defs, LinearGradient, Stop } = SvgMod;\nconst { renderIcon, camelAttrs } = require('../render.cjs');\nconst glyphmap = require('./glyphmap.json');`)}Object.assign(exports, { YiIcon, YiFontIcon, glyphmap, createIcon: make });\n`,
+);
 write(
   join(RN, 'index.mjs'),
-  `${BANNER}\n${rnBase(`import { createElement } from 'react';\nimport { Text, View } from 'react-native';\nimport Svg, { Path, Circle, Rect, G, Mask, Defs, LinearGradient, Stop } from 'react-native-svg';\nimport * as I from '../index.mjs';\nimport { renderIcon, camelAttrs } from '../render.mjs';\nimport { getIcon } from '../all.mjs';\nimport glyphmap from './glyphmap.json';`)}
+  `${BANNER}\nimport { createElement } from 'react';\nimport * as I from '../index.mjs';\nimport { getIcon } from '../all.mjs';\nimport { YiIcon, YiFontIcon, glyphmap, createIcon as make } from './base.mjs';\n${rnYIcon}
 export { YIcon, YiIcon, YiFontIcon, glyphmap };
-${icons.map((ic) => `export const ${compName(ic.name)} = /*#__PURE__*/ make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I')}
 `,
 );
 write(
   join(RN, 'index.cjs'),
-  `${BANNER}\n'use strict';\n${rnBase(`const { createElement } = require('react');\nconst { Text, View } = require('react-native');\nconst SvgMod = require('react-native-svg');\nconst Svg = SvgMod.default || SvgMod.Svg;\nconst { Path, Circle, Rect, G, Mask, Defs, LinearGradient, Stop } = SvgMod;\nconst I = require('../index.cjs');\nconst { renderIcon, camelAttrs } = require('../render.cjs');\nconst { getIcon } = require('../all.cjs');\nconst glyphmap = require('./glyphmap.json');`)}
+  `${BANNER}\n'use strict';\nconst { createElement } = require('react');\nconst I = require('../index.cjs');\nconst { getIcon } = require('../all.cjs');\nconst { YiIcon, YiFontIcon, glyphmap, createIcon: make } = require('./base.cjs');\n${rnYIcon}
 Object.assign(exports, { YIcon, YiIcon, YiFontIcon, glyphmap });
-${icons.map((ic) => `exports.${compName(ic.name)} = make(I.${dataName(ic.name)}, '${compName(ic.name)}');`).join('\n')}
+${comps('I', true)}
 `,
 );
 write(
@@ -853,14 +919,14 @@ ${icons.map((ic) => `export declare const ${compName(ic.name)}: YiIconComponent;
 `,
 );
 // las TTF (una sola copia para iOS y React Native) van en youricons-native, no en el paquete web
-for (const f of FONTS) write(join(NATIVE, 'fonts', `${f.native}.ttf`), f.ttf);
+for (const f of FONTS) write(join(NATIVE, 'fonts', `${f.native}.ttf`), f.native_ttf);
 console.log('✔ youricons/react-native');
 
 // ---------- 8. Flutter ----------
 const DART_RESERVED = new Set(['assert', 'break', 'case', 'catch', 'class', 'const', 'continue', 'default', 'do', 'else', 'enum', 'extends', 'false', 'final', 'finally', 'for', 'if', 'in', 'is', 'new', 'null', 'rethrow', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'var', 'void', 'while', 'with']);
 const dartName = (n) => (DART_RESERVED.has(camel(n)) ? camel(n) + 'Icon' : camel(n));
 clean(PKG('flutter', 'fonts'));
-for (const f of FONTS) write(PKG('flutter', 'fonts', `${f.native}.ttf`), f.ttf);
+for (const f of FONTS) write(PKG('flutter', 'fonts', `${f.native}.ttf`), f.native_ttf);
 const dartClass = (cls, family, doc) => `/// ${doc}
 class ${cls} {
   ${cls}._();

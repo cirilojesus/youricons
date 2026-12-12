@@ -15,6 +15,18 @@ export default {
     'calendar-check': { tags: ['calendario', 'confirmado', 'evento'], draw: (c) => { CAL(c); c.s('M9 15.5l2 2 4-4'); } },
     'calendar-plus': { tags: ['calendario', 'nuevo evento'], draw: (c) => { CAL(c); c.s('M12 13v6'); c.s('M9 16h6'); } },
     'calendar-x': { tags: ['calendario', 'cancelar evento'], draw: (c) => { CAL(c); c.s('M9.5 13.5l5 5'); c.s('M14.5 13.5l-5 5'); } },
+    'calendar-arrow-right': { tags: ['calendario', 'posponer', 'reprogramar', 'siguiente'], draw: (c) => { CAL(c); c.s('M7.5 15.5h8'); c.s('M12.5 12.5l3 3-3 3'); } },
+    'calendar-pen': { tags: ['calendario', 'editar fecha', 'calendar edit'], draw: ({ s }) => {
+      s('M10.5 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3'); s('M3 10h18'); s('M8 3v4'); s('M16 3v4');
+      s('M18.4 13.6a1.7 1.7 0 0 1 2.4 2.4L15 21.8l-3.2.8.8-3.2z');
+    } },
+    'calendar-pen-fill': { tags: ['calendario', 'editar fecha'], draw: ({ box, s, cutBox, cutS, solid }) => {
+      box(2, 4, 20, 18, 3); s('M8 2.5v4'); s('M16 2.5v4'); cutBox(2, 9, 20, 1.6);
+      cutS('M18.4 13.6a1.7 1.7 0 0 1 2.4 2.4L15 21.8l-3.2.8.8-3.2z', 5.5); solid('M18.4 13.6a1.7 1.7 0 0 1 2.4 2.4L15 21.8l-3.2.8.8-3.2z');
+    } },
+    'clock-progress': { tags: ['reloj', 'progreso', 'en curso', 'pendiente', 'progress'], draw: ({ s, dot }) => {
+      s('M12 3a9 9 0 1 1-9 9'); dot(3.7, 8.6, 1.1); dot(5.6, 5.6, 1.1); dot(8.6, 3.7, 1.1); s('M12 7.5V12l3 2');
+    } },
     'calendar-days': { tags: ['calendario', 'mes', 'días'], draw: (c) => {
       CAL(c); for (const y of [14, 17.5]) for (const x of [8, 12, 16]) c.dot(x, y, 1.1);
     } },

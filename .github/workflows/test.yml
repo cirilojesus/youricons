@@ -1,0 +1,28 @@
+# Tests en cada push y pull request: compila todos los paquetes y pasa los tests, incluido el visual
+# (tests/visual.test.mjs), que avisa si algún icono se dibuja distinto en alguno de sus estilos.
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

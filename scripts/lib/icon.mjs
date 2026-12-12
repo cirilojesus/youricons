@@ -261,6 +261,15 @@ export function sketchOps(ops) {
 
 /** Brillo (arriba a la izquierda) y sombra (abajo a la derecha) del estilo "bubble", dentro de la forma. */
 export function highlight(ops, fixed) {
+  const r = highlightSpot(ops, fixed);
+  return r && r.d;
+}
+
+/**
+ * Brillo como path (d) y como elipse ({cx, cy, rx, ry, e}: centro, radios y cuánto se encoge la forma). El paquete
+ * guarda solo la elipse y el renderer la recorta con la forma encogida al dibujar (pesa mucho menos que el path).
+ */
+export function highlightSpot(ops, fixed) {
   const { item } = compile(ops, { fixed });
   const b = item.bounds;
   if (b.width < 4 || b.height < 4) return null;
@@ -279,9 +288,10 @@ export function highlight(ops, fixed) {
     const r = er.intersect(ell, opts);
     return Math.abs(r.area || 0) > 0.6 ? pathData(r) : null;
   };
+  const r2 = (n) => Math.round(n * 100) / 100;
   for (const e of [1.6, 1.1]) {
-    const hl = spot(erode(e), 0.34, 0.3, 0.24, 0.15, -30);
-    if (hl) return hl;
+    const d = spot(erode(e), 0.34, 0.3, 0.24, 0.15, -30);
+    if (d) return { d, cx: r2(b.x + b.width * 0.34), cy: r2(b.y + b.height * 0.3), rx: r2(b.width * 0.24), ry: r2(b.height * 0.15), e };
   }
   return null;
 }

@@ -45,12 +45,15 @@ writeFileSync(join(A, 'outfit-bold.woff2'), ttfToWoff2(readFileSync(join(BRAND, 
 const pkg = JSON.parse(readFileSync(join(PKG, 'package.json'), 'utf8'));
 const count = JSON.parse(readFileSync(join(DIST, 'icons.json'), 'utf8')).length;
 // web publicada (Firebase Hosting); cuando haya dominio propio: SITE_URL=https://iconos.midominio.com/ npm run site
+const seo = existsSync(join(ROOT, 'site', 'seo.json')) ? JSON.parse(readFileSync(join(ROOT, 'site', 'seo.json'), 'utf8')) : {};
 let siteUrl = process.env.SITE_URL || 'https://youricons-3af51.web.app/';
 if (siteUrl && !siteUrl.endsWith('/')) siteUrl += '/';
 const html = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8')
   .replaceAll('%VERSION%', pkg.version)
   .replaceAll('%COUNT%', String(count))
-  .replaceAll('%SITE_URL%', siteUrl);
+  .replaceAll('%SITE_URL%', siteUrl)
+  // Google Search Console: el código de verificación (meta tag) va en site/seo.json { "googleVerification": "..." }
+  .replace('%GOOGLE_VERIFICATION%', seo.googleVerification ? `<meta name="google-site-verification" content="${seo.googleVerification}" />` : '');
 writeFileSync(join(OUT, 'index.html'), html);
 writeFileSync(join(OUT, 'admin.html'), readFileSync(join(ROOT, 'site', 'admin.html'), 'utf8'));
 
@@ -85,7 +88,12 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
 // imágenes del README (GitHub y npm las cargan desde aquí)
 await readmeImages(DIST, join(A, 'readme'));
 
-writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /admin\n');
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${siteUrl}sitemap.xml\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${siteUrl}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+</urlset>
+`);
 writeFileSync(join(OUT, '.nojekyll'), ''); // GitHub Pages: sirve los archivos tal cual
 
 const size = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? size(join(dir, e.name)) : readFileSync(join(dir, e.name)).length), 0);

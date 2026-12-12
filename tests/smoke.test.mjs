@@ -5,7 +5,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readSfnt } from '../scripts/lib/font.mjs';
 
@@ -17,7 +20,17 @@ const NAT = 'packages/youricons-native/dist';
 test('core: datos de iconos y toSvg con estilo, grosor y redondez', async () => {
   const core = await import('youricons');
   assert.equal(core.yiHome.n, 'home');
-  assert.ok(Array.isArray(core.yiHome.o) && core.yiHome.p && core.yiHome.t);
+  assert.ok(Array.isArray(core.yiHome.o) && typeof core.yiHome.p === 'string' && core.yiHome.h);
+  // datos compactos (paths en base 32, solid como referencias) que unpack() devuelve listos para dibujar
+  assert.match(core.yiHome.o[0][1], /^~[23]M/);
+  const u = core.unpack(core.yiHome);
+  assert.match(u.o[0][1], /^M[\d.]/);
+  assert.ok(u.s.every((op) => op[0][0] !== '='));
+  assert.equal(core.unpack(core.yiHome), u, 'unpack guarda caché');
+  // datos antiguos (sin compactar, como los de la comunidad) siguen funcionando
+  const old = { n: 'viejo', o: [['s', 'M4 12h16']], t: 'M3 3h18v18H3z', h: 'M5 5h2v2H5z', p: ['A'.repeat(43), 'A'.repeat(43), 'A'.repeat(43)] };
+  for (const v of ['outline', 'duotone', 'bubble', 'pixel', 'sketch']) assert.match(core.toSvg(old, { variant: v, weight: 'bold' }), /<svg/);
+  assert.match(core.toSvg(old, { variant: 'duotone' }), /d="M3 3h18v18H3z"/);
   const svg = core.toSvg(core.yiHome, { size: 32, title: 'Inicio' });
   assert.match(svg, /width="32"/);
   assert.match(svg, /<title>Inicio<\/title>/);
@@ -65,13 +78,15 @@ test('core CJS y mapa completo con categorías múltiples', () => {
   assert.equal(all.getIcon('no-existe'), null);
   // los -fill ya no son iconos aparte: son la versión solid del base, y el nombre sigue funcionando como alias
   assert.ok(!all.names.some((n) => n.endsWith('-fill') && all.icons[n.slice(0, -5)]));
-  assert.deepEqual(all.getIcon('heart-fill').o, all.icons.heart.s);
+  assert.deepEqual(all.getIcon('heart-fill').o, core.unpack(all.icons.heart).s);
 });
 
 test('CSS: una clase por icono, estilos, grosores y caché por hash', () => {
   const css = readFileSync(`${D}/css/youricons.css`, 'utf8');
   const meta = JSON.parse(readFileSync(`${D}/icons.json`, 'utf8'));
-  for (const m of meta) assert.ok(css.includes(`.yi-${m.name}::before, .yi-duotone.yi-${m.name}::after, .yi-bubble.yi-${m.name}::after, .yi-3d.yi-${m.name}::after { content: '\\${m.unicode}'; }`), m.name);
+  // cada icono guarda su carácter en --yi; ::before y la capa ::after lo pintan
+  assert.ok(css.includes(".yi::before, .yi.yi-duotone::after, .yi.yi-bubble::after, .yi.yi-3d::after { content: var(--yi); }"));
+  for (const m of meta) assert.ok(css.includes(`.yi-${m.name} { --yi: '\\${m.unicode}'; }`), m.name);
   // los 10 estilos funcionan como fuente: cada uno tiene su regla
   for (const v of ['solid', 'pixel', 'sketch', 'ink', 'bubble', 'duotone', 'shadow', '3d', 'neon', 'gradient']) assert.ok(css.includes(`.yi.yi-${v}`), v);
   for (const c of ['yi-thin', 'yi-heavy']) assert.ok(css.includes('.' + c), c);
@@ -86,7 +101,9 @@ test('Fuentes: 12 TTF con un glifo por icono; WOFF2 válidos', () => {
   const ttfs = ['YourIcons', 'YourIcons-Thin', 'YourIcons-Heavy', 'YourIcons-Solid', 'YourIcons-Solid-Bold', 'YourIcons-Pixel', 'YourIcons-Pixel-Heavy', 'YourIcons-Sketch-Light', 'YourIcons-Ink', 'YourIcons-Bubble-Bold', 'YourIcons-Duotone', 'YourIcons-Shine'];
   for (const name of ttfs) {
     const font = readSfnt(readFileSync(`${NAT}/fonts/${name}.ttf`));
-    for (const t of ['cmap', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'GSUB']) assert.ok(font.byTag[t], `${name}: ${t}`);
+    for (const t of ['cmap', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post']) assert.ok(font.byTag[t], `${name}: ${t}`);
+    // en nativo los iconos van por código: sin ligaduras ni nombres de glifos (más ligeras)
+    assert.ok(!font.byTag.GSUB, `${name}: sobra GSUB`);
     for (const [icon, cp] of Object.entries(map)) assert.ok(font.cmap.get(cp) > 0, `${name}: sin glifo ${icon}`);
   }
   for (const f of ['youricons', 'youricons-solid-heavy', 'youricons-pixel-thin', 'youricons-sketch', 'youricons-bubble-heavy', 'youricons-duotone', 'youricons-shine']) {
@@ -144,13 +161,19 @@ test('Angular: compilado y dentro del paquete (youricons/angular)', () => {
 test('Nativo: Android, iOS, Flutter, React Native', () => {
   assert.match(readFileSync(`${NAT}/android/res/drawable/yi_home.xml`, 'utf8'), /android:pathData="M/);
   assert.match(readFileSync(`${NAT}/android/YourIcons.kt`, 'utf8'), /const val HOME = "\\uE/);
-  assert.ok(existsSync(`${NAT}/android/res/font/youricons_solid_bold.ttf`));
+  // las fuentes de Android no se duplican: el comando las copia de dist/fonts con nombres de res/font
+  assert.ok(!existsSync(`${NAT}/android/res/font`));
+  const tmp = mkdtempSync(join(tmpdir(), 'yi-'));
+  execFileSync(process.execPath, ['packages/youricons-native/bin/android-fonts.mjs', tmp]);
+  assert.ok(existsSync(join(tmp, 'youricons_solid_bold.ttf')));
+  assert.equal(readdirSync(tmp).length, 32);
+  rmSync(tmp, { recursive: true });
   assert.ok(existsSync(`${NAT}/ios/YourIcons.xcassets/yi_home.imageset/yi_home.svg`));
   assert.match(readFileSync(`${NAT}/ios/YourIcons.swift`, 'utf8'), /case `repeat` = "repeat"/);
   const dart = readFileSync('packages/flutter/lib/youricons.dart', 'utf8');
   assert.match(dart, /class YourIconsSolidBold/);
   assert.match(dart, /static const IconData home = IconData\(0xe/);
-  assert.match(readFileSync(`${D}/react-native/index.mjs`, 'utf8'), /from '\.\.\/render\.mjs'/);
+  assert.match(readFileSync(`${D}/react-native/base.mjs`, 'utf8'), /from '\.\.\/render\.mjs'/);
 });
 
 test('Un solo paquete: todas las subrutas declaradas existen', () => {
@@ -163,7 +186,7 @@ test('Un solo paquete: todas las subrutas declaradas existen', () => {
   }
 });
 
-test('Peso: tres paquetes y los datos de los iconos una sola vez', () => {
+test('Peso: tres paquetes y los datos de los iconos sin copiar en all.*', () => {
   // el paquete web no lleva SVG sueltos, ni recursos nativos, ni TTF
   for (const d of ['svg', 'android', 'ios', 'react-native/fonts']) assert.ok(!existsSync(`${D}/${d}`), `sobra ${D}/${d}`);
   // all.* no copian los datos: los toman de index.*
@@ -183,6 +206,10 @@ test('all.mjs: mismo icono que index por nombre', async () => {
   const idx = await import('../packages/youricons/dist/index.mjs');
   assert.equal(all.icons.home, idx.yiHome);
   assert.equal(all.icons['grid-3x3'], idx.yiGrid3x3);
+  // "-fill": el icono en solid, con los datos ya descomprimidos
+  const fill = all.getIcon('heart-fill');
+  assert.ok(fill && fill.o.every((op) => op[0][0] !== '='));
+  assert.match(idx.toSvg(fill), /<path/);
   assert.equal(Object.keys(all.icons).length, Object.keys(all.codepoints).length);
   for (const n of all.names) assert.ok(all.icons[n], `sin datos: ${n}`);
 });
@@ -194,4 +221,17 @@ test('youricons-svg y youricons-native: las rutas de la documentación se resuel
     const p = req.resolve(s);
     assert.ok(existsSync(p) && !p.includes('/dist/dist/'), `${s} -> ${p}`);
   }
+});
+
+test('Sin conexión: ningún módulo descarga iconos al usarse; <YIcon name> pinta al momento', async () => {
+  for (const f of ['index.mjs', 'all.mjs', 'element.mjs', 'react/index.mjs', 'react/base.mjs', 'vue/index.mjs', 'vue/base.mjs', 'react-native/index.mjs', 'react-native/base.mjs', 'youricons.js']) {
+    const src = readFileSync(`${D}/${f}`, 'utf8');
+    assert.ok(!/\bimport\(|fetch\(|https?:\/\/(?!www\.w3\.org)/.test(src), `${f} usa la red`);
+  }
+  assert.ok(!existsSync(`${D}/lazy.mjs`) && !existsSync(`${D}/icons`), 'sobran archivos de carga bajo demanda');
+  assert.match(readFileSync(`${D}/element.mjs`, 'utf8'), /from '\.\/all\.mjs'/);
+  const R = await import('youricons/react');
+  assert.match(renderToStaticMarkup(createElement(R.YIcon, { name: 'search', size: 30 })), /<path/);
+  const V = await import('youricons/vue');
+  assert.match(await renderToString(createSSRApp({ render: () => h(V.YIcon, { name: 'home', size: 18 }) })), /<path/);
 });

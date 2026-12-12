@@ -75,18 +75,38 @@
 	<true/>
 	<key>UIAppFonts</key>
 	<array>
+		<string>YourIcons-Bubble-Light.ttf</string>
 		<string>YourIcons-Pixel.ttf</string>
 		<string>YourIcons-Solid-Thin.ttf</string>
 		<string>YourIcons.ttf</string>
+		<string>YourIcons-Pixel-Thin.ttf</string>
+		<string>YourIcons-Pixel-Bold.ttf</string>
+		<string>YourIcons-Sketch-Heavy.ttf</string>
+		<string>YourIcons-Sketch.ttf</string>
 		<string>YourIcons-Solid-Bold.ttf</string>
 		<string>YourIcons-Solid-Light.ttf</string>
+		<string>YourIcons-Sketch-Light.ttf</string>
+		<string>YourIcons-Ink.ttf</string>
 		<string>YourIcons-Solid-Heavy.ttf</string>
+		<string>YourIcons-Bubble-Heavy.ttf</string>
 		<string>YourIcons-Solid.ttf</string>
 		<string>YourIcons-Duotone.ttf</string>
 		<string>YourIcons-Heavy.ttf</string>
+		<string>YourIcons-Ink-Heavy.ttf</string>
+		<string>YourIcons-Ink-Bold.ttf</string>
+		<string>YourIcons-Shine.ttf</string>
+		<string>YourIcons-Ink-Thin.ttf</string>
+		<string>YourIcons-Pixel-Light.ttf</string>
+		<string>YourIcons-Bubble-Thin.ttf</string>
+		<string>YourIcons-Bubble.ttf</string>
+		<string>YourIcons-Pixel-Heavy.ttf</string>
 		<string>YourIcons-Thin.ttf</string>
+		<string>YourIcons-Sketch-Thin.ttf</string>
+		<string>YourIcons-Sketch-Bold.ttf</string>
 		<string>YourIcons-Bold.ttf</string>
 		<string>YourIcons-Light.ttf</string>
+		<string>YourIcons-Ink-Light.ttf</string>
+		<string>YourIcons-Bubble-Bold.ttf</string>
 	</array>
 </dict>
 </plist>

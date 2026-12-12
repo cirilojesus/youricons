@@ -1,14 +1,14 @@
 // Datos del renderer en tiempo real de un icono (todos los estilos, grosores y redondeces), a partir de sus ops.
 // Lo usan el build (scripts/build.mjs) y la web (para que los iconos de la comunidad salgan en todos los
 // estilos al momento, sin esperar a la siguiente versión del paquete). Mismo resultado en los dos sitios.
-import { compile, solidify, silhouette, pixelate, pixelArt, encodePixels, encodeOps, sketchOps, highlight, record } from './icon.mjs';
+import { compile, solidify, silhouette, pixelate, pixelArt, encodePixels, encodeOps, sketchOps, highlightSpot, record } from './icon.mjs';
 import { STROKE } from './geometry.mjs';
 
 const J = JSON.stringify;
 const PX = 16;
 
 /**
- * { name, ops, solidOps, fixed, regular? } -> { data, pixelD, duo }
+ * { name, ops, solidOps, fixed, regular? } -> { data, pixelD, duo, spot }
  * `regular`: el outline ya compilado en grosor normal (si el build lo tiene a mano, se reutiliza).
  */
 export function runtimeData({ name, ops, solidOps, fixed, regular }) {
@@ -25,11 +25,11 @@ export function runtimeData({ name, ops, solidOps, fixed, regular }) {
   if (J(encS) !== J(enc)) data.s = encS;
   if (!fixed) data.k = encodeOps(sketchOps(ops), true);
   if (duo) data.t = duo;
-  const hl = highlight(solidOps, fixed);
-  if (hl) data.h = hl;
+  const spot = highlightSpot(solidOps, fixed);
+  if (spot) data.h = spot.d;
   data.p = fixed ? pix[0].b64 : pix.map((x) => x.b64);
   if (fixed) data.f = 1;
-  return { data, pixelD: pix[0].d, duo };
+  return { data, pixelD: pix[0].d, duo, spot };
 }
 
 /** Icono de la comunidad ({ fills: [d], strokes: [{d, w}] }) -> datos del renderer. */

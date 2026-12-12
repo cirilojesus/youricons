@@ -27,6 +27,10 @@ export default {
     microscope: { tags: ['microscopio', 'laboratorio', 'ciencia'], draw: ({ s }) => {
       s('M6 18h8'); s('M3 22h18'); s('M14 22a7 7 0 1 0 0-14h-1'); s('M9 14h2'); s('M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z'); s('M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3');
     } },
+    'pencil-ruler': { tags: ['lápiz', 'regla', 'diseño', 'medición', 'dibujo técnico'], draw: ({ rect, s }) => {
+      s('M15.5 1.84a1.53 1.53 0 0 1 2.16 2.16L9.38 12.28l-2.88.72.72-2.88z'); s('M14.06 3.28l2.16 2.16');
+      rect(2, 15.5, 20, 6, 1.5); s('M6 15.5v2.5'); s('M10 15.5v2'); s('M14 15.5v2.5'); s('M18 15.5v2');
+    } },
     'pencil-line': { tags: ['escribir', 'apuntes', 'lápiz'], draw: ({ s }) => { s('M15.5 4.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z'); s('M13.5 6.5l3 3'); s('M12 21h9'); } },
   },
 };
