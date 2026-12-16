@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { ttfToWoff2 } from './lib/font.mjs';
 import { readmeImages } from './readme-images.mjs';
+import { translator } from './lib/i18n.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = join(ROOT, 'packages', 'youricons');
@@ -48,18 +49,40 @@ const count = JSON.parse(readFileSync(join(DIST, 'icons.json'), 'utf8')).length;
 const seo = existsSync(join(ROOT, 'site', 'seo.json')) ? JSON.parse(readFileSync(join(ROOT, 'site', 'seo.json'), 'utf8')) : {};
 let siteUrl = process.env.SITE_URL || 'https://youricons-3af51.web.app/';
 if (siteUrl && !siteUrl.endsWith('/')) siteUrl += '/';
-const html = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8')
-  .replaceAll('%VERSION%', pkg.version)
-  .replaceAll('%COUNT%', String(count))
-  .replaceAll('%SITE_URL%', siteUrl)
-  // Google Search Console: el código de verificación (meta tag) va en site/seo.json { "googleVerification": "..." }
-  .replace('%GOOGLE_VERIFICATION%', seo.googleVerification ? `<meta name="google-site-verification" content="${seo.googleVerification}" />` : '');
-writeFileSync(join(OUT, 'index.html'), html);
+// dos páginas: inglés en / (principal) y español en /es/ (la fuente está en español; el inglés sale de site/i18n/en.json)
+const tr = translator(JSON.parse(readFileSync(join(ROOT, 'site', 'i18n', 'en.json'), 'utf8')).pairs);
+const LANGS = {
+  en: { dir: '', url: siteUrl, locale: 'en_US', other: { url: 'es/', lang: 'es', name: 'Español' } },
+  es: { dir: 'es', url: `${siteUrl}es/`, locale: 'es_ES', other: { url: '../', lang: 'en', name: 'English' } },
+};
+const source = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8');
+for (const [lang, L] of Object.entries(LANGS)) {
+  let html = source
+    .replaceAll('%VERSION%', pkg.version)
+    .replaceAll('%COUNT%', String(count))
+    .replaceAll('%PAGE_URL%', L.url)
+    .replaceAll('%SITE_URL%', siteUrl)
+    .replaceAll('%OG_LOCALE%', L.locale)
+    .replaceAll('%OTHER_URL%', L.other.url)
+    .replaceAll('%OTHER_LANG%', L.other.lang)
+    .replaceAll('%OTHER_NAME%', L.other.name)
+    // Google Search Console: el código de verificación (meta tag) va en site/seo.json { "googleVerification": "..." }
+    .replace('%GOOGLE_VERIFICATION%', seo.googleVerification ? `<meta name="google-site-verification" content="${seo.googleVerification}" />` : '');
+  if (lang === 'en') html = tr(html).replace("'./assets/community.js'", "'./assets/community.en.js'").replace("'./assets/combo.js'", "'./assets/combo.en.js'");
+  // /es/ está un nivel más abajo: sus rutas relativas apuntan a la raíz
+  else html = html.replace(/(["'(])(?:\.\/)?(assets\/|manifest\.webmanifest)/g, '$1../$2');
+  mkdirSync(join(OUT, L.dir), { recursive: true });
+  writeFileSync(join(OUT, L.dir, 'index.html'), html);
+}
 writeFileSync(join(OUT, 'admin.html'), readFileSync(join(ROOT, 'site', 'admin.html'), 'utf8'));
 
 // comunidad: módulo de subidas + Firebase (config pública del proyecto web) + lector de SVG (paper.js)
-cp(join(ROOT, 'site', 'community.js'), 'assets/community.js');
-cp(join(ROOT, 'site', 'combo.js'), 'assets/combo.js');
+for (const f of ['community', 'combo']) {
+  cp(join(ROOT, 'site', `${f}.js`), `assets/${f}.js`); // español (página /es/ y admin)
+  writeFileSync(join(A, `${f}.en.js`), tr(readFileSync(join(ROOT, 'site', `${f}.js`), 'utf8')));
+}
+const unused = tr.unused();
+if (unused.length) console.warn(`site: ${unused.length} textos de site/i18n/en.json ya no aparecen en la web:\n  ` + unused.join('\n  '));
 cp(join(ROOT, 'node_modules', 'paper', 'dist', 'paper-core.min.js'), 'assets/paper-core.min.js');
 // la misma geometría que el build (para dar todos los estilos a los iconos de la comunidad en el navegador)
 mkdirSync(join(A, 'lib'), { recursive: true });
@@ -90,8 +113,13 @@ await readmeImages(DIST, join(A, 'readme'));
 
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${siteUrl}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.values(LANGS).map((L) => `  <url>
+    <loc>${L.url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="${siteUrl}" />
+    <xhtml:link rel="alternate" hreflang="es" href="${siteUrl}es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}" />
+  </url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(OUT, '.nojekyll'), ''); // GitHub Pages: sirve los archivos tal cual

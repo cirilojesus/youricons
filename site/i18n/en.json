@@ -1,0 +1,944 @@
+{
+  "pairs": [
+    [
+      "<html lang=\"es\">",
+      "<html lang=\"en\">"
+    ],
+    [
+      "<title>youricons · iconos para web y apps</title>",
+      "<title>youricons · Free open-source icon library: SVG icons and icon font</title>"
+    ],
+    [
+      "content=\"youricons · iconos para web y apps\"",
+      "content=\"youricons · Free open-source icon library for web and apps\""
+    ],
+    [
+      "name=\"description\" content=\"",
+      "name=\"description\" content=\"Free open-source icon library: "
+    ],
+    [
+      " iconos en 11 estilos, como SVG o como fuente. Para React, Vue, Angular, React Native, Android e iOS. Gratis y de código abierto.\" />",
+      " icons in 11 styles, as SVG icons or an icon font. For React, Vue, Angular, React Native (Expo), Android and iOS.\" />"
+    ],
+    [
+      "name=\"twitter:description\" content=\"",
+      "name=\"twitter:description\" content=\"Free open-source icon library: "
+    ],
+    [
+      "property=\"og:description\" content=\"",
+      "property=\"og:description\" content=\"Free open-source icon library: "
+    ],
+    [
+      " iconos en 11 estilos, como SVG o como fuente. React, Vue, Angular, React Native, Android e iOS.\" />",
+      " icons in 11 styles, as SVG icons or an icon font. React, Vue, Angular, React Native (Expo), Android and iOS.\" />"
+    ],
+    [
+      " iconos gratis y de código abierto en 11 estilos (outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3D, neón y degradado) para React, Vue, Angular, React Native, Android e iOS. Free open source icon library.\"",
+      " free, open-source icons in 11 styles (outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3D, neon and gradient), as SVG icons or an icon font, for React, Vue, Angular, React Native (Expo), Android and iOS.\""
+    ],
+    [
+      "\"keywords\":\"iconos, icons, icon library,",
+      "\"keywords\":\"icons, free icons, open source icon library,"
+    ],
+    [
+      "aria-label=\"youricons, inicio\"",
+      "aria-label=\"youricons, home\""
+    ],
+    [
+      "aria-label=\"Secciones\"",
+      "aria-label=\"Sections\""
+    ],
+    [
+      "<a href=\"#iconos\">Iconos</a>",
+      "<a href=\"#iconos\">Icons</a>"
+    ],
+    [
+      "<a href=\"#estilos\">Estilos</a>",
+      "<a href=\"#estilos\">Styles</a>"
+    ],
+    [
+      "<a href=\"#uso\">Cómo se usa</a>",
+      "<a href=\"#uso\">Usage</a>"
+    ],
+    [
+      "<i class=\"yi yi-upload\"></i> Sube tu icono</button>",
+      "<i class=\"yi yi-upload\"></i> Upload your icon</button>"
+    ],
+    [
+      "title=\"Cambiar tema\" aria-label=\"Cambiar tema\"",
+      "title=\"Toggle theme\" aria-label=\"Toggle theme\""
+    ],
+    [
+      "<i></i>Gratis y de código abierto · MIT</span>",
+      "<i></i>Free and open source · MIT</span>"
+    ],
+    [
+      "<h1>Iconos para todo lo que <em>construyes</em>.</h1>",
+      "<h1>Free icons for everything you <em>build</em>.</h1>"
+    ],
+    [
+      " iconos en 11 estilos, como SVG o como fuente. Un solo paquete para React, Vue, Angular, React Native, Android e iOS.</p>",
+      " open-source icons in 11 styles, as SVG icons or an icon font. One package for React, Vue, Angular, React Native (Expo), Android and iOS.</p>"
+    ],
+    [
+      "<i class=\"yi yi-copy\"></i> Copiar</button>",
+      "<i class=\"yi yi-copy\"></i> Copy</button>"
+    ],
+    [
+      "<i class=\"yi yi-search\"></i> Ver los iconos</a>",
+      "<i class=\"yi yi-search\"></i> Browse icons</a>"
+    ],
+    [
+      "<i class=\"yi yi-code\"></i> Cómo se usa</a>",
+      "<i class=\"yi yi-code\"></i> How to use it</a>"
+    ],
+    [
+      "<div class=\"kicker\">Por qué youricons</div><h2>Un icono, en todas partes.</h2><p>Lo dibujas una vez y lo usas igual en la web y en las apps, con el mismo nombre.</p>",
+      "<div class=\"kicker\">Why youricons</div><h2>One icon, everywhere.</h2><p>Each icon is drawn once and works the same on the web and in native apps, under the same name.</p>"
+    ],
+    [
+      "<div class=\"kicker\">11 estilos</div><h2>Cambia el estilo, no los iconos.</h2><p>Todos los estilos funcionan con todos los iconos, con 5 grosores y 4 tipos de esquina. Toca uno para verlo en la galería.</p>",
+      "<div class=\"kicker\">11 styles</div><h2>Change the style, not the icons.</h2><p>Every style works with every icon, with 5 stroke weights and 4 corner types. Pick one to see it in the gallery.</p>"
+    ],
+    [
+      "<div class=\"kicker\">Galería</div><h2>Busca, ajusta y copia.</h2><p>Toca un icono para copiar el código en tu framework, o descargar el SVG.</p>",
+      "<div class=\"kicker\">Gallery</div><h2>Search, tweak, copy.</h2><p>Click an icon to copy the code for your framework or download the SVG.</p>"
+    ],
+    [
+      "<i class=\"yi yi-upload\"></i> ¿Falta uno? Súbelo</button>",
+      "<i class=\"yi yi-upload\"></i> Missing one? Upload it</button>"
+    ],
+    [
+      "placeholder=\"Buscar iconos…\"",
+      "placeholder=\"Search icons…\""
+    ],
+    [
+      "aria-label=\"Buscar iconos\"",
+      "aria-label=\"Search icons\""
+    ],
+    [
+      "aria-label=\"Borrar búsqueda\"",
+      "aria-label=\"Clear search\""
+    ],
+    [
+      "aria-label=\"Categoría\"",
+      "aria-label=\"Category\""
+    ],
+    [
+      "Todas las categorías",
+      "All categories"
+    ],
+    [
+      "aria-label=\"Quitar categoría\"",
+      "aria-label=\"Clear category\""
+    ],
+    [
+      "aria-label=\"Ver categorías\"",
+      "aria-label=\"Show categories\""
+    ],
+    [
+      "aria-label=\"Modo de renderizado\"",
+      "aria-label=\"Rendering mode\""
+    ],
+    [
+      "<i class=\"yi yi-type\"></i> Fuente</button>",
+      "<i class=\"yi yi-type\"></i> Font</button>"
+    ],
+    [
+      "<span class=\"lbl\">Tamaño</span>",
+      "<span class=\"lbl\">Size</span>"
+    ],
+    [
+      "aria-label=\"Tamaño del icono\"",
+      "aria-label=\"Icon size\""
+    ],
+    [
+      "<span class=\"lbl\">Grosor</span>",
+      "<span class=\"lbl\">Weight</span>"
+    ],
+    [
+      "aria-label=\"Grosor de línea\"",
+      "aria-label=\"Stroke weight\""
+    ],
+    [
+      "id=\"weight-val\">Normal</span>",
+      "id=\"weight-val\">Regular</span>"
+    ],
+    [
+      "<span class=\"lbl\">Esquinas</span>",
+      "<span class=\"lbl\">Corners</span>"
+    ],
+    [
+      "aria-label=\"Redondez de esquinas\"",
+      "aria-label=\"Corner roundness\""
+    ],
+    [
+      "id=\"corners-val\">Normal</span>",
+      "id=\"corners-val\">Round</span>"
+    ],
+    [
+      "title=\"Automático\" aria-label=\"Color automático\"",
+      "title=\"Automatic\" aria-label=\"Automatic color\""
+    ],
+    [
+      "title=\"Violeta\" aria-label=\"Violeta\"",
+      "title=\"Violet\" aria-label=\"Violet\""
+    ],
+    [
+      "title=\"Verde\" aria-label=\"Verde\"",
+      "title=\"Green\" aria-label=\"Green\""
+    ],
+    [
+      "title=\"Ámbar\" aria-label=\"Ámbar\"",
+      "title=\"Amber\" aria-label=\"Amber\""
+    ],
+    [
+      "title=\"Cielo\" aria-label=\"Cielo\"",
+      "title=\"Sky\" aria-label=\"Sky\""
+    ],
+    [
+      "title=\"Personalizado\"",
+      "title=\"Custom\""
+    ],
+    [
+      "aria-label=\"Color personalizado\"",
+      "aria-label=\"Custom color\""
+    ],
+    [
+      "id=\"more-btn\">Ver más</button>",
+      "id=\"more-btn\">Show more</button>"
+    ],
+    [
+      "<p>Sin resultados</p>",
+      "<p>No results</p>"
+    ],
+    [
+      "<div class=\"kicker\">Cómo se usa</div><h2>Instala, importa, listo.</h2><p>Un solo paquete, sin dependencias. Cada framework importa solo lo que usa.</p>",
+      "<div class=\"kicker\">How to use it</div><h2>Install, import, done.</h2><p>One package, zero dependencies. Each framework imports only what it uses.</p>"
+    ],
+    [
+      "<b>Instala el paquete</b><p><code>npm i youricons</code>. En React Native añade <code>react-native-svg</code>.</p>",
+      "<b>Install the package</b><p><code>npm i youricons</code>. On React Native (and Expo), also add <code>react-native-svg</code>.</p>"
+    ],
+    [
+      "<b>Importa el componente</b><p><code>YIcon</code> en React, Vue, Angular y React Native, o las clases CSS si usas la fuente.</p>",
+      "<b>Import the component</b><p><code>YIcon</code> in React, Vue, Angular and React Native, or the CSS classes if you use the icon font.</p>"
+    ],
+    [
+      "<b>Elige nombre y estilo</b>",
+      "<b>Pick a name and style</b>"
+    ],
+    [
+      " y <code>color</code>. Igual en todas partes.</p>",
+      " and <code>color</code>. The same everywhere.</p>"
+    ],
+    [
+      "<h2>Empieza en un minuto.</h2><p>Gratis para proyectos personales y comerciales (MIT).</p>",
+      "<h2>Get started in a minute.</h2><p>Free for personal and commercial projects (MIT).</p>"
+    ],
+    [
+      "<span>© 2026 youricons · Licencia MIT</span>",
+      "<span>© 2026 youricons · MIT License</span>"
+    ],
+    [
+      "aria-label=\"Cerrar\"",
+      "aria-label=\"Close\""
+    ],
+    [
+      "<i class=\"yi yi-code\"></i> Copiar SVG</button>",
+      "<i class=\"yi yi-code\"></i> Copy SVG</button>"
+    ],
+    [
+      "<i class=\"yi yi-download\"></i> Descargar SVG</a>",
+      "<i class=\"yi yi-download\"></i> Download SVG</a>"
+    ],
+    [
+      "<h2 id=\"up-title\">Sube tu icono</h2><p>Lo revisamos y, si encaja, lo verá todo el mundo en la galería y llegará a la librería.</p>",
+      "<h2 id=\"up-title\">Upload your icon</h2><p>We review it and, if it fits, it goes live in the gallery for everyone and ships in the library.</p>"
+    ],
+    [
+      "Las subidas todavía no están activas. Vuelve pronto.",
+      "Uploads are not open yet. Check back soon."
+    ],
+    [
+      "Arrastra tu SVG aquí",
+      "Drop your SVG here"
+    ],
+    [
+      "<span>o haz clic para elegirlo · cuadrado, idealmente 24×24, sin textos</span>",
+      "<span>or click to choose a file · square, ideally 24×24, no text</span>"
+    ],
+    [
+      "<span>Ajustar al cuadro (centrado, con margen)</span>",
+      "<span>Fit to frame (centered, with padding)</span>"
+    ],
+    [
+      "<span class=\"lbl\">Trazo</span>",
+      "<span class=\"lbl\">Stroke</span>"
+    ],
+    [
+      "aria-label=\"Grosor del trazo\"",
+      "aria-label=\"Stroke width\""
+    ],
+    [
+      "<div class=\"up-sub\">Así se verá en cada estilo</div>",
+      "<div class=\"up-sub\">How it looks in each style</div>"
+    ],
+    [
+      "Logos y redes: sube solo marcas que permitan usar su logo (por ejemplo, para enlazar a su web).",
+      "Logos and social media: only upload brands that allow their logo to be used (for example, to link to their website)."
+    ],
+    [
+      "<label for=\"up-name\">Nombre</label>",
+      "<label for=\"up-name\">Name</label>"
+    ],
+    [
+      "placeholder=\"ej. hot-air-balloon\"",
+      "placeholder=\"e.g. hot-air-balloon\""
+    ],
+    [
+      "<label for=\"up-cat\">Categoría</label>",
+      "<label for=\"up-cat\">Category</label>"
+    ],
+    [
+      "placeholder=\"Busca una categoría\"",
+      "placeholder=\"Search for a category\""
+    ],
+    [
+      "<label for=\"up-tags\">Etiquetas (separadas por comas)</label>",
+      "<label for=\"up-tags\">Tags (comma-separated)</label>"
+    ],
+    [
+      "placeholder=\"globo, viaje, aire\"",
+      "placeholder=\"balloon, travel, air\""
+    ],
+    [
+      "<label for=\"up-author\">Tu nombre o usuario (opcional, sale como autor)</label>",
+      "<label for=\"up-author\">Your name or username (optional, shown as the author)</label>"
+    ],
+    [
+      "placeholder=\"Anónimo\"",
+      "placeholder=\"Anonymous\""
+    ],
+    [
+      "<label>Tu web <input",
+      "<label>Your website <input"
+    ],
+    [
+      "<span>Lo he dibujado yo (o tengo derecho a compartirlo) y acepto que se publique con licencia MIT dentro de youricons.</span>",
+      "<span>I drew it myself (or have the right to share it) and agree to it being published under the MIT license as part of youricons.</span>"
+    ],
+    [
+      "<h3>¡Gracias!</h3>",
+      "<h3>Thank you!</h3>"
+    ],
+    [
+      "<p>Tu icono está en revisión. Cuando se apruebe aparecerá en la galería, en la categoría Comunidad.</p>",
+      "<p>Your icon is under review. Once approved, it will appear in the gallery under the Community category.</p>"
+    ],
+    [
+      "id=\"up-another\" hidden>Subir otro</button>",
+      "id=\"up-another\" hidden>Upload another</button>"
+    ],
+    [
+      "<i class=\"yi yi-send\"></i> Enviar a revisión</button>",
+      "<i class=\"yi yi-send\"></i> Submit for review</button>"
+    ],
+    [
+      "<span>Sugerencias</span>",
+      "<span>Feedback</span>"
+    ],
+    [
+      "<h2 id=\"fb-title\">¿Qué mejorarías?</h2><p>Ideas, iconos que faltan, errores, lo que sea de youricons. Lo leemos todo.</p>",
+      "<h2 id=\"fb-title\">What would you improve?</h2><p>Ideas, missing icons, bugs, anything about youricons. We read everything.</p>"
+    ],
+    [
+      "Los mensajes todavía no están activos. Vuelve pronto.",
+      "Messages are not open yet. Check back soon."
+    ],
+    [
+      "<label>Tipo</label>",
+      "<label>Type</label>"
+    ],
+    [
+      "<label for=\"fb-text\">Mensaje</label>",
+      "<label for=\"fb-text\">Message</label>"
+    ],
+    [
+      "placeholder=\"Cuéntanos qué necesitas o qué cambiarías…\"",
+      "placeholder=\"Tell us what you need or what you would change…\""
+    ],
+    [
+      "<label for=\"fb-contact\">Correo o usuario (opcional, por si te respondemos)</label>",
+      "<label for=\"fb-contact\">Email or username (optional, in case we reply)</label>"
+    ],
+    [
+      "<p>Hemos recibido tu mensaje.</p>",
+      "<p>We have received your message.</p>"
+    ],
+    [
+      "<span class=\"who\">Sin cuenta · máximo 10 mensajes al día</span>",
+      "<span class=\"who\">No account needed · up to 10 messages a day</span>"
+    ],
+    [
+      "type=\"button\" hidden>Enviar otro</button>",
+      "type=\"button\" hidden>Send another</button>"
+    ],
+    [
+      "<i class=\"yi yi-send\"></i> Enviar</button>",
+      "<i class=\"yi yi-send\"></i> Send</button>"
+    ],
+    [
+      "toast('Copiado')",
+      "toast('Copied')"
+    ],
+    [
+      "toast('No se pudo copiar')",
+      "toast('Could not copy')"
+    ],
+    [
+      "<i class=\"yi yi-check\"></i> Copiado'",
+      "<i class=\"yi yi-check\"></i> Copied'"
+    ],
+    [
+      "[['thin', 'Ultrafino'], ['light', 'Fino'], ['regular', 'Normal'], ['bold', 'Grueso'], ['heavy', 'Ultragrueso']]",
+      "[['thin', 'Thin'], ['light', 'Light'], ['regular', 'Regular'], ['bold', 'Bold'], ['heavy', 'Heavy']]"
+    ],
+    [
+      "[['sharp', 'Afilado'], ['round', 'Normal'], ['soft', 'Suave'], ['rounder', 'Muy redondo']]",
+      "[['sharp', 'Sharp'], ['round', 'Round'], ['soft', 'Soft'], ['rounder', 'Extra round']]"
+    ],
+    [
+      "'Solo contorno'",
+      "'Outline only'"
+    ],
+    [
+      "'Formas rellenas'",
+      "'Filled shapes'"
+    ],
+    [
+      "'Dos tonos'",
+      "'Two tones'"
+    ],
+    [
+      "'Dibujado a mano'",
+      "'Hand-drawn'"
+    ],
+    [
+      "'Línea artística'",
+      "'Artistic line'"
+    ],
+    [
+      "'Burbuja con brillo'",
+      "'Glossy bubble'"
+    ],
+    [
+      "'Sombra extruida'",
+      "'Extruded shadow'"
+    ],
+    [
+      "'Volumen y brillo'",
+      "'Depth and shine'"
+    ],
+    [
+      "['neon', 'Neón', 'Brillo luminoso']",
+      "['neon', 'Neon', 'Luminous glow']"
+    ],
+    [
+      "'Degradado'",
+      "'Color gradient'"
+    ],
+    [
+      "localeCompare(b.label, 'es')",
+      "localeCompare(b.label, 'en')"
+    ],
+    [
+      "[[meta.length, 'iconos'], [VARIANTS.length, 'estilos'], [cats.length, 'categorías'], [7, 'plataformas']]",
+      "[[meta.length, 'icons'], [VARIANTS.length, 'styles'], [cats.length, 'categories'], [7, 'platforms']]"
+    ],
+    [
+      "['code', 'SVG o fuente', 'Componentes SVG con tree-shaking, o una fuente con clases CSS y ligaduras. Tú eliges.']",
+      "['code', 'SVG or icon font', 'Tree-shakable SVG components, or an icon font with CSS classes and ligatures. Your choice.']"
+    ],
+    [
+      "['layers', 'Todos los frameworks', 'React, Vue, Angular, Web Components, React Native, Flutter, Compose y SwiftUI.']",
+      "['layers', 'Every framework', 'React, Vue, Angular, Web Components, React Native, Flutter, Compose and SwiftUI.']"
+    ],
+    [
+      "['palette', '11 estilos', 'De outline a 3D, con 5 grosores y 4 tipos de esquina para cada icono.']",
+      "['palette', '11 styles', 'From outline to 3D, with 5 stroke weights and 4 corner types for every icon.']"
+    ],
+    [
+      "['smartphone', 'Web y apps nativas', 'Las mismas formas en el navegador, en Android y en iOS.']",
+      "['smartphone', 'Web and native apps', 'The same shapes in the browser, on Android and on iOS.']"
+    ],
+    [
+      "['zap', 'Ligero', 'Sin dependencias. Importas un icono y solo viaja ese icono.']",
+      "['zap', 'Lightweight', 'Zero dependencies. Import one icon and only that icon ships.']"
+    ],
+    [
+      "['heart', 'Gratis', 'Licencia MIT: úsalos en proyectos personales y comerciales.']",
+      "['heart', 'Free', 'MIT license: use them in personal and commercial projects.']"
+    ],
+    [
+      " · comunidad, por ${esc(m.author)}\"",
+      " · community, by ${esc(m.author)}\""
+    ],
+    [
+      "`Ver más (",
+      "`Show more ("
+    ],
+    [
+      "} de ${meta.length} iconos`",
+      "} of ${meta.length} icons`"
+    ],
+    [
+      "aria-label=\"Quitar filtro\"",
+      "aria-label=\"Clear filter\""
+    ],
+    [
+      "'La redondez de esquinas solo está disponible en modo SVG'",
+      "'Corner roundness is only available in SVG mode'"
+    ],
+    [
+      "// Para el bundle más pequeño posible, importa solo este icono:",
+      "// For the smallest possible bundle, import just this icon:"
+    ],
+    [
+      "<!-- o global: app.use(YourIcons) desde 'youricons/vue' -->",
+      "<!-- or globally: app.use(YourIcons) from 'youricons/vue' -->"
+    ],
+    [
+      "{/* fuente */}",
+      "{/* font */}"
+    ],
+    [
+      "/* 1. Con la fuente, en tus propias clases (importa antes youricons/css) */",
+      "/* 1. With the font, in your own classes (import youricons/css first) */"
+    ],
+    [
+      ".mi-boton",
+      ".my-button"
+    ],
+    [
+      ".mi-icono",
+      ".my-icon"
+    ],
+    [
+      "/* capa secundaria, encima */",
+      "/* secondary layer, on top */"
+    ],
+    [
+      "/* 2. Como máscara SVG: el color lo pone background (sin fuentes). Los SVG sueltos están en npm i youricons-svg */",
+      "/* 2. As an SVG mask: background sets the color (no fonts). Standalone SVG files are in npm i youricons-svg */"
+    ],
+    [
+      "'HTML (fuente)'",
+      "'HTML (font)'"
+    ],
+    [
+      "<!-- o como texto (ligadura) -->",
+      "<!-- or as text (ligature) -->"
+    ],
+    [
+      "// Compose (fuente)",
+      "// Compose (font)"
+    ],
+    [
+      "// Vector drawable (outline normal)",
+      "// Vector drawable (regular outline)"
+    ],
+    [
+      "// SwiftUI (fuente)",
+      "// SwiftUI (font)"
+    ],
+    [
+      "// SwiftUI (asset vectorial, outline normal)",
+      "// SwiftUI (vector asset, regular outline)"
+    ],
+    [
+      "`Comunidad · por ${m.author}",
+      "`Community · by ${m.author}"
+    ],
+    [
+      ".json: descárgalo con el botón de abajo y ponlo en tu proyecto",
+      ".json: download it with the button below and add it to your project"
+    ],
+    [
+      "// \"resolveJsonModule\": true en tsconfig",
+      "// \"resolveJsonModule\": true in tsconfig"
+    ],
+    [
+      ".css: descárgalo abajo (lleva dentro la fuente, con todos los estilos y grosores).\\n     Enlázalo DESPUÉS de youricons.css -->",
+      ".css: download it below (the font is embedded, with every style and weight).\\n     Link it AFTER youricons.css -->"
+    ],
+    [
+      "'// Este icono aún no tiene fuente (el admin debe guardarlo de nuevo).'",
+      "'// This icon has no font yet (an admin needs to save it again).'"
+    ],
+    [
+      "querySelector('#icono')",
+      "querySelector('#icon')"
+    ],
+    [
+      "(abajo) y añádelo en pubspec.yaml:",
+      "(below) and add it to pubspec.yaml:"
+    ],
+    [
+      "// o como imagen, con flutter_svg y el SVG descargado:",
+      "// or as an image, with flutter_svg and the downloaded SVG:"
+    ],
+    [
+      "(abajo) y cópialo en res/font/",
+      "(below) and copy it to res/font/"
+    ],
+    [
+      "// o como vector drawable: Android Studio > New > Vector Asset > el SVG descargado",
+      "// or as a vector drawable: Android Studio > New > Vector Asset > the downloaded SVG"
+    ],
+    [
+      "(abajo), añádelo al target y a Info.plist (UIAppFonts)",
+      "(below), add it to the target and to Info.plist (UIAppFonts)"
+    ],
+    [
+      "// o como imagen: arrastra el SVG descargado a Assets.xcassets",
+      "// or as an image: drag the downloaded SVG into Assets.xcassets"
+    ],
+    [
+      "// 1. Descarga ${file}",
+      "// 1. Download ${file}"
+    ],
+    [
+      "<i class=\"yi yi-download\"></i> Descargar ${kind",
+      "<i class=\"yi yi-download\"></i> Download ${kind"
+    ],
+    [
+      ": 'fuente .ttf'}",
+      ": '.ttf font'}"
+    ],
+    [
+      "`Generando fuente… ",
+      "`Generating font… "
+    ],
+    [
+      "toast('No se pudo generar: '",
+      "toast('Could not generate: '"
+    ],
+    [
+      "{ pending: 'En revisión', approved: 'Aprobado', rejected: 'Rechazado' }",
+      "{ pending: 'In review', approved: 'Approved', rejected: 'Rejected' }"
+    ],
+    [
+      "'<h4>Tus envíos</h4>'",
+      "'<h4>Your submissions</h4>'"
+    ],
+    [
+      "'No necesitas cuenta: lo revisamos antes de publicarlo.'",
+      "'No account needed: we review it before publishing.'"
+    ],
+    [
+      "upError('Elige un archivo .svg')",
+      "upError('Choose an .svg file')"
+    ],
+    [
+      "'Leyendo el SVG…'",
+      "'Reading the SVG…'"
+    ],
+    [
+      "<div class=\"loading\">Calculando estilos…</div>",
+      "<div class=\"loading\">Generating styles…</div>"
+    ],
+    [
+      "`Ya existe un icono llamado \"${name}\". Elige otro nombre.`",
+      "`An icon named \"${name}\" already exists. Choose another name.`"
+    ],
+    [
+      "`\"${name}\" es una palabra reservada de youricons. Elige otro nombre.`",
+      "`\"${name}\" is a reserved word in youricons. Choose another name.`"
+    ],
+    [
+      "'Un momento… revisa los datos y vuelve a pulsar Enviar.'",
+      "'Just a moment… check the details and click Submit for review again.'"
+    ],
+    [
+      "'Un momento… vuelve a pulsar Enviar.'",
+      "'Just a moment… click Send again.'"
+    ],
+    [
+      "'Pedir un icono'",
+      "'Request an icon'"
+    ],
+    [
+      "['mejora', 'Mejora',",
+      "['mejora', 'Improvement',"
+    ],
+    [
+      "['error', 'Error', 'bug']",
+      "['error', 'Bug', 'bug']"
+    ],
+    [
+      "['otro', 'Otro',",
+      "['otro', 'Other',"
+    ],
+    [
+      "'Esta función todavía no está activa.'",
+      "'This feature is not available yet.'"
+    ],
+    [
+      "'Demasiados intentos desde tu conexión. Prueba más tarde.'",
+      "'Too many attempts from your connection. Try again later.'"
+    ],
+    [
+      "'No se pudo preparar el envío. Recarga la página.'",
+      "'Could not prepare the submission. Reload the page.'"
+    ],
+    [
+      "`Espera ${",
+      "`Wait ${"
+    ],
+    [
+      " s antes de enviar otro.`",
+      " s before sending another one.`"
+    ],
+    [
+      "'Has llegado al máximo de envíos por hoy. ¡Gracias! Vuelve mañana.'",
+      "'You have reached the daily submission limit. Thank you! Come back tomorrow.'"
+    ],
+    [
+      "'No se pudo enviar. Revisa los datos o espera un poco y vuelve a intentarlo.'",
+      "'Could not send. Check the details, or wait a moment and try again.'"
+    ],
+    [
+      "'No se pudo cargar el lector de SVG'",
+      "'Could not load the SVG reader'"
+    ],
+    [
+      "'Los textos no se incluyen: conviértelos en contornos (trazados) en tu editor.'",
+      "'Text is not included: convert it to outlines (paths) in your editor.'"
+    ],
+    [
+      "'Las imágenes incrustadas no se incluyen: solo vale dibujo vectorial.'",
+      "'Embedded images are not included: only vector shapes are supported.'"
+    ],
+    [
+      "'Las máscaras no se aplican: si algo sale de más, une o resta las formas en tu editor.'",
+      "'Masks are not applied: if something extra shows up, unite or subtract the shapes in your editor.'"
+    ],
+    [
+      "'No es un SVG válido.'",
+      "'Not a valid SVG.'"
+    ],
+    [
+      "'Los trazos discontinuos salen como línea continua.'",
+      "'Dashed strokes are converted to solid lines.'"
+    ],
+    [
+      "'El SVG es demasiado grande (máx. 400 KB).'",
+      "'The SVG is too large (max. 400 KB).'"
+    ],
+    [
+      "'No se encontraron formas en el SVG (¿todo es blanco o texto?).'",
+      "'No shapes found in the SVG (is everything white or text?).'"
+    ],
+    [
+      "'Las partes blancas se han convertido en huecos (los iconos son de un solo color).'",
+      "'White areas were turned into holes (icons are single-color).'"
+    ],
+    [
+      "'No quedó ninguna forma visible.'",
+      "'No visible shapes left.'"
+    ],
+    [
+      "'Demasiadas formas (máx. 60). Une las formas en tu editor.'",
+      "'Too many shapes (max. 60). Merge shapes in your editor.'"
+    ],
+    [
+      "'Parte del dibujo se sale del cuadro: activa «Ajustar al cuadro».'",
+      "'Part of the drawing falls outside the frame: turn on “Fit to frame”.'"
+    ],
+    [
+      "/* youricons: iconos de la comunidad (",
+      "/* youricons: community icons ("
+    ],
+    [
+      "). Enlázalo después de youricons.css. */",
+      "). Link it after youricons.css. */"
+    ],
+    [
+      "'<li class=\"none\">Ninguna categoría coincide</li>'",
+      "'<li class=\"none\">No matching categories</li>'"
+    ],
+    [
+      "['Interfaz',",
+      "['Interface',"
+    ],
+    [
+      "['Flechas',",
+      "['Arrows',"
+    ],
+    [
+      "['Multimedia',",
+      "['Media',"
+    ],
+    [
+      "['Comunicación',",
+      "['Communication',"
+    ],
+    [
+      "['Archivos',",
+      "['Files',"
+    ],
+    [
+      "['Dispositivos',",
+      "['Devices',"
+    ],
+    [
+      "['Comercio',",
+      "['Commerce',"
+    ],
+    [
+      "['Clima',",
+      "['Weather',"
+    ],
+    [
+      "['Desarrollo',",
+      "['Development',"
+    ],
+    [
+      "['Objetos',",
+      "['Objects',"
+    ],
+    [
+      "['Salud',",
+      "['Health',"
+    ],
+    [
+      "['Naturaleza',",
+      "['Nature',"
+    ],
+    [
+      "['Texto',",
+      "['Text',"
+    ],
+    [
+      "['Gráficos',",
+      "['Charts',"
+    ],
+    [
+      "['Viajes',",
+      "['Travel',"
+    ],
+    [
+      "['Tiempo',",
+      "['Time',"
+    ],
+    [
+      "['Comida',",
+      "['Food',"
+    ],
+    [
+      "['Educación',",
+      "['Education',"
+    ],
+    [
+      "['Seguridad',",
+      "['Security',"
+    ],
+    [
+      "['Deportes',",
+      "['Sports',"
+    ],
+    [
+      "['Diseño',",
+      "['Layout',"
+    ],
+    [
+      "['Personas',",
+      "['People',"
+    ],
+    [
+      "['Redes sociales',",
+      "['Social media',"
+    ],
+    [
+      "['Matemáticas',",
+      "['Math',"
+    ],
+    [
+      "['Formas',",
+      "['Shapes',"
+    ],
+    [
+      "['Hogar',",
+      "['Household',"
+    ],
+    [
+      "['Finanzas',",
+      "['Finance',"
+    ],
+    [
+      "['Edición',",
+      "['Editing',"
+    ],
+    [
+      "['Accesibilidad',",
+      "['Accessibility',"
+    ],
+    [
+      "['Música',",
+      "['Music',"
+    ],
+    [
+      "['Conectividad',",
+      "['Connectivity',"
+    ],
+    [
+      "['Negocios',",
+      "['Business',"
+    ],
+    [
+      "['Transporte',",
+      "['Transport',"
+    ],
+    [
+      "['Edificios',",
+      "['Buildings',"
+    ],
+    [
+      "['Animales',",
+      "['Animals',"
+    ],
+    [
+      "['Ciencia',",
+      "['Science',"
+    ],
+    [
+      "['Espacio',",
+      "['Space',"
+    ],
+    [
+      "['Herramientas',",
+      "['Tools',"
+    ],
+    [
+      "['Ropa',",
+      "['Clothing',"
+    ],
+    [
+      "['Juegos',",
+      "['Games',"
+    ],
+    [
+      "['Celebraciones',",
+      "['Celebrations',"
+    ],
+    [
+      "['Comunidad',",
+      "['Community',"
+    ],
+    [
+      "author: it.author,",
+      "author: it.author === Anónimo ? Anonymous : it.author,"
+    ]
+  ]
+}
