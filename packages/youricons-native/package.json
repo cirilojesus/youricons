@@ -1,6 +1,6 @@
 {
   "name": "youricons-native",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "youricons native assets: TTF icon fonts (Android, iOS, React Native font mode), Android vector drawables and Jetpack Compose, iOS xcassets and SwiftUI.",
   "license": "MIT",
   "homepage": "https://github.com/cirilojesus/youricons#readme",
