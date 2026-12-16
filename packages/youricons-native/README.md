@@ -10,104 +10,106 @@
 <h1 align="center">youricons-native</h1>
 
 <p align="center">
-  Los iconos de <a href="https://www.npmjs.com/package/youricons">youricons</a> para <b>Android</b>, <b>iOS</b> y <b>React Native en modo fuente</b>.
+  The <a href="https://www.npmjs.com/package/youricons">youricons</a> icons for <b>Android</b>, <b>iOS</b> and <b>React Native in font mode</b>.
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/youricons-native"><img src="https://img.shields.io/npm/v/youricons-native?color=E8078F&label=npm" alt="versión en npm" /></a>
-  <a href="https://github.com/cirilojesus/youricons/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/youricons-native?color=25264F&label=licencia" alt="licencia MIT" /></a>
+  <a href="https://www.npmjs.com/package/youricons-native"><img src="https://img.shields.io/npm/v/youricons-native?color=E8078F&label=npm" alt="npm version" /></a>
+  <a href="https://github.com/cirilojesus/youricons/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/youricons-native?color=25264F&label=license" alt="MIT license" /></a>
 </p>
+
+**English** · [Español](https://github.com/cirilojesus/youricons/blob/master/packages/youricons-native/README.es.md)
 
 <p align="center">
-  <img src="https://youricons-3af51.web.app/assets/readme/iconos.svg" alt="Algunos iconos de youricons" width="100%" />
+  <img src="https://youricons-3af51.web.app/assets/readme/iconos.svg" alt="Some youricons icons" width="100%" />
 </p>
 
-## ¿Es este el paquete que necesitas?
+## Is this the package you need?
 
-| Vas a usarlo en… | Usa |
+| You'll use it in… | Use |
 |---|---|
-| Android nativo (Kotlin, Jetpack Compose, vistas XML) | **`youricons-native`** (este) |
-| iOS nativo (Swift, SwiftUI, UIKit) | **`youricons-native`** (este) |
-| React Native **como fuente** (`mode="font"`) | [`youricons`](https://www.npmjs.com/package/youricons) + **`youricons-native`** |
-| React Native como SVG (lo normal) | solo [`youricons`](https://www.npmjs.com/package/youricons) + `react-native-svg` |
-| Web, React, Vue, Angular | solo [`youricons`](https://www.npmjs.com/package/youricons) |
+| Native Android (Kotlin, Jetpack Compose, XML views) | **`youricons-native`** (this one) |
+| Native iOS (Swift, SwiftUI, UIKit) | **`youricons-native`** (this one) |
+| React Native **as a font** (`mode="font"`) | [`youricons`](https://www.npmjs.com/package/youricons) + **`youricons-native`** |
+| React Native as SVG (the usual way) | just [`youricons`](https://www.npmjs.com/package/youricons) + `react-native-svg` |
+| Web, React, Vue, Angular | just [`youricons`](https://www.npmjs.com/package/youricons) |
 
-## Qué trae
+## What's included
 
 ```
 dist/
-├── fonts/                     32 fuentes TTF (iOS y React Native)
+├── fonts/                     32 TTF fonts (iOS and React Native)
 │   ├── YourIcons.ttf          outline
-│   ├── YourIcons-Bold.ttf     outline con grosor bold (también -Thin, -Light, -Heavy)
-│   ├── YourIcons-Solid*.ttf   solid (y gradient)
+│   ├── YourIcons-Bold.ttf     outline with bold weight (also -Thin, -Light, -Heavy)
+│   ├── YourIcons-Solid*.ttf   solid (and gradient)
 │   ├── YourIcons-Pixel*.ttf, -Sketch*, -Ink*, -Bubble*
-│   ├── YourIcons-Duotone.ttf  segunda capa de duotone
-│   └── YourIcons-Shine.ttf    brillo de bubble y 3d
+│   ├── YourIcons-Duotone.ttf  second duotone layer
+│   └── YourIcons-Shine.ttf    highlight for bubble and 3d
 ├── android/
-│   ├── res/drawable/yi_*.xml  un vector drawable por icono
-│   ├── YourIcons.kt           constantes de cada icono (YourIcons.HOME)
-│   └── YourIconsCompose.kt    YiFontIcon para Jetpack Compose (opcional)
+│   ├── res/drawable/yi_*.xml  one vector drawable per icon
+│   ├── YourIcons.kt           constants for each icon (YourIcons.HOME)
+│   └── YourIconsCompose.kt    YiFontIcon for Jetpack Compose (optional)
 └── ios/
-    ├── YourIcons.xcassets     un SVG vectorial por icono (se puede colorear)
-    └── YourIcons.swift        enum YourIcon, YourIconView y extensiones de Font/UIFont
+    ├── YourIcons.xcassets     one vector SVG per icon (tintable)
+    └── YourIcons.swift        YourIcon enum, YourIconView and Font/UIFont extensions
 ```
 
-No hace falta copiarlo todo: llévate solo los iconos y las fuentes que vayas a usar.
+You don't need to copy everything: take only the icons and fonts you'll actually use.
 
-## Descargar
+## Download
 
-En un proyecto con npm (React Native):
+In an npm project (React Native):
 
 ```bash
 npm i youricons-native
 ```
 
-En un proyecto Android o iOS que no usa npm, descarga el paquete y descomprímelo:
+In an Android or iOS project that doesn't use npm, download the package and extract it:
 
 ```bash
-npm pack youricons-native          # descarga youricons-native-<versión>.tgz
-tar -xzf youricons-native-*.tgz    # los archivos quedan en package/dist/
+npm pack youricons-native          # downloads youricons-native-<version>.tgz
+tar -xzf youricons-native-*.tgz    # the files end up in package/dist/
 ```
 
-También puedes bajar archivos sueltos desde el CDN, por ejemplo
+You can also grab individual files from the CDN, for example
 `https://cdn.jsdelivr.net/npm/youricons-native/dist/fonts/YourIcons.ttf`.
 
 ---
 
 ## Android
 
-**1. Copia los archivos** a tu módulo (`app/src/main/`):
+**1. Copy the files** into your module (`app/src/main/`):
 
-| De `dist/android/` | A | Para |
+| From `dist/android/` | To | For |
 |---|---|---|
-| `res/drawable/yi_*.xml` | `res/drawable/` | iconos como imagen vectorial (copia solo los que uses) |
-| `dist/fonts/*.ttf` | `res/font/`, con el nombre en minúsculas y `_` (ver abajo) | iconos como fuente |
-| `YourIcons.kt` | junto a tu código Kotlin | constantes `YourIcons.HOME`… |
-| `YourIconsCompose.kt` | junto a tu código Kotlin | `YiFontIcon` para Compose (opcional) |
+| `res/drawable/yi_*.xml` | `res/drawable/` | icons as vector images (copy only the ones you use) |
+| `dist/fonts/*.ttf` | `res/font/`, renamed to lowercase with `_` (see below) | icons as a font |
+| `YourIcons.kt` | next to your Kotlin code | `YourIcons.HOME`… constants |
+| `YourIconsCompose.kt` | next to your Kotlin code | `YiFontIcon` for Compose (optional) |
 
-Las fuentes se copian con un comando (Android solo acepta minúsculas y `_` en `res/font`):
+Copy the fonts with a single command (Android only accepts lowercase letters and `_` in `res/font`):
 
 ```bash
-npx youricons-android-fonts app/src/main/res/font          # con npm
-node package/bin/android-fonts.mjs app/src/main/res/font    # con el paquete descomprimido
+npx youricons-android-fonts app/src/main/res/font          # with npm
+node package/bin/android-fonts.mjs app/src/main/res/font    # with the extracted package
 ```
 
-**2. En `YourIconsCompose.kt`** añade, debajo de `package com.youricons`, el import del `R` de tu app (por ejemplo
-`import com.miempresa.miapp.R`). Lo necesita para encontrar las fuentes en `R.font`.
+**2. In `YourIconsCompose.kt`**, below `package com.youricons`, add the import for your app's `R` (for example
+`import com.example.myapp.R`). It needs it to find the fonts in `R.font`.
 
-**3. Úsalos:**
+**3. Use them:**
 
 ```kotlin
-// Jetpack Compose: imagen vectorial
-Icon(painterResource(R.drawable.yi_home), contentDescription = "Inicio")
+// Jetpack Compose: vector image
+Icon(painterResource(R.drawable.yi_home), contentDescription = "Home")
 
-// Jetpack Compose: fuente, con estilos y grosores
+// Jetpack Compose: font, with styles and weights
 YiFontIcon(YourIcons.HOME, size = 24.sp)
 YiFontIcon(YourIcons.HEART, variant = YiVariant.Solid, weight = YiWeight.Bold, color = Color.Red)
 ```
 
 ```xml
-<!-- Vistas XML -->
+<!-- XML views -->
 <ImageView
     android:layout_width="24dp"
     android:layout_height="24dp"
@@ -115,32 +117,32 @@ YiFontIcon(YourIcons.HEART, variant = YiVariant.Solid, weight = YiWeight.Bold, c
     app:tint="?attr/colorPrimary" />
 ```
 
-Nombres: `home` → `R.drawable.yi_home` y `YourIcons.HOME`; `arrow-left` → `R.drawable.yi_arrow_left` y
+Names: `home` → `R.drawable.yi_home` and `YourIcons.HOME`; `arrow-left` → `R.drawable.yi_arrow_left` and
 `YourIcons.ARROW_LEFT`.
 
 ---
 
 ## iOS
 
-**1. Arrastra a Xcode** (marca *Copy items if needed* y tu *target*):
+**1. Drag into Xcode** (check *Copy items if needed* and your *target*):
 
-| Archivo | Para |
+| File | For |
 |---|---|
-| `dist/ios/YourIcons.xcassets` | iconos como imagen vectorial |
-| `dist/fonts/*.ttf` | iconos como fuente (solo las que uses) |
-| `dist/ios/YourIcons.swift` | `YourIcon`, `YourIconView` y las fuentes |
+| `dist/ios/YourIcons.xcassets` | icons as vector images |
+| `dist/fonts/*.ttf` | icons as a font (only the ones you use) |
+| `dist/ios/YourIcons.swift` | `YourIcon`, `YourIconView` and the fonts |
 
-**2. Registra las fuentes** en el `Info.plist`, en *Fonts provided by application* (`UIAppFonts`), con el nombre de
-cada archivo: `YourIcons.ttf`, `YourIcons-Solid.ttf`…
+**2. Register the fonts** in `Info.plist`, under *Fonts provided by application* (`UIAppFonts`), using each file's
+name: `YourIcons.ttf`, `YourIcons-Solid.ttf`…
 
-**3. Úsalos:**
+**3. Use them:**
 
 ```swift
-// SwiftUI: imagen vectorial
+// SwiftUI: vector image
 YourIcon.home.image
     .foregroundStyle(.blue)
 
-// SwiftUI: fuente, con los 10 estilos
+// SwiftUI: font, with all 10 styles
 YourIconView(.home, size: 24)
 YourIconView(.heart, size: 32, variant: .solid, weight: .bold, color: .pink)
 
@@ -150,32 +152,32 @@ label.text = YourIcon.home.glyph
 imageView.image = UIImage(named: YourIcon.home.assetName)
 ```
 
-Nombres: `home` → `YourIcon.home`; `arrow-left` → `YourIcon.arrowLeft`.
+Names: `home` → `YourIcon.home`; `arrow-left` → `YourIcon.arrowLeft`.
 
 ---
 
-## React Native (modo fuente)
+## React Native (font mode)
 
-Para usar los iconos como SVG en React Native **no necesitas este paquete**: basta con `youricons` y
-`react-native-svg`. Este paquete solo hace falta para `mode="font"`.
+To use the icons as SVG in React Native **you don't need this package**: `youricons` and `react-native-svg` are
+enough. This package is only needed for `mode="font"`.
 
 ```bash
 npm i youricons youricons-native
 ```
 
-**React Native CLI:** crea `react-native.config.js` en la raíz de tu app:
+**React Native CLI:** create `react-native.config.js` in your app's root:
 
 ```js
 module.exports = { assets: ['./node_modules/youricons-native/dist/fonts'] };
 ```
 
 ```bash
-npx react-native-asset   # copia las fuentes a Android y las registra en iOS
+npx react-native-asset   # copies the fonts to Android and registers them on iOS
 ```
 
-Después vuelve a compilar la app (`npx react-native run-android` o `run-ios`).
+Then rebuild the app (`npx react-native run-android` or `run-ios`).
 
-**Expo:** carga las fuentes que vayas a usar, con exactamente estos nombres:
+**Expo:** load the fonts you'll use, with exactly these names:
 
 ```jsx
 import { useFonts } from 'expo-font';
@@ -186,7 +188,7 @@ const [ready] = useFonts({
 });
 ```
 
-**Y úsalos:**
+**And use them:**
 
 ```jsx
 import { YIcon } from 'youricons/react-native';
@@ -195,28 +197,28 @@ import { YIcon } from 'youricons/react-native';
 <YIcon name="heart" variant="solid" weight="bold" color="crimson" mode="font" />
 ```
 
-| Estilo | Fuentes que necesita |
+| Style | Fonts it needs |
 |---|---|
-| outline, shadow, neon | `YourIcons` (y `-Thin`, `-Light`, `-Bold`, `-Heavy` si cambias el grosor) |
-| solid, gradient | `YourIcons-Solid` (+ grosores) |
+| outline, shadow, neon | `YourIcons` (plus `-Thin`, `-Light`, `-Bold`, `-Heavy` if you change the weight) |
+| solid, gradient | `YourIcons-Solid` (+ weights) |
 | duotone | `YourIcons` + `YourIcons-Duotone` |
-| pixel, sketch, ink | `YourIcons-Pixel`, `YourIcons-Sketch`, `YourIcons-Ink` (+ grosores) |
-| bubble, 3d | `YourIcons-Bubble` (+ grosores) + `YourIcons-Shine` |
+| pixel, sketch, ink | `YourIcons-Pixel`, `YourIcons-Sketch`, `YourIcons-Ink` (+ weights) |
+| bubble, 3d | `YourIcons-Bubble` (+ weights) + `YourIcons-Shine` |
 
-## Problemas frecuentes
+## Troubleshooting
 
-- **Sale un cuadrado o nada en vez del icono:** la fuente no está cargada. En React Native, ejecuta
-  `npx react-native-asset` y vuelve a compilar (recargar no basta). En Expo, revisa que el nombre en `useFonts` sea
-  exacto. En iOS, revisa que la fuente esté en el target y en `UIAppFonts`.
-- **Android: «Unresolved reference: R»:** falta el import del `R` de tu app en `YourIconsCompose.kt` (paso 2).
-- **Las esquinas no cambian:** como fuente los iconos tienen siempre las esquinas redondeadas. Para cambiarlas,
-  usa los iconos como SVG con `youricons`.
+- **A square or nothing shows up instead of the icon:** the font isn't loaded. In React Native, run
+  `npx react-native-asset` and rebuild (reloading isn't enough). In Expo, check that the name in `useFonts` is
+  exact. On iOS, check that the font is in the target and in `UIAppFonts`.
+- **Android: "Unresolved reference: R":** the import for your app's `R` is missing in `YourIconsCompose.kt` (step 2).
+- **The corners don't change:** as a font, icons always have rounded corners. To change them, use the icons as SVG
+  with `youricons`.
 
 ---
 
 <p align="center">
-  <a href="https://youricons-3af51.web.app">Ver todos los iconos</a> ·
+  <a href="https://youricons-3af51.web.app">Browse all icons</a> ·
   <a href="https://www.npmjs.com/package/youricons">youricons</a> ·
   <a href="https://github.com/cirilojesus/youricons">GitHub</a> ·
-  Licencia MIT
+  MIT License
 </p>

@@ -1,3 +1,5 @@
+[English](migrate-from-expo-vector-icons.md) · **Español**
+
 # Migrar desde @expo/vector-icons
 
 youricons sustituye a los juegos de @expo/vector-icons (Feather, MaterialCommunityIcons, Ionicons, Entypo,
