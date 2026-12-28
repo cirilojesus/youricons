@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iconos</title>
+  </head>
+  <body>
+    <main>
+      <h1>Iconos</h1>
+      <form id="controls">
+        <label>Ver como
+          <select id="mode">
+            <option value="svg">SVG</option>
+            <option value="component">&lt;your-icon&gt;</option>
+            <option value="font">Fuente</option>
+          </select>
+        </label>
+        <label>Buscar <input id="filter" type="search" placeholder="home, user…" /></label>
+        <label>Tamaño <input id="size" type="range" min="16" max="96" value="48" /></label>
+        <label>Estilo <select id="variant"></select></label>
+        <label>Grosor <select id="weight"></select></label>
+        <label>Esquinas <select id="corners"></select></label>
+        <label>Color <input id="color" type="color" value="#e6007e" /></label>
+        <label>Segundo color <input id="secondary" type="color" value="#6d5dfc" /></label>
+        <label>Usar segundo color <input id="use-secondary" type="checkbox" /></label>
+      </form>
+      <div id="grid"></div>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

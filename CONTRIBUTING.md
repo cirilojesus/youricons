@@ -1,110 +1,70 @@
-# Contribuir a youricons
+# Colaborar en youricons
 
-¡Gracias por querer ayudar! Para proponer un icono, lo más fácil es subirlo desde
-[la web](https://youricons-3af51.web.app). Si quieres tocar el código, aquí tienes lo necesario.
+Para proponer un icono, lo más fácil es subirlo desde [la web](https://youricons-3af51.web.app/es/). Si quieres tocar el código:
 
-## Empezar
-
-```bash
+```sh
 npm install
-npm run build      # genera todos los paquetes (fuentes, CSS, SVG, React, Vue, Angular, React Native, Android, iOS)
-npm test           # pruebas de humo de todos los paquetes
-npm run preview    # web local en http://localhost:4321
+npm run build   # la librería, en dist
+npm run check   # los tipos
+npm test        # las pruebas; necesitan el build
 ```
 
-| Comando | Qué hace |
-|---|---|
-| `npm run build` | Genera `packages/*/dist` a partir de `icons/` |
-| `npm test` | Pruebas de humo |
-| `npm run preview` | Web local (landing, galería y subida de iconos) |
-| `npm run site` | Web estática en `site/dist` |
-| `npm run sheet` | `sheet.svg`: hoja con todos los iconos para revisarlos |
-| `npm run brand` | Logos, favicon e iconos de app en `brand/guia` (desde `brand/brand.mjs`) |
+## Agregar un icono
 
-## Estructura
+1. Añádelo en su categoría, en `src/core/icons/`, indicando el papel de cada trazo para que funcionen todos los estilos:
+   - `"fill"`: parte del cuerpo; se rellena.
+   - `"line"`: siempre es una línea (por defecto).
+   - `"cut"`: detalle encima del cuerpo; se recorta de él.
+   - `"shine"`: brillo que solo aparece con el cuerpo relleno.
+   - Para logos, iconos tachados o con insignia hay más papeles, explicados en `src/core/icons/types.ts`.
+2. Ejecuta `npm run build`. `npm run build:css` actualiza el paquete `youricons-css`, en `dist-css`. Los dos se publican con la misma versión, y `youricons-css` primero.
 
-```
-icons/                    definiciones de los iconos (una categoría por archivo)
-icons/svg/<categoria>/    SVG propios opcionales (solo rellenos, viewBox 0 0 24 24)
-icons/codepoints.json     códigos Unicode estables: no lo borres (se mantienen entre versiones)
-icons/community.mjs       iconos de la comunidad aprobados (generado, no editar a mano)
-scripts/build.mjs         genera todos los paquetes
-scripts/lib/              geometría (trazos → contornos), estilos y fuentes
-scripts/runtime/          renderer que usan los componentes
-packages/youricons        paquete principal (todo se genera en dist/)
-packages/youricons-svg    SVG sueltos
-packages/youricons-native fuentes TTF, Android e iOS
-packages/angular          código de youricons/angular (se compila con ng-packagr)
-site/                     web: landing, galería, subida de iconos y panel de admin
-brand/                    marca: brand.mjs, fuentes y guía
-examples/react-native     app de ejemplo
+Guarda en git `scripts/icons/codepoints.json`: mantiene fijo el código de cada icono en la fuente.
+
+## La web
+
+```sh
+npm run site           # http://127.0.0.1:5196, en español; el panel está en /admin.html
+npm run site:build     # la web para publicar, en site/dist: inglés en / y español en /es/
+npm run site:preview   # http://127.0.0.1:5197, lo que se va a publicar
 ```
 
-## Añadir un icono
+La primera vez genera todas las fuentes y tarda varios minutos. Los textos se escriben en español y su traducción va en `site/i18n/en.json`; si falta alguna, `site:build` lo dice.
 
-Edita el archivo de su categoría en `icons/` y añade una entrada:
+`npm run site` usa los datos reales de Firebase: lo que envíes desde ahí llega al panel de verdad.
 
-```js
-'mi-icono': {
-  tags: ['palabras', 'para', 'buscar'],
-  draw: ({ s, circle, rect, fill, solid, dot, cutS, cutDisc }) => {
-    circle(12, 12, 9);   // circunferencia (trazo)
-    s('M8 12h8');        // cualquier path SVG como trazo de 2px
-  },
-},
+### Iconos de la comunidad
+
+1. Alguien sube un SVG en la web, que lo convierte y enseña cómo queda en cada estilo.
+2. Lo apruebas en `/admin`: sale en la galería al momento, con el código para usarlo.
+3. `npm run community` trae los aprobados a la librería y `npm run build` los compila. Desde esa versión se usan por su nombre y como fuente.
+
+## Ejemplos
+
+```sh
+npm install
+npm run example:html      # http://127.0.0.1:5191
+npm run build:css         # y abre examples/css/index.html en el navegador
+npm run example:react     # http://127.0.0.1:5192
+npm run example:vue       # http://127.0.0.1:5193
+npm run example:svelte    # http://127.0.0.1:5194
+npm run example:angular   # http://127.0.0.1:5195
+npm run example:expo
 ```
 
-| Primitiva | Qué hace |
-|---|---|
-| `s(d, w=2)` | Trazo de un path SVG con extremos y uniones redondeados |
-| `fill(d)` | Rellena un path SVG |
-| `solid(d)` | Relleno + trazo del mismo path (forma rellena con esquinas redondeadas) |
-| `circle(cx, cy, r)` / `disc(cx, cy, r)` | Circunferencia con trazo / círculo relleno |
-| `rect(x, y, w, h, rx)` / `box(x, y, w, h, rx)` | Rectángulo con trazo / relleno |
-| `dot(cx, cy, r=1.25)` | Punto |
-| `cut(d)`, `cutS(d, w)`, `cutDisc(...)`, `cutBox(...)`, `cutRing(...)` | Recortan lo dibujado hasta ese momento |
+El de HTML genera las fuentes de los 2.515 iconos en todos los estilos: la primera vez tarda varios minutos.
 
-- Las operaciones se aplican en orden, como un pintor. Para un icono tachado, recorta primero un hueco y dibuja
-  después la línea: `cutS('M3 3l18 18', 5); s('M3 3l18 18');`
-- Los trazos (`s`, `circle`, `rect`, `cutS`…) y los puntos cambian con el grosor; los rellenos (`fill`, `disc`,
-  `box`) no. Cada icono funciona solo en todos los estilos, grosores y esquinas.
-- **Categorías:** cada icono hereda la de su archivo. `also: ['development']` añade categorías y
-  `categories: [...]` las sustituye.
-- **Solid a mano:** si defines `<nombre>-fill` y existe `<nombre>`, ese dibujo pasa a ser la versión solid de
-  `<nombre>`. Si no, el solid se genera solo.
-- **Logos:** los archivos con `fixedWeight: true` (`logos.mjs`, `social.mjs`) no cambian de grosor ni de esquinas.
-- También puedes poner un SVG en `icons/svg/<categoria>/<nombre>.svg`, formado solo por rellenos (convierte antes
-  los trazos a contornos en tu editor).
+## Carpetas
 
-Después, `npm run build`: el icono nuevo recibe el siguiente código libre y los existentes no cambian. Revisa el
-resultado con `npm run preview` o `npm run sheet`.
-
-## App de ejemplo (React Native)
-
-```bash
-npm run build
-npm pack --workspace=packages/youricons --workspace=packages/youricons-native --pack-destination examples/react-native/vendor
-cd examples/react-native
-npm install ./vendor/youricons-<versión>.tgz ./vendor/youricons-native-<versión>.tgz
-npx react-native-asset          # copia las fuentes a Android e iOS
-npx react-native run-android    # o run-ios
-```
-
-Si cambias los iconos, vuelve a compilar la app: la fuente va dentro del APK o IPA.
-
-## Dependencias de desarrollo
-
-Solo sirven para generar la librería; quien instala `youricons` no recibe ninguna.
-
-| Paquete | Para qué |
-|---|---|
-| `paper` | Operaciones booleanas con curvas: convierte los trazos en contornos |
-| `svg2ttf` | Genera el TTF (con ligaduras) |
-| `react`, `react-dom`, `vue` | Pruebas |
-| `ng-packagr` y `@angular/*` | Compilar `youricons/angular` |
-
-## Pull requests
-
-1. Crea una rama a partir de `master`.
-2. `npm run build && npm test` tienen que pasar.
-3. Explica en el PR qué cambia y, si son iconos, añade una captura.
+- `src/core`: los iconos, los estilos y las opciones.
+- `src/frameworks`: un componente por framework.
+- `src/cli`: el comando que genera las fuentes.
+- `src/utils`: funciones de apoyo (geometría, esquinas, lectura de paths, trazo a mano).
+- `scripts`: compila la librería y los iconos.
+- `site`: la web, con la galería, la subida de iconos y el panel de revisión.
+- `brand`: el logo, en todas sus versiones.
+- `firebase`: las reglas de la base de datos de la web.
+- `examples`: una prueba por framework.
+- `tests`: las pruebas automáticas. `npm run build` y `npm test`.
+- `dist`: resultado de `npm run build`. No se edita.
+- `dist-css`: el paquete `youricons-css`, resultado de `npm run build:css`. No se edita.
