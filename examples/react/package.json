@@ -1,0 +1,19 @@
+{
+  "name": "example-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "youricons . --variants all --weights all --corners all",
+    "dev": "vite --host 127.0.0.1 --port 5192 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "youricons": "file:../.."
+  },
+  "devDependencies": {
+    "@types/react-dom": "^19.3.0",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "example-html",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "youricons . --icons all --variants all --weights all --corners all",
+    "dev": "vite --host 127.0.0.1 --port 5191 --strictPort",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "youricons": "file:../.."
+  }
+}

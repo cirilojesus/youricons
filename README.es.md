@@ -1,489 +1,201 @@
 <p align="center">
-  <a href="https://youricons-3af51.web.app">
+  <a href="https://youricons-3af51.web.app/es/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://youricons-3af51.web.app/assets/logo-dk.svg" />
-      <img src="https://youricons-3af51.web.app/assets/logo.svg" alt="youricons" width="280" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cirilojesus/youricons/master/brand/logo-dk.svg" />
+      <img src="https://raw.githubusercontent.com/cirilojesus/youricons/master/brand/logo.svg" alt="youricons" width="280" />
     </picture>
   </a>
 </p>
 
-<p align="center">
-  <b>Iconos para web y apps.</b> Como SVG o como fuente, en 11 estilos, con el grosor y las esquinas que quieras.
-</p>
+<p align="center"><b>2.515 iconos en 11 estilos</b>, como SVG o como fuente, con el grosor y las esquinas que quieras.<br />React, Vue, Svelte, Angular, React Native, Expo y HTML, con las mismas opciones.</p>
 
-<p align="center"><a href="https://github.com/cirilojesus/youricons#readme">English</a> · <b>Español</b></p>
+<p align="center"><a href="https://github.com/cirilojesus/youricons/blob/master/README.md">English</a> · <b>Español</b></p>
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/youricons"><img src="https://img.shields.io/npm/v/youricons?color=E8078F&label=npm" alt="versión en npm" /></a>
-  <a href="https://www.npmjs.com/package/youricons"><img src="https://img.shields.io/npm/dm/youricons?color=25264F&label=descargas" alt="descargas" /></a>
-  <a href="https://github.com/cirilojesus/youricons/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/youricons?color=25264F&label=licencia" alt="licencia MIT" /></a>
-</p>
+<p align="center"><a href="https://youricons-3af51.web.app/es/"><b>Ver todos los iconos</b></a> · <a href="https://github.com/cirilojesus/youricons/blob/master/MIGRAR.md">¿Vienes de la 0.1?</a></p>
 
-<p align="center">
-  <a href="https://youricons-3af51.web.app"><b>Ver todos los iconos</b></a> ·
-  <a href="#qué-paquete-necesito">Qué instalar</a> ·
-  <a href="#web">Web</a> ·
-  <a href="#react-native">React Native</a> ·
-  <a href="#android">Android</a> ·
-  <a href="#ios">iOS</a> ·
-  <a href="#problemas-frecuentes">Ayuda</a>
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/cirilojesus/youricons/master/brand/estilos.svg" alt="outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon, gradient" width="100%" /></p>
 
-<p align="center">
-  <a href="https://youricons-3af51.web.app"><img src="https://youricons-3af51.web.app/assets/readme/iconos.svg" alt="Algunos iconos de youricons" width="100%" /></a>
-</p>
+## Instalar
 
-## Por qué youricons
+```sh
+npm i youricons                                      # web
+npx expo install youricons react-native-svg          # Expo
+npm i youricons react-native-svg && npx pod-install  # React Native sin Expo
+```
 
-- **Más de 1.400 iconos** en 44 categorías, dibujados en una cuadrícula de 24×24.
-- **11 estilos** para cada icono: outline, solid, duotone, pixel, sketch, ink, bubble, shadow, 3d, neon y gradient.
-- **Grosor y esquinas a tu gusto**: cinco grosores (o el número que quieras) y cuatro tipos de esquina.
-- **SVG o fuente**: el mismo icono se ve igual como `<svg>` o como `<i class="yi yi-home">`.
-- **Para todo**: HTML, React, Vue, Angular, web components, React Native, Android e iOS.
-- **Sin dependencias** y con *tree-shaking*: si importas un icono, solo viaja ese (unos 5 KB con gzip).
-- **Funciona sin conexión**: todos los iconos y fuentes van dentro del paquete; no se descarga nada al usarlos.
-- **Con tipos de TypeScript**: el editor te sugiere los nombres de los iconos y las opciones.
-- **Hecho también por la comunidad**: cualquiera puede subir su icono desde la web.
+Para usar solo CSS no hay que instalar nada: basta con [un `<link>`](#solo-con-css).
 
-<p align="center">
-  <img src="https://youricons-3af51.web.app/assets/readme/estilos.svg" alt="Un icono en los 11 estilos" width="100%" />
-</p>
-<p align="center">
-  <img src="https://youricons-3af51.web.app/assets/readme/ajustes.svg" alt="Grosores y esquinas" width="100%" />
-</p>
+Versiones mínimas: React 18, Vue 3.5, Svelte 5.20 o Angular 22. Android e iOS nativos (Kotlin, Swift) siguen en la versión 0.1.
 
-## Qué paquete necesito
+## Usar
 
-Casi siempre basta con **`youricons`**. Los otros dos son para casos concretos y así nadie descarga lo que no usa.
+Hay dos formas, con las mismas opciones:
 
-| Vas a usarlo en… | Instala |
-|---|---|
-| React, Vue, Angular, HTML, web components | `npm i youricons` |
-| React Native (como SVG, lo normal) | `npm i youricons react-native-svg` |
-| React Native (como fuente) | `npm i youricons youricons-native` |
-| Android nativo (Kotlin, Jetpack Compose, XML) | [`youricons-native`](#android) |
-| iOS nativo (Swift, SwiftUI, UIKit) | [`youricons-native`](#ios) |
-| Archivos `.svg` sueltos (`<img>`, máscaras CSS, diseño) | `npm i youricons-svg` |
+```jsx
+import { YiHome, YIcon } from "youricons/react";
 
-Los tres paquetes salen siempre juntos y con la misma versión.
+<YiHome size={24} color="red" weight="thin" />              // suelto: lo más ligero
+<YIcon name="home" size={24} color="red" weight="thin" /> // por nombre: cuando el icono cambia
+```
 
-## Buscar iconos y sus nombres
+| Dónde | Importar | Suelto | Por nombre |
+|---|---|---|---|
+| React | `youricons/react` | `<YiHome size={24} />` | `<YIcon name="home" size={24} />` |
+| Vue | `youricons/vue` | `<YiHome :size="24" />` | `<YIcon name="home" :size="24" />` |
+| Svelte | `youricons/svelte` | `<YiHome size={24} />` | `<YIcon name="home" size={24} />` |
+| Angular | `youricons/angular` | `<YIcon [icon]="YiHome" [size]="24" />` | `<YIcon name="home" [size]="24" />` |
+| React Native y Expo | `youricons/native` | `<YiHome size={24} />` | `<YIcon name="home" size={24} />` |
+| HTML y otros | `youricons/web` | – | `<your-icon name="home" size="24"></your-icon>` |
+| HTML, solo con CSS | un `<link>`, sin instalar nada | – | `<i class="yi yi-home"></i>` |
 
-Busca en **[la web](https://youricons-3af51.web.app)**: al abrir un icono ves cómo se escribe en cada plataforma y
-puedes copiar el código. Todos los nombres van en minúsculas y con guiones (`arrow-left`), y en cada plataforma
-se escriben así:
+El nombre de un icono suelto lleva `Yi` delante, mayúsculas y ningún guion: `arrow-left` es `YiArrowLeft`. En Angular hay que guardarlo en la clase: `readonly YiHome = YiHome`.
 
-| Dónde | `home` | `arrow-left` |
+`size="24"`, entre comillas, funciona igual en todos. En HTML, `secondaryColor` se escribe `secondary-color`.
+
+### Solo con CSS
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/youricons-css/youricons.css" />
+
+<i class="yi yi-home yi-heavy"></i>
+
+<!-- o escribiendo su nombre -->
+<span class="yi yi-heavy">home</span>
+```
+
+Las fuentes ya hechas van en otro paquete, `youricons-css`, para que `youricons` siga siendo ligero. No hace falta instalarlo: el CDN lo sirve. En un proyecto con npm, `import "youricons/css"` hace lo mismo que el `<link>`. Los dos necesitan internet: si prefieres no depender de un CDN, instala `youricons-css` y usa `import "youricons-css"`, o copia sus archivos en tu web.
+
+- En producción, fija la versión en el enlace para que no cambie sola: `youricons-css@0.2.0`.
+- El estilo, el grosor y la animación son clases: `yi-solid`, `yi-thin`, `yi-spin`. El tamaño es el `font-size` y el color, el `color`.
+- También hay clases de tamaño (`yi-xs`, `yi-sm`, `yi-lg`, `yi-2x` a `yi-5x`), de ancho fijo (`yi-fw`) y de giro (`yi-rotate-90`, `yi-rotate-180`, `yi-rotate-270`, `yi-flip-h`, `yi-flip-v`).
+- El segundo color va en `style="--yi-secondary: hotpink; --yi-secondary-opacity: 1"`. En `gradient`, añade también la clase `yi-two-colors`.
+- Escribiendo el nombre funcionan `outline`, `solid`, `pixel`, `sketch` e `ink`. Los demás estilos llevan un dibujo detrás y necesitan la clase del icono. Así, `sketch` se ve con un solo trazo de lápiz en lugar de dos.
+- El CSS pesa 30 KB (gzip) y cada fuente trae los 2.515 iconos: unos 220 KB la normal. Solo se descargan las que usa la página. Para que pesen mucho menos, o para otras esquinas, genera la tuya con `npx youricons`.
+
+#### En tus propias clases
+
+Con la fuente, después de cargar la de `npx youricons` o el `<link>` de arriba. El código de cada icono está en la web, en la pestaña "Tu CSS":
+
+```css
+.my-button::before {
+  content: "\e08a";
+  font: 400 24px/1 "youricons"; /* o "youricons-solid", "youricons-pixel", "youricons-sketch", "youricons-ink" */
+}
+```
+
+En SCSS, por su nombre. Un nombre mal escrito da error al compilar. Con Vite funciona tal cual; con el comando `sass`, escribe `pkg:youricons/scss` y añade `--pkg-importer=node`:
+
+```scss
+@use "sass:map";
+@use "youricons/scss" as yi;
+
+.my-button::before { @include yi.icon("home", $variant: "solid", $weight: "heavy"); }
+.my-link::before { content: map.get(yi.$icons, "home"); font-family: yi.$family; }
+```
+
+Como máscara, sin fuentes. El color es el del fondo:
+
+```css
+.my-icon {
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("youricons/svg/home.svg") center / contain no-repeat;
+}
+```
+
+Los archivos son del contorno normal. Con otro estilo, la web copia la máscara con el dibujo dentro.
+
+### Un dibujo que no está en la librería
+
+`icon` acepta el dibujo en lugar del nombre. Es lo que copia la web para los iconos de la comunidad que aún no han llegado a la librería, y funciona con todos los estilos, solo como SVG:
+
+```jsx
+const tazaIcon = "iM10 2v3fM4 8h13v9H4Z";
+
+<YIcon icon={tazaIcon} size={24} variant="3d" />
+```
+
+En HTML es `<your-icon icon="…">`, y sin componente, `createSvg(tazaIcon, { size: 24 })` de `youricons`.
+
+## Qué descarga una página
+
+| Qué | Cuánto (gzip) | Cuándo |
 |---|---|---|
-| Por nombre (`<YIcon>`, `<yi-icon>`, CSS) | `home` | `arrow-left` |
-| Clase CSS | `yi-home` | `yi-arrow-left` |
-| Componente React / Vue | `YiHome` | `YiArrowLeft` |
-| Dato JavaScript / Angular | `yiHome` | `yiArrowLeft` |
-| Android | `R.drawable.yi_home` · `YourIcons.HOME` | `R.drawable.yi_arrow_left` · `YourIcons.ARROW_LEFT` |
-| iOS | `YourIcon.home` | `YourIcon.arrowLeft` |
+| Un icono suelto | 1,5 KB, y unos 0,04 KB por cada uno más | siempre |
+| `YIcon` | 4,7 KB | siempre |
+| Un icono por nombre | unos 0,5 KB | al aparecer |
+| Motor de estilos | 7,2 KB, una sola vez | con un `variant` que no sea `outline`, con `corners` `soft` o `rounder`, o con un icono relleno, como los logos |
+
+Lo que se descarga al aparecer deja su hueco reservado mientras llega. Para tener los estilos desde el principio, `import "youricons/variants"`. Al renderizar en un servidor, el HTML ya sale con todos los iconos dibujados.
+
+### Sin conexión
+
+Con el paquete instalado nada viene de un servidor externo, salvo las fuentes ya hechas de `youricons/css`. Los iconos sueltos van dentro de tu código; lo que se descarga al aparecer sale de tu propia web. Si falla, se vuelve a intentar al volver la conexión.
+
+Para que todo funcione sin conexión desde el principio, por ejemplo en una PWA, Electron o Capacitor, impórtalo una vez. Suma unos 150 KB (gzip) con todos los iconos, estilos y animaciones:
+
+```js
+import "youricons/offline";
+```
+
+En React Native y Expo todo va dentro de la app y no se descarga nada.
 
 ## Opciones
 
-Las mismas en todas las plataformas (en HTML se escriben con guiones: `secondary-color`):
-
 | Opción | Valores | Por defecto |
 |---|---|---|
+| `size` | número o texto | `24` |
+| `color` | cualquier color | el del texto (negro en React Native) |
 | `variant` | `outline`, `solid`, `duotone`, `pixel`, `sketch`, `ink`, `bubble`, `shadow`, `3d`, `neon`, `gradient` | `outline` |
-| `weight` | `thin`, `light`, `regular`, `bold`, `heavy` o un número (ancho del trazo, `2` = normal) | `regular` |
-| `corners` | `sharp`, `round`, `soft`, `rounder` (solo en SVG) | `round` |
-| `size` | número en px o cualquier medida CSS (`"1.5em"`) | `24` |
-| `color` | cualquier color | `currentColor` (el color del texto) |
-| `secondaryColor`, `secondaryOpacity` | la segunda capa de duotone, shadow, neon y gradient | el mismo color |
-| `title` (`label` en HTML) | texto para lectores de pantalla | sin texto (decorativo) |
+| `secondaryColor` | cualquier color; lo usan `duotone`, `shadow`, `3d`, `neon` y `gradient` | sale de `color` |
+| `weight` | `thin`, `light`, `regular`, `bold`, `heavy` o un número | `regular` |
+| `corners` | `sharp`, `round`, `soft`, `rounder` | `round` |
+| `rotate` | grados: `90` | `0` |
+| `flip` | `horizontal`, `vertical`, `both` | – |
+| `animate` | `spin`, `pulse`, `bounce`, `shake`, `draw` | – |
+| `title` | lo que dicen los lectores de pantalla | sin él, lo ignoran |
+| `mode` | `svg`, `font` | `svg` |
 
-**Accesibilidad:** sin `title`, el icono se marca como decorativo y los lectores de pantalla lo ignoran. Si el
-icono va solo (por ejemplo, un botón sin texto), ponle un `title`.
+`draw` hace que el icono se dibuje una vez; en los estilos rellenos y en la fuente se descubre de lado a lado. Las demás animaciones se repiten. Ninguna se mueve si el sistema pide menos movimiento.
 
----
+## Como fuente
 
-## Web
+El paquete no trae fuentes. Hay dos formas de tenerlas:
 
-### Sin instalar nada (CDN)
+- **Sin ejecutar nada, en web:** `import "youricons/css"`, y ya funciona `mode="font"`. Las carga desde un CDN: necesita internet.
+- **Con un comando:** las genera solo con los iconos y estilos que usa tu proyecto. Pesan mucho menos, y funcionan sin conexión y en React Native.
 
-```html
-<!-- como fuente -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/youricons/dist/css/youricons.css" />
-<i class="yi yi-home"></i>
-
-<!-- como SVG: define <yi-icon> -->
-<script src="https://cdn.jsdelivr.net/npm/youricons/dist/youricons.js"></script>
-<yi-icon name="home" variant="duotone" color="#E8078F"></yi-icon>
+```sh
+npx youricons          # busca en src, o en la carpeta actual
+npx youricons --help   # carpetas, iconos o estilos añadidos a mano
 ```
 
-En producción fija la versión en la URL (`youricons@0.1.0`) para que no cambie sola.
+Escribe la carpeta `youricons`, que se importa una vez: `import "./youricons/font.css"` en web o `import "./youricons"` en React Native. Después, `<YIcon name="home" mode="font" />`.
 
-### Como fuente
+- Vuelve a ejecutarlo cuando uses un icono o estilo nuevo.
+- Busca los nombres escritos en el código. Si construyes alguno, como `` `arrow-${side}` ``, añádelo con `--icons arrow-left,arrow-right`.
+- Hay un archivo por estilo, grosor y esquina, y el navegador solo descarga los que usa la página.
+- Con `secondaryColor`, se dibujan como SVG `3d` en web y `gradient` en React Native. Ahí, también lo que falte en las fuentes, con un aviso en la consola.
+- Un `weight` numérico usa el grosor con nombre más cercano.
+- Los iconos sueltos son siempre SVG.
+- También se puede usar sin componente: `<i class="yi yi-home yi-duotone yi-thin yi-soft"></i>`.
 
-```js
-import 'youricons/css';   // con Vite, webpack, Angular CLI… (o enlaza dist/css/youricons.css)
-```
+### En React Native
 
-```html
-<i class="yi yi-home"></i>
-<i class="yi yi-heart yi-solid" style="color: crimson; font-size: 32px"></i>
-<i class="yi yi-rocket yi-duotone yi-bold"></i>
-<span class="yi">home</span>   <!-- también escribiendo el nombre -->
-```
+El comando y el código son los mismos con o sin Expo:
 
-| Clases | |
-|---|---|
-| Estilo | `yi-solid`, `yi-duotone`, `yi-pixel`, `yi-sketch`, `yi-ink`, `yi-bubble`, `yi-shadow`, `yi-3d`, `yi-neon`, `yi-gradient` |
-| Grosor | `yi-thin`, `yi-light`, `yi-bold`, `yi-heavy` |
-| Tamaño | `yi-xs`, `yi-sm`, `yi-lg`, `yi-2x`, `yi-3x`, `yi-4x`, `yi-5x`, `yi-fw` (ancho fijo) |
-| Animación y giro | `yi-spin`, `yi-pulse`, `yi-rotate-90`, `yi-rotate-180`, `yi-rotate-270`, `yi-flip-h`, `yi-flip-v` |
+- **Con Expo** no hay que hacer nada más: las fuentes se cargan al abrir la app.
+- **Sin Expo** van dentro de la app. Inclúyelas y vuelve a compilarla; repítelo cuando cambien:
 
-El tamaño es el `font-size` y el color, el `color` del texto. Para duotone: `--yi-secondary-color` y
-`--yi-secondary-opacity`. El navegador solo descarga las fuentes de los estilos y grosores que usas.
-
-### Como SVG
-
-```html
-<script type="module">import 'youricons/element';</script>
-
-<yi-icon name="home"></yi-icon>
-<yi-icon name="rocket" size="32" variant="bubble" weight="bold" corners="sharp" color="#E8078F" label="Lanzar"></yi-icon>
-```
-
-`<yi-icon>` es un web component: funciona en HTML puro y en cualquier framework. También hay un sprite
-(`youricons/sprite`) y, desde JavaScript, `toSvg()`:
-
-```js
-import { yiHome, toSvg } from 'youricons';
-
-element.innerHTML = toSvg(yiHome, { size: 32, variant: 'bubble', color: '#E8078F', title: 'Inicio' });
-```
-
-### React
-
-```jsx
-import { YIcon, YiHome, YiFontIcon } from 'youricons/react';
-
-<YIcon name="home" />                                   // por nombre
-<YIcon name="heart" variant="solid" color="crimson" size={32} />
-<YiHome weight="light" className="text-pink-600" />     // import individual: lo más ligero
-<YiFontIcon name="home" weight="bold" />                // como fuente (necesita import 'youricons/css')
-```
-
-Funciona en Next.js, Vite, Remix y cualquier proyecto con React 16.8 o superior.
-
-### Vue 3
-
-```vue
-<script setup>
-import { YIcon, YiSearch } from 'youricons/vue';
-</script>
-
-<template>
-  <YIcon name="home" :size="24" weight="bold" />
-  <YiSearch size="1.5em" title="Buscar" />
-</template>
-```
-
-Para tenerlo en toda la app sin importarlo en cada componente:
-
-```js
-import { YourIcons } from 'youricons/vue';
-app.use(YourIcons);   // registra <YIcon> y <YiFontIcon>
-```
-
-### Angular (17+)
-
-Por nombre, sin configurar nada:
-
-```ts
-import { YIconComponent } from 'youricons/angular';
-
-@Component({
-  imports: [YIconComponent],
-  template: `<y-icon name="home" size="24" weight="bold" variant="solid" />`,
-})
-export class DemoComponent {}
-```
-
-Para que solo viajen los iconos que usas, impórtalos uno a uno:
-
-```ts
-import { YiIconComponent, yiHome } from 'youricons/angular';
-
-@Component({
-  imports: [YiIconComponent],
-  template: `<yi-icon [icon]="home" size="24" />`,
-})
-export class DemoComponent {
-  home = yiHome;
-}
-```
-
-O regístralos una vez y úsalos por nombre con `<yi-icon name="home" />`:
-
-```ts
-// app.config.ts
-import { provideYourIcons, yiHome, yiSearch } from 'youricons/angular';
-
-export const appConfig = { providers: [provideYourIcons(yiHome, yiSearch)] };
-```
-
-Como fuente: añade `"node_modules/youricons/dist/css/youricons.css"` a `styles` en `angular.json` y usa
-`<yi-font-icon name="home" />` o `<i class="yi yi-home"></i>`.
-
-### Peso en web
-
-`<YIcon name="…">` (y `<y-icon>` en Angular) incluye **todos** los iconos para poder elegirlos por nombre en tiempo
-de ejecución. Es cómodo, pero si te importa el peso, importa cada icono por separado (`YiHome`, `yiHome`): solo
-viajan los que usas.
-
----
-
-## React Native
-
-### Como SVG (recomendado)
-
-```bash
-npm i youricons react-native-svg
-cd ios && pod install   # solo en iOS con React Native CLI
-```
-
-```jsx
-import { YIcon, YiHome } from 'youricons/react-native';
-
-<YIcon name="home" size={24} color="#111" />
-<YIcon name="rocket" variant="duotone" weight="bold" corners="soft" />
-<YiHome size={32} />   // import individual
-```
-
-Funciona igual en Expo (`npx expo install react-native-svg`).
-
-¿Vienes de `@expo/vector-icons`? La [guía de migración](https://github.com/cirilojesus/youricons/blob/master/docs/migrar-desde-expo-vector-icons.md) tiene la tabla de nombres
-equivalentes (Feather, MaterialCommunityIcons, Ionicons…).
-
-### Como fuente
-
-No necesita `react-native-svg`, pero hay que añadir las fuentes a la app:
-
-```bash
-npm i youricons youricons-native
-```
-
-**React Native CLI:** crea `react-native.config.js` en la raíz de tu app y enlaza las fuentes:
-
-```js
-module.exports = { assets: ['./node_modules/youricons-native/dist/fonts'] };
-```
-
-```bash
-npx react-native-asset   # copia las fuentes a Android y las registra en iOS
-```
-
-**Expo:** carga las fuentes que vayas a usar (el nombre tiene que ser exactamente este):
-
-```jsx
-import { useFonts } from 'expo-font';
-
-const [ready] = useFonts({
-  'YourIcons': require('youricons-native/dist/fonts/YourIcons.ttf'),              // outline
-  'YourIcons-Bold': require('youricons-native/dist/fonts/YourIcons-Bold.ttf'),    // outline bold
-  'YourIcons-Solid': require('youricons-native/dist/fonts/YourIcons-Solid.ttf'),  // solid y gradient
-  'YourIcons-Duotone': require('youricons-native/dist/fonts/YourIcons-Duotone.ttf'), // capa de duotone
-});
-```
-
-Y luego:
-
-```jsx
-<YIcon name="home" size={24} mode="font" />
-<YIcon name="heart" variant="solid" weight="bold" mode="font" />
-```
-
-| Fuente | Para |
-|---|---|
-| `YourIcons`, `YourIcons-Thin`, `-Light`, `-Bold`, `-Heavy` | outline, shadow, neon (y la base de duotone) |
-| `YourIcons-Solid` (+ grosores) | solid y gradient |
-| `YourIcons-Pixel`, `-Sketch`, `-Ink`, `-Bubble` (+ grosores) | esos estilos (bubble también para 3d) |
-| `YourIcons-Duotone` | la segunda capa de duotone |
-| `YourIcons-Shine` | el brillo de bubble y 3d |
-
-Puedes borrar las fuentes que no uses para que la app pese menos. Las esquinas solo cambian en modo SVG.
-
----
-
-## Android
-
-Para apps nativas en Kotlin (Jetpack Compose o vistas XML). Los archivos están en el paquete `youricons-native`;
-si tu proyecto no usa npm, descárgalo así:
-
-```bash
-npm pack youricons-native        # descarga youricons-native-<versión>.tgz
-tar -xzf youricons-native-*.tgz  # se descomprime en package/dist/
-```
-
-**1. Copia los archivos** de `package/dist/android/` a tu módulo (`app/src/main/`):
-
-| Archivo | Dónde va | Para |
-|---|---|---|
-| `res/drawable/yi_*.xml` | `res/drawable/` | iconos como vector drawable (SVG). Copia solo los que uses |
-| `dist/fonts/*.ttf` | `res/font/`, con el nombre en minúsculas y `_` (ver abajo) | iconos como fuente |
-| `YourIcons.kt` | junto a tu código Kotlin | constantes con el carácter de cada icono |
-| `YourIconsCompose.kt` | junto a tu código Kotlin | `YiFontIcon` para Compose (opcional) |
-
-Las fuentes se copian con un comando (Android solo acepta minúsculas y `_` en `res/font`):
-
-```bash
-npx youricons-android-fonts app/src/main/res/font          # con npm
-node package/bin/android-fonts.mjs app/src/main/res/font    # con el paquete descomprimido
-```
-
-**2. En `YourIconsCompose.kt`**, añade debajo de `package com.youricons` el import del `R` de tu app (por ejemplo,
-`import com.miempresa.miapp.R`), porque usa tus `R.font`.
-
-**3. Úsalos:**
-
-```kotlin
-// Compose, como vector drawable
-Icon(painterResource(R.drawable.yi_home), contentDescription = "Inicio")
-
-// Compose, como fuente (con estilos y grosores)
-YiFontIcon(YourIcons.HOME, size = 24.sp)
-YiFontIcon(YourIcons.HEART, variant = YiVariant.Solid, weight = YiWeight.Bold, color = Color.Red)
-```
-
-```xml
-<!-- Vistas XML -->
-<ImageView
-    android:layout_width="24dp"
-    android:layout_height="24dp"
-    android:src="@drawable/yi_home"
-    app:tint="?attr/colorPrimary" />
-```
-
----
-
-## iOS
-
-Para apps nativas en Swift (SwiftUI o UIKit). Descarga `youricons-native` igual que en Android
-(`npm pack youricons-native` y `tar -xzf youricons-native-*.tgz`).
-
-**1. Arrastra a Xcode** (marca *Copy items if needed* y tu *target*):
-
-| Archivo | Para |
-|---|---|
-| `package/dist/ios/YourIcons.xcassets` | iconos como imagen vectorial (se pueden colorear) |
-| `package/dist/fonts/*.ttf` | iconos como fuente (solo las que uses) |
-| `package/dist/ios/YourIcons.swift` | el enum `YourIcon`, `YourIconView` y las fuentes |
-
-**2. Registra las fuentes** en el `Info.plist`, en *Fonts provided by application* (`UIAppFonts`), con el nombre de
-cada archivo: `YourIcons.ttf`, `YourIcons-Solid.ttf`…
-
-**3. Úsalos:**
-
-```swift
-// SwiftUI, como imagen
-YourIcon.home.image
-    .foregroundStyle(.blue)
-
-// SwiftUI, como fuente (con los 10 estilos)
-YourIconView(.home, size: 24)
-YourIconView(.heart, size: 32, variant: .solid, weight: .bold, color: .pink)
-
-// UIKit
-label.font = .yourIcons(size: 24)
-label.text = YourIcon.home.glyph
-imageView.image = UIImage(named: YourIcon.home.assetName)
-```
-
----
-
-## Archivos SVG sueltos
-
-```bash
-npm i youricons-svg
-```
-
-Cada icono en sus 11 estilos (grosor y esquinas normales), en `youricons-svg/dist/<estilo>/<nombre>.svg`:
-
-```html
-<img src="node_modules/youricons-svg/dist/outline/home.svg" width="24" height="24" alt="" />
-```
-
-```css
-/* como máscara: el icono toma el color de background */
-.icono-cohete {
-  width: 24px; height: 24px; background: currentColor;
-  -webkit-mask: url('youricons-svg/dist/duotone/rocket.svg') center / contain no-repeat;
-          mask: url('youricons-svg/dist/duotone/rocket.svg') center / contain no-repeat;
-}
-```
-
-También sirven para diseñar (Figma, Illustrator…): arrástralos tal cual. Para otro grosor o esquinas, usa la
-[web](https://youricons-3af51.web.app) (botón de copiar SVG) o `toSvg()`.
-
----
-
-## Iconos de la comunidad
-
-¿Te falta un icono? En [la web](https://youricons-3af51.web.app) puedes **subir el tuyo** en SVG, sin crear cuenta.
-Se adapta solo a los 11 estilos, grosores y esquinas y, después de revisarlo, sale en la galería.
-
-- **Desde ese momento** puedes usarlo: en su ficha tienes el código para cada plataforma y la descarga de sus datos
-  (`.json`), de un kit de fuente (`.css`) o de un `.ttf`:
-
-  ```jsx
-  import { YiIcon } from 'youricons/react';      // también en Vue, Angular y React Native
-  import miIcono from './mi-icono.json';
-
-  <YiIcon icon={miIcono} variant="bubble" />
+  ```sh
+  npx react-native-asset -a ./youricons/fonts
   ```
 
-- **En la siguiente versión** entra en el paquete como uno más: `<YIcon name="mi-icono" />`, `yi-mi-icono`…
+## Colaborar
 
-## Problemas frecuentes
-
-<details>
-<summary><b>Con la fuente veo un cuadrado o nada en vez del icono</b></summary>
-
-- **Web:** falta cargar el CSS (`import 'youricons/css'` o el `<link>`), o la clase no lleva `yi` (`class="yi yi-home"`).
-- **React Native CLI:** ejecuta `npx react-native-asset` y vuelve a compilar la app (`run-android` / `run-ios`):
-  recargar no basta, porque la fuente va dentro de la app.
-- **Expo:** el nombre en `useFonts` tiene que ser exactamente `YourIcons`, `YourIcons-Solid`… y debes esperar a
-  que `ready` sea `true`.
-- **iOS:** la fuente tiene que estar en el target (*Target Membership*) y en `UIAppFonts` del `Info.plist`.
-</details>
-
-<details>
-<summary><b>React Native: «react-native-svg» no encontrado</b></summary>
-
-Instálalo (`npm i react-native-svg`, y en iOS `cd ios && pod install`) o usa `mode="font"`.
-</details>
-
-<details>
-<summary><b>Android: «Unresolved reference: R» en YourIconsCompose.kt</b></summary>
-
-Añade debajo de `package com.youricons` el import del `R` de tu app, por ejemplo `import com.miempresa.miapp.R`.
-</details>
-
-<details>
-<summary><b>Mi bundle web pesa mucho</b></summary>
-
-`<YIcon name="…">` incluye todos los iconos. Importa cada icono por separado (`import { YiHome } from 'youricons/react'`).
-</details>
-
-<details>
-<summary><b>Las esquinas no cambian</b></summary>
-
-Las esquinas (`corners`) solo existen en modo SVG. Como fuente se ven siempre redondeadas.
-</details>
-
-¿Algo más? Abre un [issue](https://github.com/cirilojesus/youricons/issues) o escríbenos desde el botón de
-sugerencias de la web.
-
-## Contribuir
-
-Las instrucciones para compilar la librería y añadir iconos están en [CONTRIBUTING.md](https://github.com/cirilojesus/youricons/blob/master/CONTRIBUTING.md).
+Puedes subir tu propio icono desde [la web](https://youricons-3af51.web.app/es/). Para tocar el código, mira [CONTRIBUTING.md](https://github.com/cirilojesus/youricons/blob/master/CONTRIBUTING.md).
 
 ## Licencia
 
-[MIT](https://github.com/cirilojesus/youricons/blob/master/LICENSE): úsalos gratis en proyectos personales y comerciales.
+[MIT](https://github.com/cirilojesus/youricons/blob/master/LICENSE)

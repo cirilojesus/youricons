@@ -1,32 +1,196 @@
 {
-  "name": "youricons-monorepo",
-  "private": true,
-  "version": "0.1.0",
+  "name": "youricons",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Free open-source icon library: 2,515 icons in 11 styles, as SVG or icon font, for React, Vue, Svelte, Angular, React Native, Expo and HTML. Adjustable weight and corners, works offline.",
+  "homepage": "https://youricons-3af51.web.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirilojesus/youricons.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cirilojesus/youricons/issues"
+  },
+  "keywords": [
+    "icons",
+    "iconos",
+    "icon-library",
+    "icon-font",
+    "svg",
+    "svg-icons",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "react-native",
+    "expo",
+    "web-components",
+    "duotone",
+    "free-icons"
+  ],
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/core/empty.js",
+    "./dist/core/offline.js",
+    "./dist/core/registerEngine.js",
+    "./dist/core/registerIcons.js",
+    "./dist/frameworks/web/*",
+    "*.css"
+  ],
+  "bin": {
+    "youricons": "./dist/cli/index.js"
+  },
+  "unpkg": "./dist/youricons.js",
+  "jsdelivr": "./dist/youricons.js",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./web": {
+      "types": "./dist/frameworks/web/index.d.ts",
+      "default": "./dist/frameworks/web/index.js"
+    },
+    "./element": {
+      "types": "./dist/frameworks/web/index.d.ts",
+      "default": "./dist/frameworks/web/index.js"
+    },
+    "./react": {
+      "types": "./dist/frameworks/react/index.d.ts",
+      "default": "./dist/frameworks/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/frameworks/vue/index.d.ts",
+      "default": "./dist/frameworks/vue/index.js"
+    },
+    "./svelte": {
+      "types": "./dist/frameworks/svelte/index.d.ts",
+      "svelte": "./dist/frameworks/svelte/index.js",
+      "default": "./dist/frameworks/svelte/index.js"
+    },
+    "./angular": {
+      "types": "./dist/frameworks/angular/index.d.ts",
+      "default": "./dist/frameworks/angular/index.js"
+    },
+    "./native": "./dist/frameworks/native/index.ts",
+    "./react-native": "./dist/frameworks/native/index.ts",
+    "./variants": {
+      "types": "./dist/core/registerEngine.d.ts",
+      "default": "./dist/core/registerEngine.js"
+    },
+    "./offline": {
+      "types": "./dist/core/offline.d.ts",
+      "default": "./dist/core/offline.js"
+    },
+    "./css": {
+      "types": "./dist/css/youricons.d.ts",
+      "default": "./dist/css/youricons.css"
+    },
+    "./css/*": "./dist/css/*",
+    "./scss": {
+      "sass": "./dist/scss/_index.scss",
+      "default": "./dist/scss/_index.scss"
+    },
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#youricons/engine": {
+      "node": "./dist/core/registerEngine.js",
+      "deno": "./dist/core/registerEngine.js",
+      "bun": "./dist/core/registerEngine.js",
+      "workerd": "./dist/core/registerEngine.js",
+      "edge-light": "./dist/core/registerEngine.js",
+      "default": "./dist/core/empty.js"
+    },
+    "#youricons/icons": {
+      "node": "./dist/core/registerIcons.js",
+      "deno": "./dist/core/registerIcons.js",
+      "bun": "./dist/core/registerIcons.js",
+      "workerd": "./dist/core/registerIcons.js",
+      "edge-light": "./dist/core/registerIcons.js",
+      "default": "./dist/core/empty.js"
+    }
+  },
   "workspaces": [
-    "packages/*"
+    "examples/html",
+    "examples/react",
+    "examples/vue",
+    "examples/svelte",
+    "examples/angular",
+    "site"
   ],
   "scripts": {
-    "build": "npm run build:icons && npm run build:angular && node scripts/copy-angular.mjs",
-    "build:icons": "node scripts/build.mjs",
-    "build:angular": "npm run build --workspace=packages/angular",
-    "test": "node --test tests/*.test.mjs",
-    "preview": "node scripts/site.mjs && node scripts/preview.mjs",
-    "sheet": "node scripts/sheet.mjs sheet.svg",
-    "brand": "node scripts/brand.mjs",
-    "site": "node scripts/site.mjs",
-    "community": "node scripts/community.mjs",
-    "release": "node scripts/release.mjs",
-    "deploy": "npm run site && firebase deploy --only hosting,firestore",
-    "snapshot": "node scripts/snapshot.mjs"
+    "build": "node scripts/build.ts",
+    "build:css": "node scripts/css.ts",
+    "check": "tsc -p scripts",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "example:html": "npm run build && npm run fonts -w examples/html && npm run dev -w examples/html",
+    "example:react": "npm run build && npm run fonts -w examples/react && npm run dev -w examples/react",
+    "example:vue": "npm run build && npm run fonts -w examples/vue && npm run dev -w examples/vue",
+    "example:svelte": "npm run build && npm run fonts -w examples/svelte && npm run dev -w examples/svelte",
+    "example:angular": "npm run build && npm run fonts -w examples/angular && npm run dev -w examples/angular",
+    "example:expo": "npm run build && npm --prefix examples/expo start",
+    "site": "npm run build && npm run site:fonts && npm run dev -w site",
+    "site:fonts": "node dist/cli/index.js site --web --out site/public/fonts --icons all --variants all --weights all --corners all",
+    "site:build": "npm run build && npm run site:fonts && npm run build -w site",
+    "site:preview": "npm run preview -w site",
+    "community": "node scripts/community.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=22",
+    "@angular/platform-browser": ">=22",
+    "expo-font": "*",
+    "react": ">=18",
+    "react-native": "*",
+    "react-native-svg": "*",
+    "svelte": ">=5.20",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/platform-browser": {
+      "optional": true
+    },
+    "expo-font": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "paper": "^0.17.0",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "clipper-lib": "^6.4.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "svg2ttf": "^6.1.0",
-    "svgpath": "^2.6.0",
-    "vue": "^3.5.45",
-    "wawoff2": "^2.0.1"
+    "rxjs": "^7.8.2",
+    "svelte": "^5.63.0",
+    "typescript": "~6.0.0",
+    "vue": "^3.5.0",
+    "rolldown": "^1.3.1"
   }
 }
