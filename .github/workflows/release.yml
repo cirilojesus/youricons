@@ -1,0 +1,106 @@
+# Publica en npm "youricons" y "youricons-css", con la misma versión y los iconos aprobados en la web.
+# Solo corre a mano: con el botón "Publicar versión nueva" del panel (/admin) o desde la pestaña Actions.
+# Publica sin claves: en npmjs.com, cada paquete tiene este archivo como Trusted Publisher.
+name: Nueva versión
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Publicar aunque no haya iconos nuevos
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # guardar en el repositorio la versión y los códigos de la fuente
+      id-token: write # npm comprueba que quien publica es este archivo
+    outputs:
+      changed: ${{ steps.prepare.outputs.changed }}
+      version: ${{ steps.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # Publicar sin claves necesita npm 11.5.1 o superior
+      - run: npm install -g npm@11
+      - run: npm ci
+
+      - id: prepare
+        run: node scripts/release.ts ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+
+      - if: steps.prepare.outputs.changed == 'true'
+        run: |
+          npm run build
+          npm run build:css
+          npm run check
+          npm test
+          npm run build -w site
+
+      # Antes de publicar: el código de cada icono en la fuente no puede cambiar nunca
+      - if: steps.prepare.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "youricons $VERSION"
+          git push
+
+      # "youricons" enlaza las fuentes de "youricons-css": va después
+      - if: steps.prepare.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          npm publish ./dist-css --access public
+          npm publish --access public --ignore-scripts
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+
+  # Opcional: solo si el repositorio tiene el secreto FIREBASE_SERVICE_ACCOUNT
+  web:
+    needs: npm
+    if: needs.npm.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      HAS_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - if: env.HAS_ACCOUNT != 'true'
+        run: echo "::notice::La web no se ha actualizado porque falta el secreto FIREBASE_SERVICE_ACCOUNT."
+      - if: env.HAS_ACCOUNT == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.npm.outputs.version }}
+      - if: env.HAS_ACCOUNT == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.HAS_ACCOUNT == 'true'
+        run: |
+          npm ci
+          npm run site:build
+      - if: env.HAS_ACCOUNT == 'true'
+        env:
+          ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase.json"
+          printf '%s' "$ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          PROJECT=$(node -p "require('./site/data/firebase.json').projectId")
+          npx --yes firebase-tools@16 deploy --only hosting --project "$PROJECT" --non-interactive

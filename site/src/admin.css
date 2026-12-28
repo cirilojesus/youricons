@@ -73,3 +73,18 @@ input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px v
 .ico { flex: none; vertical-align: -0.125em; }
 /* La página y la cabecera comparten margen lateral, pero no el de arriba */
 main.wrap { padding: 24px 16px 60px; }
+.boxes { display: grid; gap: 14px; max-width: 720px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 12px; }
+.box h2, .box h3 { font: 700 19px Outfit, sans-serif; margin: 0; }
+.box h3 { font-size: 15px; }
+.box p { margin: 0; }
+.box p + p { margin-top: 6px; }
+.box .check { display: flex; gap: 8px; align-items: center; }
+.box .check input { width: 16px; height: 16px; flex: none; }
+.box .line { display: flex; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+.runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.good { color: var(--ok); }
+.wrong { color: var(--bad); }
+.busy { color: var(--accent); }

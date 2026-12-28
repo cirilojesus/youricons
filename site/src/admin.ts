@@ -5,16 +5,18 @@ import * as community from "./community.ts";
 import { $, copy, escapeHtml, toast, ui } from "./dom.ts";
 import { findNameProblem } from "./names.ts";
 import { previewColor, VARIANTS } from "./options.ts";
+import { closePublish, openPublish } from "./publish.ts";
 import { cleanSketch, sketchToSvg } from "./sketch.ts";
 import { toIcon } from "./toIcon.ts";
 
-type View = "icons" | "messages";
+type ListView = "icons" | "messages";
+type View = ListView | "publish";
 type Status = community.Status | community.Message["status"];
 
-const VIEWS: Record<View, { tabs: [status: Status, label: string][]; help: string }> = {
+const VIEWS: Record<ListView, { tabs: [status: Status, label: string][]; help: string }> = {
     icons: {
         tabs: [["pending", "Pendientes"], ["approved", "Aprobados"], ["rejected", "Rechazados"]],
-        help: "Al aprobar un icono sale al momento en la galería y ya se puede usar. Para meterlo en la librería: <code>npm run community</code> y <code>npm run build</code>.",
+        help: "Al aprobar un icono sale al momento en la galería y ya se puede usar. Para meterlo en la librería, publica una versión nueva en <b>Publicar</b>.",
     },
     messages: {
         tabs: [["new", "Nuevos"], ["read", "Leídos"]],
@@ -23,7 +25,7 @@ const VIEWS: Record<View, { tabs: [status: Status, label: string][]; help: strin
 };
 const TYPES: Record<string, string> = { idea: "Idea", icono: "Pide un icono", mejora: "Mejora", error: "Error", otro: "Otro" };
 
-let view: View = "icons";
+let view: ListView = "icons";
 let status: Status = "pending";
 let icons: community.Submission[] = [];
 let messages: community.Message[] = [];
@@ -286,9 +288,20 @@ $("list").addEventListener("click", async (event) => {
 $("views").addEventListener("click", (event) => {
     const button = (event.target as Element).closest<HTMLElement>("button");
     if (!button) return;
-    view = button.dataset.v as View;
-    status = VIEWS[view].tabs[0][0];
     for (const other of $("views").children) other.setAttribute("aria-selected", String(other === button));
+    const next = button.dataset.v as View;
+    const isPublish = next === "publish";
+    for (const id of ["sub", "tabs", "list"]) $(id).hidden = isPublish;
+    $("publish").hidden = !isPublish;
+    if (isPublish) {
+        // Lo que se estuviera cargando ya no se pinta
+        loads++;
+        $("empty").hidden = true;
+        return openPublish();
+    }
+    closePublish();
+    view = next;
+    status = VIEWS[view].tabs[0][0];
     load();
 });
 $("tabs").addEventListener("click", (event) => {
