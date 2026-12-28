@@ -139,6 +139,7 @@
     "site:build": "npm run build && npm run site:fonts && npm run build -w site",
     "site:preview": "npm run preview -w site",
     "community": "node scripts/community.ts",
+    "release": "node scripts/release.ts",
     "prepack": "npm run build"
   },
   "peerDependencies": {

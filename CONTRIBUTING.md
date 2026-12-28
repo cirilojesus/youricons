@@ -37,7 +37,25 @@ La primera vez genera todas las fuentes y tarda varios minutos. Los textos se es
 
 1. Alguien sube un SVG en la web, que lo convierte y enseña cómo queda en cada estilo.
 2. Lo apruebas en `/admin`: sale en la galería al momento, con el código para usarlo.
-3. `npm run community` trae los aprobados a la librería y `npm run build` los compila. Desde esa versión se usan por su nombre y como fuente.
+3. `npm run community` trae los aprobados a la librería y `npm run build` los compila. Desde esa versión se usan por su nombre y como fuente. El botón de publicar lo hace solo.
+
+## Publicar una versión
+
+En `/admin`, **Publicar > Publicar versión nueva**. Lanza `.github/workflows/release.yml`, que:
+
+1. trae los iconos aprobados y sube la versión (0.2.0 → 0.2.1),
+2. compila y pasa las pruebas; si algo falla, no publica nada,
+3. guarda los cambios en `master`,
+4. publica en npm `youricons-css` y `youricons`, con la misma versión,
+5. publica la web, si está el secreto `FIREBASE_SERVICE_ACCOUNT`. Si no: `npm run site:build` y `npx firebase-tools deploy --only hosting`.
+
+Para subir a otra versión, como la 0.3.0, cámbiala antes con `npm version 0.3.0 --no-git-tag-version` y súbela a `master`: si no está en npm, se publica esa.
+
+Hace falta una vez:
+
+- **En npmjs.com**, en los dos paquetes: *Settings > Trusted Publisher > GitHub Actions*, con este repositorio y `release.yml`.
+- **En el panel**, un token *fine-grained* de GitHub solo para este repositorio, con el permiso *Actions: Read and write*.
+- **Para que publique también la web** (opcional), el secreto `FIREBASE_SERVICE_ACCOUNT` en el repositorio: la clave JSON de una cuenta de servicio con el rol *Firebase Hosting Admin*.
 
 ## Ejemplos
 
