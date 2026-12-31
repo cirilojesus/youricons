@@ -190,10 +190,16 @@ pre { background: var(--code); border-radius: 12px; padding: 14px 16px; overflow
 .cta-band p { margin: 6px 0 0; color: #B9BADB; }
 .cta-band .install { background: #ffffff12; border-color: #ffffff24; box-shadow: none; color: #fff; }
 .cta-band .install .btn { background: #fff; color: #25264F; border-color: #fff; }
-footer { margin-top: 56px; border-top: 1px solid var(--line); }
-footer .wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 28px 16px 40px; color: var(--muted); font-size: 13px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer .family { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 auto; padding-top: 28px; }
+footer .family p { grid-column: 1 / -1; margin: 0; }
+footer .family a { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+footer .family a:hover { border-color: var(--accent); color: inherit; }
+footer .family img { width: 36px; height: 36px; flex: none; object-fit: contain; }
+footer .family b { display: block; color: var(--text); font-size: 15px; }
+footer .wrap:not(.family) { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 28px 16px 40px; color: var(--muted); font-size: 13px; }
 footer img { height: 26px; display: block; }
-footer nav { margin-left: auto; display: flex; gap: 16px; } footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+footer nav:not(.family) { margin-left: auto; display: flex; gap: 16px; } footer a { text-decoration: none; } footer a:hover { color: var(--text); }
 
 /* ---------- subir icono ---------- */
 #up { width: min(640px, calc(100% - 32px)); }

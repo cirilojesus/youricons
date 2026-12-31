@@ -196,6 +196,11 @@ In React Native and Expo everything goes inside the app and nothing is downloade
 
 You can upload your own icon from [the website](https://youricons-3af51.web.app). To work on the code, see [CONTRIBUTING.md](https://github.com/cirilojesus/youricons/blob/master/CONTRIBUTING.md) (in Spanish).
 
+## More from the same author
+
+- **[easynat](https://easynat.web.app)**: React Native components for iOS, Android and web.
+- **[Fastle](https://fastle-ui.web.app)**: web components for React, Vue, Angular, Svelte and HTML.
+
 ## License
 
 [MIT](https://github.com/cirilojesus/youricons/blob/master/LICENSE)

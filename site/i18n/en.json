@@ -213,6 +213,22 @@
       "<h2>Get started in a minute.</h2><p>Free for personal and commercial projects (MIT).</p>"
     ],
     [
+      "aria-label=\"Más del mismo autor\"",
+      "aria-label=\"More from the same author\""
+    ],
+    [
+      "<p>Más del mismo autor</p>",
+      "<p>More from the same author</p>"
+    ],
+    [
+      "<a href=\"https://easynat.web.app/es/\"><img src=\"/family/easynat.png\" alt=\"\" width=\"36\" height=\"36\" /><span><b>easynat</b>Componentes de React Native para iOS, Android y web.</span>",
+      "<a href=\"https://easynat.web.app/\"><img src=\"/family/easynat.png\" alt=\"\" width=\"36\" height=\"36\" /><span><b>easynat</b>React Native components for iOS, Android and web.</span>"
+    ],
+    [
+      "<a href=\"https://fastle-ui.web.app/es/\"><img src=\"/family/fastle.svg\" alt=\"\" width=\"36\" height=\"36\" /><span><b>Fastle</b>Componentes web para React, Vue, Angular, Svelte y HTML.</span>",
+      "<a href=\"https://fastle-ui.web.app/\"><img src=\"/family/fastle.svg\" alt=\"\" width=\"36\" height=\"36\" /><span><b>Fastle</b>Web components for React, Vue, Angular, Svelte and HTML.</span>"
+    ],
+    [
       "<span>© 2026 youricons · Licencia MIT</span>",
       "<span>© 2026 youricons · MIT License</span>"
     ],

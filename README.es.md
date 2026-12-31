@@ -196,6 +196,11 @@ El comando y el código son los mismos con o sin Expo:
 
 Puedes subir tu propio icono desde [la web](https://youricons-3af51.web.app/es/). Para tocar el código, mira [CONTRIBUTING.md](https://github.com/cirilojesus/youricons/blob/master/CONTRIBUTING.md).
 
+## Más del mismo autor
+
+- **[easynat](https://easynat.web.app/es/)**: componentes de React Native para iOS, Android y web.
+- **[Fastle](https://fastle-ui.web.app/es/)**: componentes web para React, Vue, Angular, Svelte y HTML.
+
 ## Licencia
 
 [MIT](https://github.com/cirilojesus/youricons/blob/master/LICENSE)
